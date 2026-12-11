@@ -21,7 +21,6 @@
 package ru.gltexture.zpm3.modules.blocks.init;
 
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import ru.gltexture.zpm3.engine.registry.ZPCommonRegistry;
@@ -35,9 +34,9 @@ import ru.gltexture.zpm3.engine.instances.blocks.*;
 import ru.gltexture.zpm3.engine.core.ZPRegistryConveyor;
 import ru.gltexture.zpm3.engine.registry.collection.IZPCollectRegistryObjects;
 
-import java.lang.ref.Reference;
-
 public class ZPBlocks extends ZPCommonRegistry<Block> implements IZPCollectRegistryObjects {
+    public static RegistryObject<ZPBlock> inf_fire_cobblestone;
+
     public static RegistryObject<ZPAntiZombie> anti_zombie;
 
     public static RegistryObject<ZPBlock> block_lamp;

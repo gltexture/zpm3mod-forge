@@ -92,6 +92,7 @@ mixin {
     config "zpm3.net_pack.mixins.json"
     config "zpm3.ui.mixins.json"
     config "zpm3.oculus_compat.mixins.json"
+    config "zpm3.worldgen.mixins.json"
 }
 
 sourceSets.main.resources { srcDir 'src/generated/resources' }
@@ -116,13 +117,16 @@ dependencies {
     minecraftLibrary 'io.github.spair:imgui-java-natives-linux:1.92.7.1'
     minecraftLibrary 'io.github.spair:imgui-java-natives-macos:1.92.7.1'
 
-    ///implementation fg.deobf("blank:vss-0.2.10-forge-1.20.1:0.2.10")
-    //implementation fg.deobf("blank:DistantHorizons-2.4.5-b-1.20.1-fabric-forge:2.4.5-b")
-    implementation fg.deobf("blank:DistantHorizons-3.2.0-b-1.20.1-fabric-forge:3.2.0-b")
+    runtimeOnly fg.deobf("blank:NoChatReports-FORGE-1.20.1-v2.2.3:2.2.3")
+    runtimeOnly fg.deobf("blank:DistantHorizons-3.2.0-b-1.20.1-fabric-forge:3.2.0-b")
+    //runtimeOnly fg.deobf("blank:voxelsniper-8.12.3-forge-1.20.1:8.12.3")
+    runtimeOnly fg.deobf("blank:WorldEditCUI-1.20+01:01")
+    //runtimeOnly fg.deobf("blank:Axiom-6.0.5-for-MC1.20.1:6.0.5")
+    //runtimeOnly fg.deobf("blank:Connector-1.0.0-beta.49+1.20.1:1.0.0-beta.49")
     implementation fg.deobf("blank:embeddium-0.3.31+mc1.20.1:0.3.31")
     implementation fg.deobf("blank:oculus-mc1.20.1-1.8.0:1.8.0")
-    implementation fg.deobf("blank:worldedit-mod-7.2.15-1.20.1-fabric-forge:7.2.15")
-    
+    runtimeOnly fg.deobf("blank:worldedit-mod-7.2.15-1.20.1-fabric-forge:7.2.15")
+
     compileOnly(annotationProcessor("io.github.llamalad7:mixinextras-common:0.5.4"))
     implementation(jarJar("io.github.llamalad7:mixinextras-forge:0.5.4")) {
         jarJar.ranged(it, "[0.5.4,)")
@@ -176,10 +180,10 @@ tasks.matching { it.name == "runData" }.configureEach {
 }
 
 tasks.register('zpShadow') {
-    dependsOn 'reobfJar'
+    dependsOn tasks.named('jarJar')
 
     doLast {
-        def sourceJar = file(tasks.jar.archiveFile)
+        def sourceJar = file(tasks.jarJar.archiveFile)
         def outputJar = file("${buildDir}/libs/${project.name}-${project.version}-imgui.jar")
 
         copy {

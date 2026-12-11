@@ -22,6 +22,7 @@ package ru.gltexture.zpm3.engine.instances.items;
 
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.LivingEntity;
@@ -37,6 +38,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
 import ru.gltexture.zpm3.engine.core.config.builtin.ZPCombatConfig;
+import ru.gltexture.zpm3.modules.commands.zones.ZPZoneChecks;
 import ru.gltexture.zpm3.modules.entity.mixins.ext.IZPLivingEntityExt;
 import ru.gltexture.zpm3.modules.entity.util.ZPLivingStat;
 import ru.gltexture.zpm3.modules.misc_items.init.ZPMiscItems;
@@ -62,7 +64,6 @@ public class ZPItemMedicine extends ZPItem {
         if (!this.isEdible()) {
             return pStack;
         }
-
         return this.isEdible() ? this.consume(pLevel, pStack, pLivingEntity, pLivingEntity) : pStack;
     }
 
@@ -79,6 +80,16 @@ public class ZPItemMedicine extends ZPItem {
     @Override
     public boolean hurtEnemy(@NotNull ItemStack stack, @NotNull LivingEntity target, @NotNull LivingEntity attacker) {
         if (this.getZpMedicineProperties().isCanBeAffectedOnOther()) {
+            if (target instanceof Player attacked) {
+                if (ZPZoneChecks.INSTANCE.isNoPlayersDamage(target.level(), attacked)) {
+                    return false;
+                }
+                if (attacker instanceof Player playerAttacker) {
+                    if (ZPZoneChecks.INSTANCE.isNoPlayersPvp(target.level(), attacked)) {
+                        return false;
+                    }
+                }
+            }
             this.consume(target.level(), stack, target, attacker);
             return false;
         }
@@ -88,7 +99,7 @@ public class ZPItemMedicine extends ZPItem {
     public ItemStack consume(Level pLevel, ItemStack pFood, LivingEntity entityToAffect, LivingEntity entityWhoUsed) {
         if (pFood.isEdible()) {
             if (this.getZpMedicineProperties().getSoundToPlayOnConsume() != null) {
-                pLevel.playSound(null, entityToAffect.getX(), entityToAffect.getY(), entityToAffect.getZ(), this.getZpMedicineProperties().getSoundToPlayOnConsume().get(), SoundSource.NEUTRAL, 1.0F, 1.2F + (pLevel.random.nextFloat() - pLevel.random.nextFloat()) * 0.2F);
+                pLevel.playSound(null, entityToAffect.getX(), entityToAffect.getY(), entityToAffect.getZ(), this.getZpMedicineProperties().getSoundToPlayOnConsume().get(), SoundSource.NEUTRAL, 1.0F, 0.9F + (pLevel.random.nextFloat() - pLevel.random.nextFloat()) * 0.2F);
             }
             this.addEatEffect(pFood, pLevel, entityToAffect);
             if (this.getZpMedicineProperties().getIntoxication() > 0) {
@@ -118,13 +129,8 @@ public class ZPItemMedicine extends ZPItem {
 
     private void addEatEffect(ItemStack pFood, Level pLevel, LivingEntity pLivingEntity) {
         Item item = pFood.getItem();
-        if (pFood.getFoodProperties(pLivingEntity) != null && item.isEdible()) {
-            if (pLivingEntity instanceof Player player) {
-                if (Objects.requireNonNull(pFood.getFoodProperties(pLivingEntity)).getNutrition() > 0) {
-                    player.eat(pLevel, pFood);
-                }
-            }
-            for(Pair<MobEffectInstance, Float> pair : Objects.requireNonNull(pFood.getFoodProperties(pLivingEntity)).getEffects()) {
+        if (pFood.getFoodProperties(pLivingEntity) != null) {
+            for (Pair<MobEffectInstance, Float> pair : Objects.requireNonNull(pFood.getFoodProperties(pLivingEntity)).getEffects()) {
                 if (!pLevel.isClientSide && pair.getFirst() != null && pLevel.random.nextFloat() < pair.getSecond()) {
                     MobEffectInstance mobEffectInstance = new MobEffectInstance(pair.getFirst());
                     if (mobEffectInstance.getDuration() < 0) {
@@ -142,6 +148,15 @@ public class ZPItemMedicine extends ZPItem {
                         }
                     } else {
                         pLivingEntity.addEffect(mobEffectInstance);
+                    }
+                }
+            }
+            if (pLivingEntity instanceof Player player) {
+                if (Objects.requireNonNull(pFood.getFoodProperties(pLivingEntity)).getNutrition() > 0) {
+                    player.eat(pLevel, pFood);
+                } else {
+                    if (this.getZpMedicineProperties().getMedicineAnim() != MedicineAnim.BLOCK) {
+                        pLevel.playSound(null, pLivingEntity.getX(), pLivingEntity.getY(), pLivingEntity.getZ(), SoundEvents.PLAYER_BURP, SoundSource.PLAYERS, 0.5F, pLevel.random.nextFloat() * 0.1F + 0.9F);
                     }
                 }
             }

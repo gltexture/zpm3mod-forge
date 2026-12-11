@@ -72,7 +72,7 @@ public class ZPPlayerLyingClientCheckEvent implements ZPForgeEventHandlerClass {
     public static void tick(TickEvent.ClientTickEvent event) {
         if (event.phase == TickEvent.Phase.START) {
             if (Minecraft.getInstance().player != null) {
-                if (Minecraft.getInstance().screen == null) {
+                if (Minecraft.getInstance().screen == null && !Minecraft.getInstance().player.isSpectator()) {
                     ZPPlayerLyingClientCheckEvent.isLocalPlayerInLyingAnimationNow = ZPPlayerLyingClientCheckEvent.lieCheck() && IZPPlayerMixinExt.checkIfPlayerCanLieOnGround(Minecraft.getInstance().player);
                     if (!ZPPlayerLyingClientCheckEvent.liePrevTick && ZPPlayerLyingClientCheckEvent.lieCooldown-- > 0) {
                         ZPPlayerLyingClientCheckEvent.isLocalPlayerInLyingAnimationNow = false;

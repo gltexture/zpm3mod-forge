@@ -114,7 +114,7 @@ public class ZPImGuiCreativeUtilityUI implements IZPImGuiInterface {
 
     private void archiveMapWindow() {
         final Path zpMaps = Paths.get("zp_maps");
-        if (ImGui.button("Run")) {
+        if (ImGui.button("Archivation")) {
             try {
                 MinecraftServer server = Minecraft.getInstance().getSingleplayerServer();
                 Files.createDirectories(zpMaps);
@@ -139,7 +139,18 @@ public class ZPImGuiCreativeUtilityUI implements IZPImGuiInterface {
                                           "authors": [
                                             "UNKNOWN"
                                           ],
-                                          "description": "TODO",
+                                          "description": [
+                                                         {
+                                                           "text": "ZPM3 ",
+                                                           "color": "red",
+                                                           "bold": true
+                                                         },
+                                                         {
+                                                           "text": "Map",
+                                                           "color": "white",
+                                                           "italic": true
+                                                         }
+                                                       ],
                                           "recommendedPlayers": -1,
                                           "modVersion": "0.0a"
                                         }

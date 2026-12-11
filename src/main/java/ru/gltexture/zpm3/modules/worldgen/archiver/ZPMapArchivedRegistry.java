@@ -22,6 +22,7 @@ package ru.gltexture.zpm3.modules.worldgen.archiver;
 
 import com.google.gson.*;
 import net.minecraft.client.Minecraft;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
@@ -42,6 +43,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Stream;
 
 @OnlyIn(Dist.CLIENT)
@@ -148,7 +150,10 @@ public final class ZPMapArchivedRegistry {
             final String preview = getJsonString(json, "preview", "");
             final String name = getJsonString(json, "name", archive);
             final String version = getJsonString(json, "version", "Unknown");
-            final String description = getJsonString(json, "description", "");
+            Component description = null;
+            try {
+                description = Component.Serializer.fromJson(json.get("description"));
+            } catch (final Exception ignored) {}
             final int recommendedPlayers = json.has("recommendedPlayers") ? json.get("recommendedPlayers").getAsInt() : -1;
             final String modVersion = getJsonString(json, "modVersion", "Unknown");
             final String[] authors = getAuthors(json);
@@ -158,7 +163,7 @@ public final class ZPMapArchivedRegistry {
             } else {
                 manager = new ZPMapDataOutsideJarResourcesManager(resourcePath, archive, preview);
             }
-            return new ZPMapMetaData(manager, name, version, authors, description, recommendedPlayers, modVersion);
+            return new ZPMapMetaData(manager, name, version, authors, Optional.ofNullable(description).orElse(Component.empty()), recommendedPlayers, modVersion);
         } catch (Exception e) {
             throw new ZPIOException(e);
         }
@@ -167,7 +172,6 @@ public final class ZPMapArchivedRegistry {
     private static String getJsonString(JsonObject json, String key, String def) {
         return json.has(key) ? json.get(key).getAsString() : def;
     }
-
 
     private static String[] getAuthors(JsonObject json) {
         if (!json.has("authors") || !json.get("authors").isJsonArray()) {

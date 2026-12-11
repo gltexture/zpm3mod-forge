@@ -35,20 +35,20 @@ import ru.gltexture.zpm3.engine.registry.ZPCommonRegistry;
 import ru.gltexture.zpm3.engine.service.ZPUtility;
 
 public abstract class ZPRegFood {
-    public static final FoodProperties BEAN = (new FoodProperties.Builder()).nutrition(6).saturationMod(0.8F).build();
-    public static final FoodProperties JAM = (new FoodProperties.Builder()).nutrition(4).saturationMod(0.4F).build();
-    public static final FoodProperties MYSTERIOUS_CAN = (new FoodProperties.Builder()).nutrition(5).saturationMod(1.0F).effect(() -> new MobEffectInstance(MobEffects.HUNGER, 600), 0.5F).build();
-    public static final FoodProperties PEACHES = (new FoodProperties.Builder()).nutrition(6).saturationMod(0.8F).build();
-    public static final FoodProperties FRIED_EGG = (new FoodProperties.Builder()).nutrition(3).saturationMod(0.4F).build();
-    public static final FoodProperties CHOCOLATE = (new FoodProperties.Builder()).nutrition(2).saturationMod(0.2F).build();
-    public static final FoodProperties MINECAKE = (new FoodProperties.Builder()).nutrition(4).saturationMod(0.3F).build();
+    public static final FoodProperties BEAN = (new FoodProperties.Builder()).nutrition(6).saturationMod(1.2F).build();
+    public static final FoodProperties JAM = (new FoodProperties.Builder()).nutrition(4).saturationMod(0.8F).build();
+    public static final FoodProperties MYSTERIOUS_CAN = (new FoodProperties.Builder()).nutrition(5).saturationMod(1.5F).effect(() -> new MobEffectInstance(MobEffects.HUNGER, 600), 0.5F).effect(() -> new MobEffectInstance(MobEffects.POISON, 100), 0.3F).build();
+    public static final FoodProperties PEACHES = (new FoodProperties.Builder()).nutrition(6).saturationMod(1.2F).build();
+    public static final FoodProperties FRIED_EGG = (new FoodProperties.Builder()).nutrition(3).saturationMod(0.5F).build();
+    public static final FoodProperties CHOCOLATE = (new FoodProperties.Builder()).nutrition(2).saturationMod(0.3F).build();
+    public static final FoodProperties MINECAKE = (new FoodProperties.Builder()).nutrition(4).saturationMod(0.6F).build();
     public static final FoodProperties ROTTEN_APPLE = (new FoodProperties.Builder()).nutrition(3).saturationMod(0.1F)
             .effect(() -> new MobEffectInstance(MobEffects.HUNGER, 200), 0.25F)
             .effect(() -> new MobEffectInstance(MobEffects.POISON, 200), 0.05F)
             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 200), 0.15F).build();
-    public static final FoodProperties SODA = (new FoodProperties.Builder()).nutrition(2).saturationMod(0.3F).build();
-    public static final FoodProperties SPRATS = (new FoodProperties.Builder()).nutrition(4).saturationMod(0.5F).effect(() -> new MobEffectInstance(MobEffects.POISON, 400), 0.3F).build();
-    public static final FoodProperties WATER = (new FoodProperties.Builder()).nutrition(3).saturationMod(0.6F).build();
+    public static final FoodProperties SODA = (new FoodProperties.Builder()).nutrition(2).saturationMod(0.5F).build();
+    public static final FoodProperties SPRATS = (new FoodProperties.Builder()).nutrition(4).saturationMod(0.6F).effect(() -> new MobEffectInstance(MobEffects.POISON, 400), 0.3F).build();
+    public static final FoodProperties WATER = (new FoodProperties.Builder()).nutrition(3).saturationMod(1.0F).build();
 
 
     public static final ZPItemFood.ZPFoodProperties DEFAULT = new ZPItemFood.ZPFoodProperties();

@@ -18,23 +18,30 @@
  *
  */
 
-package ru.gltexture.zpm3.engine.mixins.impl.client;
+package ru.gltexture.zpm3.engine.mixins.impl.common;
 
-import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.Camera;
-import net.minecraft.client.renderer.GameRenderer;
+import com.mojang.serialization.Dynamic;
+import net.minecraft.util.datafix.fixes.BlockStateData;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import ru.gltexture.zpm3.engine.client.rendering.IZPClientManager;
-import ru.gltexture.zpm3.engine.client.rendering.postfx.ZPPostFXChain;
-import ru.gltexture.zpm3.engine.core.ZombiePlague3;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import ru.gltexture.zpm3.engine.mixins.ext.ZPMapFixTable_SurvivalEX;
 
-@Mixin(GameRenderer.class)
-public class ZPGameRendererAfterHandMixin {
-    @Inject(method = "renderItemInHand", at = @At("TAIL"))
-    private void renderItemInHand(PoseStack pPoseStack, Camera pActiveRenderInfo, float pPartialTicks, CallbackInfo ci) {
-        ((ZPPostFXChain) ZombiePlague3.getClientManager().getPostFXChain()).render(IZPClientManager.DELTA_TIME(), pPartialTicks);
+@Mixin(BlockStateData.class)
+public abstract class ZP_SurvivalMinecraftExtreme_MapFix {
+    @Accessor("MAP")
+    static com.mojang.serialization.Dynamic<?>[] get() {
+        throw new AssertionError();
+    }
+
+    @Inject(method = "getTag", at = @At("HEAD"), cancellable = true)
+    private static void getTag(int pId, CallbackInfoReturnable<Dynamic<?>> cir) {
+        if (ZPMapFixTable_SurvivalEX.TABLE.containsKey(pId)) {
+            cir.setReturnValue(BlockStateData.parse(ZPMapFixTable_SurvivalEX.TABLE.get(pId)));
+        }
     }
 }

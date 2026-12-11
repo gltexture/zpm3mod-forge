@@ -6,7 +6,17 @@
   "authors": [
     "UNKNOWN"
   ],
-  "description": "TODO",
+  "description": [
+    {
+      "text": "Test ",
+      "color": "red"
+    },
+    {
+      "color": "green",
+      "text": "World",
+      "bold": true
+    }
+  ],
   "recommendedPlayers": -1,
   "modVersion": "0.0a"
 }

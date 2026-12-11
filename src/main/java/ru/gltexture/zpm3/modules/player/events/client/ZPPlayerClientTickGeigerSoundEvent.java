@@ -55,10 +55,12 @@ public class ZPPlayerClientTickGeigerSoundEvent implements ZPForgeEventHandlerCl
 
     @SubscribeEvent
     public static void tick(TickEvent.PlayerTickEvent event) {
-        final int radMult = ZPEntityUtil.getLivingEntityRadiationIncMultiplier(event.player);
-        if (radMult > 0) {
-            if (event.player.tickCount % ((20 + ZPRandom.getRandom().nextInt(8)) / radMult) == 0) {
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(ZPSounds.geiger_fx.get(), 0.8f + ZPRandom.instance.randomFloat(0.5f), 0.5f));
+        if (event.player.equals(Minecraft.getInstance().player)) {
+            final int radMult = ZPEntityUtil.getLivingEntityRadiationIncMultiplier(event.player);
+            if (radMult > 0) {
+                if (event.player.tickCount % ((20 + ZPRandom.getRandom().nextInt(8)) / radMult) == 0) {
+                    Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(ZPSounds.geiger_fx.get(), 0.8f + ZPRandom.instance.randomFloat(0.5f), 0.2f));
+                }
             }
         }
     }

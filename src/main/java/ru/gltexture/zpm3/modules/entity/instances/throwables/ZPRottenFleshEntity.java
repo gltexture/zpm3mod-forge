@@ -99,9 +99,10 @@ public class ZPRottenFleshEntity extends ZPThrowableEntity {
         super.onHitEntity(pResult);
         Entity entity = pResult.getEntity();
         if (!entity.level().isClientSide()) {
-            entity.hurt(this.damageSources().thrown(this, this.getOwner()), ZPCombatConfig.ROTTEN_FLESH_DAMAGE.getVar());
-            if (entity instanceof LivingEntity livingEntity) {
-                ZPAbstractZombie.applyRandomEffect(livingEntity);
+            if (entity.hurt(this.damageSources().thrown(this, this.getOwner()), ZPCombatConfig.ROTTEN_FLESH_DAMAGE.getVar())) {
+                if (entity instanceof LivingEntity livingEntity) {
+                    ZPAbstractZombie.applyRandomEffect(livingEntity);
+                }
             }
         }
     }

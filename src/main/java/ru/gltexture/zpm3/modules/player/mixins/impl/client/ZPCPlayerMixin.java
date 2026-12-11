@@ -20,6 +20,7 @@
 
 package ru.gltexture.zpm3.modules.player.mixins.impl.client;
 
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.entity.Pose;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
@@ -33,7 +34,7 @@ public class ZPCPlayerMixin {
     @Inject(method = "updatePlayerPose", at = @At("HEAD"), cancellable = true)
     protected void updatePlayerPose(CallbackInfo ci) {
         Player player = (Player) (Object) this;
-        if (ZPPlayerLyingClientCheckEvent.isLocalPlayerInLyingAnimationNow) {
+        if ((player instanceof LocalPlayer) && ZPPlayerLyingClientCheckEvent.isLocalPlayerInLyingAnimationNow) {
             player.setPose(Pose.SWIMMING);
             ci.cancel();
         }

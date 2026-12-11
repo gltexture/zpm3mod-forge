@@ -20,8 +20,11 @@
 
 package ru.gltexture.zpm3.modules.commands.events.client;
 
+import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Transformation;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.world.phys.AABB;
 import net.minecraftforge.client.event.RenderLevelStageEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -53,6 +56,8 @@ public class ZPRenderZones implements ZPForgeEventHandlerClass {
     public static void onRenderWorld(RenderLevelStageEvent event) {
         if (Minecraft.getInstance().player != null) {
             if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES && ZPImGuiCreativeUtilityUI.ENABLE_UTILITY) {
+                var buffers = Minecraft.getInstance().renderBuffers().bufferSource();
+                VertexConsumer consumer = buffers.getBuffer(RenderType.lines());
                 //GL46.glDisable(GL46.GL_DEPTH_TEST);
                 final Collection<ZPZoneManager.Zone> zones = ZPZoneManager.INSTANCE.getAllZonesOnLevel(Minecraft.getInstance().player.level());
                 {
@@ -61,16 +66,19 @@ public class ZPRenderZones implements ZPForgeEventHandlerClass {
                     final Vector3f min = new Vector3f(Math.min(stVec.x(), ndVec.x()), Math.min(stVec.y(), ndVec.y()), Math.min(stVec.z(), ndVec.z()));
                     final Vector3f max = new Vector3f(Math.max(stVec.x(), ndVec.x()), Math.max(stVec.y(), ndVec.y()), Math.max(stVec.z(), ndVec.z()));
                     {
-                        ZPRenderLines.drawAABB(event.getPoseStack(), min.add(0.5f, 0.0f, 0.5f), max.add(0.5f, 0.5f, 0.5f), 0.0f, 1.0f, 1.0f, 1.0f);
+                        AABB box = new AABB(min.x + 0.5, min.y,min.z + 0.5, max.x + 0.5, max.y + 0.5, max.z + 0.5);
+                        ZPRenderLines.drawBoxDebug(event.getPoseStack(), consumer, box, 0.0f, 1.0f, 1.0f, 1.0f);
                     }
                 }
                 if (zones == null || zones.isEmpty()) {
                     return;
                 }
                 zones.forEach(e -> {
+                    AABB box = new AABB(e.start().x + 0.5, e.start().y,e.start().z + 0.5, e.end().x + 0.5,e.end().y + 0.5,e.end().z + 0.5);
                     final Vector3f color = ZPImGuiCreativeUtilityUI.currentSelectedZoneID != null && ZPImGuiCreativeUtilityUI.currentSelectedZoneID.equals(e.uniqueId()) ? new Vector3f(1.0f, 0.0f, 0.0f) : new Vector3f(1.0f);
-                    ZPRenderLines.drawAABB(event.getPoseStack(), new Vector3f(e.start()).add(0.5f, 0.0f, 0.5f), new Vector3f(e.end()).add(0.5f, 0.5f, 0.5f), color.x, color.y, color.z, 1.0f);
+                    ZPRenderLines.drawBoxDebug(event.getPoseStack(), consumer, box, color.x, color.y, color.z, 1.0f);
                 });
+                buffers.endBatch(RenderType.lines());
                 //GL46.glEnable(GL46.GL_DEPTH_TEST);
             }
         }

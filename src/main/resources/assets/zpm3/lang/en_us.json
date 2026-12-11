@@ -9,6 +9,7 @@
   "tab.zpm3.misc": "ZP3 Miscellaneous",
   "tab.zpm3.armor": "Armor",
 
+  "block.zpm3.inf_fire_cobblestone": "(InfFire) Cobblestone",
   "block.zpm3.anti_zombie": "(Admin) Anti-Zombie",
   "block.zpm3.block_lamp": "Lamp",
   "block.zpm3.block_lamp_off": "Lamp (Off)",
@@ -393,5 +394,7 @@
   "key.zpm3.reload": "Reload",
   "ui.zpm3.configSettings": "Configuration Settings",
   "ui.zpm3.folder": "Directory",
-  "ui.zpm3.launch": "Launch"
+  "ui.zpm3.launch": "Launch",
+
+  "generator.zpm3.zpm_default": "ZPM Default"
 }

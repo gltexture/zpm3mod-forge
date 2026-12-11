@@ -28,6 +28,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
@@ -114,14 +115,15 @@ public class ZPAcidBottleEntity extends ZPThrowableEntity {
         super.onHitEntity(pResult);
         Entity entity = pResult.getEntity();
         if (!entity.level().isClientSide()) {
-            ZPEntityStat.ACID.add(entity, ZPCombatConfig.ACID_BOTTLE_DIRECT_HIT_AFFECT_TIME.getVar());
-            entity.hurt(this.damageSources().thrown(this, this.getOwner()), ZPCombatConfig.ACID_BOTTLE_DAMAGE.getVar());
-            this.affectSplash(entity);
+            if (entity.hurt(this.damageSources().thrown(this, this.getOwner()), ZPCombatConfig.ACID_BOTTLE_DAMAGE.getVar())) {
+                ZPEntityStat.ACID.add(entity, ZPCombatConfig.ACID_BOTTLE_DIRECT_HIT_AFFECT_TIME.getVar());
+                this.affectSplash(entity);
+            }
         }
     }
 
     @Override
-    protected void onHitBlock(BlockHitResult pResult) {
+    protected void onHitBlock(@NotNull BlockHitResult pResult) {
         super.onHitBlock(pResult);
         if (!this.level().isClientSide) {
             this.affectSplash(null);
@@ -159,6 +161,16 @@ public class ZPAcidBottleEntity extends ZPThrowableEntity {
                 Level level = this.level();
                 AABB area = new AABB(center, center).inflate(radius);
                 for (Entity target : level.getEntitiesOfClass(Entity.class, area, e -> e != hitEntity && (e instanceof LivingEntity || e instanceof ItemEntity))) {
+                    if (target instanceof Player) {
+                        if (ZPZoneChecks.INSTANCE.isNoPlayersDamage(level, target)) {
+                            continue;
+                        }
+                        if (this.getOwner() instanceof Player attacker) {
+                            if (ZPZoneChecks.INSTANCE.isNoPlayersPvp(level, target)) {
+                                continue;
+                            }
+                        }
+                    }
                     Vec3 targetCenter = target.getBoundingBox().getCenter();
                     final double dist = center.distanceTo(targetCenter);
                     if (dist > radius) {

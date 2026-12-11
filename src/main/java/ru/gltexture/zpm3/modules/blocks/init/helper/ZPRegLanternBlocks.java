@@ -20,6 +20,7 @@
 
 package ru.gltexture.zpm3.modules.blocks.init.helper;
 
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -42,6 +43,7 @@ public abstract class ZPRegLanternBlocks {
         ).afterCreated((e, utils) -> {
             utils.loot().addSelfDropLootTable(e);
             utils.blocks().addTagToBlock(e, ZPTags.B_CRASH_BY_BULLET);
+            utils.blocks().addTagToBlock(e, BlockTags.MINEABLE_WITH_PICKAXE);
             ZPUtility.sides().onlyClient(() -> {
                 utils.blocks().setBlockItemModelExecutor(e, DefaultBlockModelExecutors.getDefaultLantern(), DefaultBlockItemModelExecutors.getDefaultItemAs2DTexture("item/blocks/lantern2"));
                 utils.blocks().addBlockModelSimpleOneTexture(e, ZPDataGenHelper.DEFAULT_LANTERN, "lantern", ZPDataGenHelper.LANTERN_BLOCKS_DIRECTORY);
@@ -53,6 +55,7 @@ public abstract class ZPRegLanternBlocks {
         ).afterCreated((e, utils) -> {
             utils.loot().addSelfDropLootTable(e);
             utils.blocks().addTagToBlock(e, ZPTags.B_CRASH_BY_BULLET);
+            utils.blocks().addTagToBlock(e, BlockTags.MINEABLE_WITH_PICKAXE);
             ZPUtility.sides().onlyClient(() -> {
                 utils.blocks().setBlockItemModelExecutor(e, DefaultBlockModelExecutors.getDefaultLantern(), DefaultBlockItemModelExecutors.getDefaultItemAs2DTexture("item/blocks/lantern3"));
                 utils.blocks().addBlockModelSimpleOneTexture(e, ZPDataGenHelper.DEFAULT_LANTERN, "lantern", ZPDataGenHelper.LANTERN_BLOCKS_DIRECTORY);
@@ -64,6 +67,7 @@ public abstract class ZPRegLanternBlocks {
         ).afterCreated((e, utils) -> {
             utils.loot().addSelfDropLootTable(e);
             utils.blocks().addTagToBlock(e, ZPTags.B_CRASH_BY_BULLET);
+            utils.blocks().addTagToBlock(e, BlockTags.MINEABLE_WITH_PICKAXE);
             ZPUtility.sides().onlyClient(() -> {
                 utils.blocks().setBlockItemModelExecutor(e, DefaultBlockModelExecutors.getDefaultLantern(), DefaultBlockItemModelExecutors.getDefaultItemAs2DTexture("item/blocks/lantern4"));
                 utils.blocks().addBlockModelSimpleOneTexture(e, ZPDataGenHelper.DEFAULT_LANTERN, "lantern", ZPDataGenHelper.LANTERN_BLOCKS_DIRECTORY);
@@ -75,6 +79,7 @@ public abstract class ZPRegLanternBlocks {
         ).afterCreated((e, utils) -> {
             utils.loot().addSelfDropLootTable(e);
             utils.blocks().addTagToBlock(e, ZPTags.B_CRASH_BY_BULLET);
+            utils.blocks().addTagToBlock(e, BlockTags.MINEABLE_WITH_PICKAXE);
             ZPUtility.sides().onlyClient(() -> {
                 utils.blocks().setBlockItemModelExecutor(e, DefaultBlockModelExecutors.getDefaultLantern(), DefaultBlockItemModelExecutors.getDefaultItemAs2DTexture("item/blocks/lantern5"));
                 utils.blocks().addBlockModelSimpleOneTexture(e, ZPDataGenHelper.DEFAULT_LANTERN, "lantern", ZPDataGenHelper.LANTERN_BLOCKS_DIRECTORY);

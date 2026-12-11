@@ -64,7 +64,7 @@ public class ZPArchivedMapInfoScrollScreen extends ScrollPanel {
         height += font.lineHeight * 4;
         height += PADDING * 4;
         height += 6;
-        height += this.font.split(Component.literal(this.data.description()), this.width - PADDING * 2).size() * this.font.lineHeight;
+        height += this.font.split(this.data.description(), this.width - PADDING * 2).size() * this.font.lineHeight;
         return height + PADDING;
     }
 
@@ -111,8 +111,10 @@ public class ZPArchivedMapInfoScrollScreen extends ScrollPanel {
         y += PADDING;
         graphics.drawString(this.font, "Recommended Players: " + this.data.recommendedPlayers(), X + PADDING, y, 0xCCCCCC);
         y += PADDING + 6;
-        for (FormattedCharSequence line : this.font.split(Component.literal(this.data.description()), maxWidth)) {
-            graphics.drawString(font, line, X + PADDING, y, 0xE8D0A6);
+
+
+        for (FormattedCharSequence line : this.font.split(this.data.description(), maxWidth)) {
+            graphics.drawString(font, line, X + PADDING, y, 0xFFFFFFFF);
             y += this.font.lineHeight;
         }
     }

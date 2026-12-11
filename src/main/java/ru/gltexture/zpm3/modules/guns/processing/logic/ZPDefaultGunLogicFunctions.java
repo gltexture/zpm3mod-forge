@@ -22,6 +22,7 @@ package ru.gltexture.zpm3.modules.guns.processing.logic;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
@@ -105,7 +106,6 @@ public abstract class ZPDefaultGunLogicFunctions {
                 return false;
             }
             if (!item.isUnloadingOrReloading(player, itemStack) && item.getCurrentShootCooldown(player, itemStack) <= 0) {
-                ZombiePlague3.netClient().sendToServer(new ZPGunActionPacket(player.getId(), ZPGunActionPacket.SHOT, isRightHand));
                 if (currentAmmo > 0 && !item.isJammed(player, itemStack)) {
                     float recoil = item.getGunProperties().getClientVerticalRecoil();
                     if (item.getGunProperties().getHeldType().equals(ZPBaseGun.GunProperties.HeldType.RIFLE)) {
@@ -120,6 +120,7 @@ public abstract class ZPDefaultGunLogicFunctions {
                         return false;
                     }
                     {
+                        ZombiePlague3.netClient().sendToServer(new ZPGunActionPacket(player.getId(), ZPGunActionPacket.SHOT, isRightHand));
                         item.setCurrentShootCooldown(player, itemStack, shootCooldownNominal);
                         ((ZPClientCallbacksManager) ZombiePlague3.getClientManager().getCallbacksManager()).triggerGunShots(player, item, itemStack, new GunClientData_Shot(isRightHand, ZPDefaultGunLogicFunctions.recoilReduction(player) * recoilStrength, 0.25f));
                         item.setCurrentAmmo(player, itemStack, item.getCurrentAmmo(player, itemStack) - 1);
@@ -143,6 +144,7 @@ public abstract class ZPDefaultGunLogicFunctions {
                         return false;
                     }
                     {
+                        ZombiePlague3.netClient().sendToServer(new ZPGunActionPacket(player.getId(), ZPGunActionPacket.SHOT, isRightHand));
                         ZPDefaultGunLogicFunctions.localSound(item.emptyAmmoSound(), item);
                         item.setCurrentShootCooldown(player, itemStack, 4);
                         ((ZPClientCallbacksManager) ZombiePlague3.getClientManager().getCallbacksManager()).triggerGunShots(player, item, itemStack, new GunClientData_Shot(isRightHand, -1f, -1f));
@@ -151,7 +153,7 @@ public abstract class ZPDefaultGunLogicFunctions {
                 return true;
             }
         } else {
-            final ZPEventDef.Cancellable cancellable = new ZPEventBus_ClientGuns.ClientGunShotEvent(player, item, itemStack, new GunClientData_Shot(isRightHand, item.getGunProperties().getClientVerticalRecoil(), 0.25f));
+            final ZPEventDef.Cancellable cancellable = new ZPEventBus_ClientGuns.ClientGunShotEvent(player, item, itemStack, new GunClientData_Shot(isRightHand, -1, 0.25f));
             ZP_EventsManager.pushEvent((ZPEventDef.IEvent) cancellable);
             if (cancellable.isCancelled()) {
                 return false;
@@ -159,6 +161,7 @@ public abstract class ZPDefaultGunLogicFunctions {
             if (item.getGunProperties().getFireSound() != null) {
                 ZPDefaultGunLogicFunctions.globalSound(item.getGunProperties().getFireSound().get(), item, player);
             }
+            ((ZPClientCallbacksManager) ZombiePlague3.getClientManager().getCallbacksManager()).triggerGunShots(player, item, itemStack, new GunClientData_Shot(isRightHand, 1, 0.25f));
             return true;
         }
         return false;
@@ -175,7 +178,6 @@ public abstract class ZPDefaultGunLogicFunctions {
                 return false;
             }
             if (!item.isUnloadingOrReloading(player, itemStack) && item.getCurrentShootCooldown(player, itemStack) <= 0) {
-                ZombiePlague3.netClient().sendToServer(new ZPGunActionPacket(player.getId(), ZPGunActionPacket.SHOT, isRightHand));
                 if (currentAmmo > 0 && !item.isJammed(player, itemStack)) {
                     float recoil = item.getGunProperties().getClientVerticalRecoil();
                     if (item.getGunProperties().getHeldType().equals(ZPBaseGun.GunProperties.HeldType.RIFLE)) {
@@ -193,6 +195,7 @@ public abstract class ZPDefaultGunLogicFunctions {
                         if (item.getGunProperties().getFireSound() != null) {
                             ZPDefaultGunLogicFunctions.localSound(item.getGunProperties().getFireSound().get(), item);
                         }
+                        ZombiePlague3.netClient().sendToServer(new ZPGunActionPacket(player.getId(), ZPGunActionPacket.SHOT, isRightHand));
                         item.setCurrentShootCooldown(player, itemStack, shootCooldownNominal);
                         ((ZPClientCallbacksManager) ZombiePlague3.getClientManager().getCallbacksManager()).triggerGunShots(player, item, itemStack, new GunClientData_Shot(isRightHand, ZPDefaultGunLogicFunctions.recoilReduction(player) * recoilStrength, 0.25f));
                         item.setCurrentAmmo(player, itemStack, item.getCurrentAmmo(player, itemStack) - 1);
@@ -213,6 +216,7 @@ public abstract class ZPDefaultGunLogicFunctions {
                         return false;
                     }
                     {
+                        ZombiePlague3.netClient().sendToServer(new ZPGunActionPacket(player.getId(), ZPGunActionPacket.SHOT, isRightHand));
                         ZPDefaultGunLogicFunctions.localSound(item.emptyAmmoSound(), item);
                         item.setCurrentShootCooldown(player, itemStack, 4);
                         ((ZPClientCallbacksManager) ZombiePlague3.getClientManager().getCallbacksManager()).triggerGunShots(player, item, itemStack, new GunClientData_Shot(isRightHand, -1f, -1f));
@@ -221,7 +225,7 @@ public abstract class ZPDefaultGunLogicFunctions {
                 return true;
             }
         } else {
-            final ZPEventDef.Cancellable cancellable = new ZPEventBus_ClientGuns.ClientGunEmptyShotEvent(player, item, itemStack, isRightHand);
+            final ZPEventDef.Cancellable cancellable = new ZPEventBus_ClientGuns.ClientGunShotEvent(player, item, itemStack, new GunClientData_Shot(isRightHand, -1, 0.25f));
             ZP_EventsManager.pushEvent((ZPEventDef.IEvent) cancellable);
             if (cancellable.isCancelled()) {
                 return false;
@@ -229,6 +233,7 @@ public abstract class ZPDefaultGunLogicFunctions {
             if (item.getGunProperties().getFireSound() != null) {
                 ZPDefaultGunLogicFunctions.globalSound(item.getGunProperties().getFireSound().get(), item, player);
             }
+            ((ZPClientCallbacksManager) ZombiePlague3.getClientManager().getCallbacksManager()).triggerGunShots(player, item, itemStack, new GunClientData_Shot(isRightHand, 1, 0.25f));
             return true;
         }
 
@@ -284,7 +289,7 @@ public abstract class ZPDefaultGunLogicFunctions {
             }
         } else {
             if (item.getGunProperties().getReloadSound() != null) {
-                ZPDefaultGunLogicFunctions.globalSound(item.getGunProperties().getReloadSound().get(), item, player);
+                ZPDefaultGunLogicFunctions.globalSound(item.getGunProperties().getReloadSound().get(), item, player, true);
             }
             ((ZPClientCallbacksManager) ZombiePlague3.getClientManager().getCallbacksManager()).triggerReloadingStart(player, item, itemStack, new GunActionData_Reload(isRightHand));
             return true;
@@ -354,7 +359,7 @@ public abstract class ZPDefaultGunLogicFunctions {
             }
         } else {
             if (item.getGunProperties().getReloadSound() != null) {
-                ZPDefaultGunLogicFunctions.globalSound(item.getGunProperties().getReloadSound().get(), item, player);
+                ZPDefaultGunLogicFunctions.globalSound(item.getGunProperties().getReloadSound().get(), item, player, true);
             }
             ((ZPClientCallbacksManager) ZombiePlague3.getClientManager().getCallbacksManager()).triggerReloadingStart(player, item, itemStack, new GunActionData_Reload(isRightHand));
             return true;
@@ -432,6 +437,21 @@ public abstract class ZPDefaultGunLogicFunctions {
             item.setCurrentReloadCooldown(pEntity, pStack, 0);
             item.setReloading(pEntity, pStack, false);
             item.setUnloading(pEntity, pStack, false);
+        }
+    }
+
+    public static void PLAY_EMPTY_SHOT_ON_SEVER(@NotNull Level level, @NotNull Player player, @NotNull ZPBaseGun item, @NotNull ItemStack itemStack, boolean isRightHand) {
+        final ZPEventDef.Cancellable cancellable = new ZPEventBus_ClientGuns.ClientGunShotEvent(player, item, itemStack, new GunClientData_Shot(isRightHand, item.getGunProperties().getClientVerticalRecoil(), 0.25f));
+        ZP_EventsManager.pushEvent((ZPEventDef.IEvent) cancellable);
+        if (cancellable.isCancelled()) {
+            return;
+        }
+        if (item.getCurrentShootCooldown(player, itemStack) > 0) {
+            return;
+        }
+        {
+            item.setCurrentShootCooldown(player, itemStack, 4);
+            level.playSound(player, new BlockPos(player.blockPosition()), item.emptyAmmoSound(), SoundSource.MASTER, 1.0f, 1.0f);
         }
     }
 
@@ -768,6 +788,11 @@ public abstract class ZPDefaultGunLogicFunctions {
 
     @OnlyIn(Dist.CLIENT)
     private static void globalSound(SoundEvent soundEvent, @NotNull ZPBaseGun item, @NotNull Entity entity) {
-        entity.level().playLocalSound(entity.getOnPos(), soundEvent, SoundSource.MASTER, (float) (double) item.getGunProperties().getDamage() * 16.0f, 0.95F + ZPRandom.instance.randomFloat(0.075f), true);
+        globalSound(soundEvent, item, entity, false);
+    }
+
+    @OnlyIn(Dist.CLIENT)
+    private static void globalSound(SoundEvent soundEvent, @NotNull ZPBaseGun item, @NotNull Entity entity, boolean isReload) {
+        entity.level().playLocalSound(entity.getOnPos(), soundEvent, SoundSource.MASTER, isReload ? 2.0f : (float) Math.min(18.0f + (double) item.getGunProperties().getDamage() * 2.0f, 36.0f), 0.95F + ZPRandom.instance.randomFloat(0.075f), false);
     }
 }

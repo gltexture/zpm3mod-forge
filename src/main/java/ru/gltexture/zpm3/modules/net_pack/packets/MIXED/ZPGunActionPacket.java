@@ -41,6 +41,7 @@ import ru.gltexture.zpm3.modules.guns.item.ZPBaseGun;
 import ru.gltexture.zpm3.engine.core.ZombiePlague3;
 import ru.gltexture.zpm3.engine.network.ZPNetwork;
 import ru.gltexture.zpm3.engine.service.ZPUtility;
+import ru.gltexture.zpm3.modules.guns.processing.logic.ZPDefaultGunLogicFunctions;
 
 import java.util.Objects;
 
@@ -88,7 +89,7 @@ public class ZPGunActionPacket implements ZPNetwork.ZPPacket {
                     switch (this.action) {
                         case ZPGunActionPacket.SHOT -> {
                             if (baseGun.getCurrentAmmo(sender, stack) <= 0) {
-                                serverLevel.playSound(sender, new BlockPos(sender.blockPosition()), baseGun.emptyAmmoSound(), SoundSource.MASTER, 1.0f, 1.0f);
+                                ZPDefaultGunLogicFunctions.PLAY_EMPTY_SHOT_ON_SEVER(serverLevel, sender, baseGun, stack, this.isRightHand);
                             } else {
                                 if (baseGun.getServerGunLogic().tryToShoot(serverLevel, sender, baseGun, stack, this.isRightHand)) {
                                     this.sendPacketFromServer(sender, serverLevel);

@@ -9,6 +9,7 @@
   "tab.zpm3.misc": "ZP3 Разное",
   "tab.zpm3.armor": "Броня",
 
+  "block.zpm3.inf_fire_cobblestone": "(Беск. ист. огня) Булыжник",
   "block.zpm3.anti_zombie": "(Admin) Анти-Зомби",
   "block.zpm3.block_lamp": "Лампа",
   "block.zpm3.block_lamp_off": "Лампа (выключена)",
@@ -388,5 +389,7 @@
   "key.zpm3.reload": "Перезарядить",
   "ui.zpm3.configSettings": "Настройки конфигурации",
   "ui.zpm3.folder": "Каталог",
-  "ui.zpm3.launch": "Запуск"
+  "ui.zpm3.launch": "Запуск",
+
+  "generator.zpm3.zpm_default": "ZPM Default"
 }

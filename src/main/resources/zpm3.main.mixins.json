@@ -6,6 +6,7 @@
   "plugin": "ru.gltexture.zpm3.engine.mixins.ZPMixinPlugin",
   "refmap": "zpm3.refmap.json",
   "mixins": [
+    "common.ZP_SurvivalMinecraftExtreme_MapFix",
     "common.ZPCookingRecipeMixin",
     "common.ZPDefaultBiomeMobSpawnsMixin",
     "common.ZPRecipeRemoverMixin",
@@ -14,7 +15,6 @@
   ],
   "client": [
     "client.ZPClientLevelSlowdownTimeMixin",
-    "client.ZPGameRendererAfterHandMixin",
     "client.ZPItemHookReequipFixMixin",
     "client.ZPItemMixin",
     "client.ZPLocalPlayerMixin",
@@ -23,6 +23,7 @@
     "client.fix.ZPTextureAtlasFixMixin",
     "client.render.ZPArmorLayerMixin",
     "client.render.ZPGameLightMapMixin",
+    "client.render.ZPGameRendererAfterHandMixin",
     "client.render.ZPGameRendererFovAccessor",
     "client.render.ZPGameRendererFovFixMixin",
     "client.render.ZPItemRenderLayerMixin",

@@ -85,7 +85,7 @@ public class ZPLootCasesModule extends ZPModule {
         //assetEntry.addEventClass(ZPFreeCameraEvents.class);
         ZPUtility.sides().onlyClient(() -> {
             if (ZPUtility.isDataGen()) {
-                context.registerSyntheticLootTable(ZPLootCasesModule.loot_debris);
+                context.registerSyntheticLootTable(ZPLootCasesModule.loot_junk);
                 context.registerSyntheticLootCase(ZPLootCasesModule.Case__debris);
                 context.registerSyntheticLootTable(ZPLootCasesModule.loot_village_tier1);
                 context.registerSyntheticLootCase(ZPLootCasesModule.Case__loot_village_tier1);
@@ -184,9 +184,9 @@ public class ZPLootCasesModule extends ZPModule {
     //36000
 
     public static final ZPSyntheticLootCaseDescription Case__debris = new ZPSyntheticLootCaseDescription(
-            "zpm3:loot_debris",
-            "loot_debris",
-            "loot_debris/tier",
+            "zpm3:loot_junk",
+            "loot_junk",
+            "loot_junk/tier",
             -1.0f,
             36000
     );
@@ -442,7 +442,7 @@ public class ZPLootCasesModule extends ZPModule {
 
     public static final ZPLootTable loot_chemzone_endgame = ZPLootTable.builder("loot_chemzone_endgame")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"),
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"),
                     new ZPLootTable.TableExtension("zpm3:loot_military_tier3",
                             new ZPLootTable.RollRules(1.0f, 1, 2, ZPRandomization.power(6.0f))),
                     new ZPLootTable.TableExtension("zpm3:loot_radiation",
@@ -562,7 +562,7 @@ public class ZPLootCasesModule extends ZPModule {
 
     public static final ZPLootTable loot_toxic_zone = ZPLootTable.builder("loot_toxic_zone")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"),
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"),
                     ZPLootTable.TableExtension.defaultInst("zpm3:loot_city_tier2")
             )
             .commonGroup("aqualung", 20,
@@ -640,7 +640,7 @@ public class ZPLootCasesModule extends ZPModule {
 
     public static final ZPLootTable loot_radiation_zone = ZPLootTable.builder("loot_radiation_zone")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"),
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"),
                     new ZPLootTable.TableExtension("zpm3:loot_military_tier2",
                             new ZPLootTable.RollRules(0.50f, 1, 1, ZPRandomization.uniform())),
                     new ZPLootTable.TableExtension("zpm3:loot_hospital_tier2",
@@ -730,7 +730,7 @@ public class ZPLootCasesModule extends ZPModule {
 
     public static final ZPLootTable loot_military_tier3 = ZPLootTable.builder("loot_military_tier3")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"),
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"),
                     new ZPLootTable.TableExtension("zpm3:loot_military_tier2",
                             new ZPLootTable.RollRules(0.40f, 1, 1, ZPRandomization.uniform()))
             )
@@ -759,6 +759,10 @@ public class ZPLootCasesModule extends ZPModule {
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
                                     0, 5, ZPRandomization.power(1.25f)))
+                    .addBreakable("zpm3:shotgun",    3, 0.5f, 1.0f,
+                            nbt -> nbt.addRandom(
+                                    "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
+                                    3, 6, ZPRandomization.power(1.5f)))
             )
             .commonGroup("ammunition", 25,
                     new ZPLootTable.RollRules(1.0f, 2, 4, ZPRandomization.power(1.25f)), (g) -> g
@@ -769,6 +773,7 @@ public class ZPLootCasesModule extends ZPModule {
                             .addNonBreakable("zpm3:_machinegun", 3, 16, 32, ZPRandomization.power(1.5f))
                             .addNonBreakable("zpm3:_m16",        5, 16, 32, ZPRandomization.power(1.5f))
                             .addNonBreakable("zpm3:_uzi",        3, 16, 32, ZPRandomization.power(1.5f))
+                            .addNonBreakable("zpm3:_shotgun",        4, 6, 12, ZPRandomization.power(1.5f))
             )
             .commonGroup("night_vision", 8, (g) -> g
                     .addBreakable("zpm3:night_vision_goggles", 5, 0.50f, 0.85f)
@@ -841,7 +846,7 @@ public class ZPLootCasesModule extends ZPModule {
 
     public static final ZPLootTable loot_military_tier2 = ZPLootTable.builder("loot_military_tier2")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"),
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"),
                     new ZPLootTable.TableExtension("zpm3:loot_military_tier1",
                             new ZPLootTable.RollRules(0.50f, 1, 1, ZPRandomization.uniform()))
             )
@@ -952,7 +957,7 @@ public class ZPLootCasesModule extends ZPModule {
 
     public static final ZPLootTable loot_military_tier1 = ZPLootTable.builder("loot_military_tier1")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("camo_equipment", 28,
                     new ZPLootTable.RollRules(1.0f, 1, 3, ZPRandomization.power(2.5f)), (g) -> g
@@ -977,7 +982,7 @@ public class ZPLootCasesModule extends ZPModule {
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
                                     0, 12, ZPRandomization.power(2.0f)))
-                    .addBreakable("zpm3:uzi",    4, 0.25f, 0.55f,
+                    .addBreakable("zpm3:uzi",    4, 0.6f, 1.0f,
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
                                     0, 30, ZPRandomization.power(2.0f)))
@@ -989,7 +994,11 @@ public class ZPLootCasesModule extends ZPModule {
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
                                     0, 5, ZPRandomization.power(2.0f)))
-                            .addBreakable("zpm3:iron_club", 5, 0.35f, 0.70f)
+                    .addBreakable("zpm3:shotgun",    1, 0.1f, 0.3f,
+                            nbt -> nbt.addRandom(
+                                    "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
+                                    0, 3, ZPRandomization.power(1.5f)))
+                    .addBreakable("zpm3:iron_club", 5, 0.35f, 0.70f)
             )
             .commonGroup("ammunition", 25,
                     new ZPLootTable.RollRules(1.0f, 2, 4, ZPRandomization.power(1.5f)), (g) -> g
@@ -997,6 +1006,7 @@ public class ZPLootCasesModule extends ZPModule {
                             .addNonBreakable("zpm3:_uzi",   5, 8, 32, ZPRandomization.power(1.5f))
                             .addNonBreakable("zpm3:_mp5",   4, 8, 32, ZPRandomization.power(1.5f))
                             .addNonBreakable("zpm3:_mosin", 3, 4, 16, ZPRandomization.power(1.5f))
+                            .addNonBreakable("zpm3:_shotgun", 1, 1, 4, ZPRandomization.power(1.5f))
                             .addNonBreakable("minecraft:arrow", 5, 8, 28, ZPRandomization.power(1.5f))
             )
             .commonGroup("weapons", 10,
@@ -1037,13 +1047,13 @@ public class ZPLootCasesModule extends ZPModule {
                     .addNonBreakable("zpm3:sandbag",     3, 8, 16)
                     .addNonBreakable("minecraft:iron_ingot", 2, 1, 3)
                     .addBreakable("minecraft:diamond_sword", 1, 0.15f, 0.30f))
-            .build(new ZPLootTable.RollRules(0.85f, 1, 2, ZPRandomization.power(2.0f)));
+            .build(new ZPLootTable.RollRules(0.85f, 1, 1, ZPRandomization.power(2.0f)));
 
     // ====================================================
 
     public static final ZPLootTable loot_submarine = ZPLootTable.builder("loot_submarine")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("radiation_protection", 22,
                     new ZPLootTable.RollRules(1.0f, 1, 2, ZPRandomization.power(8.0f)), (g) -> g
@@ -1156,7 +1166,7 @@ public class ZPLootCasesModule extends ZPModule {
 
     public static final ZPLootTable loot_ammunition_tier3 = ZPLootTable.builder("loot_ammunition_tier3")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("pistol_ammunition", 25,
                     new ZPLootTable.RollRules(1.0f, 1, 3, ZPRandomization.power(1.5f)), (g) -> g
@@ -1213,7 +1223,7 @@ public class ZPLootCasesModule extends ZPModule {
 
     public static final ZPLootTable loot_ammunition_tier2 = ZPLootTable.builder("loot_ammunition_tier2")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("pistol_ammunition", 28,
                     new ZPLootTable.RollRules(1.0f, 1, 3, ZPRandomization.power(1.5f)), (g) -> g
@@ -1272,7 +1282,7 @@ public class ZPLootCasesModule extends ZPModule {
 
     public static final ZPLootTable loot_ammunition_tier1 = ZPLootTable.builder("loot_ammunition_tier1")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("pistol_ammunition", 35,
                     new ZPLootTable.RollRules(1.0f, 1, 3, ZPRandomization.power(1.5f)), (g) -> g
@@ -1315,7 +1325,7 @@ public class ZPLootCasesModule extends ZPModule {
 
     public static final ZPLootTable loot_hospital_tier2 = ZPLootTable.builder("loot_hospital_tier2")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"),
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"),
                     new ZPLootTable.TableExtension("zpm3:loot_pharmacy_tier2",
                             new ZPLootTable.RollRules(0.10f, 1, 1, ZPRandomization.uniform())),
                     new ZPLootTable.TableExtension("zpm3:loot_hospital_tier1",
@@ -1378,13 +1388,13 @@ public class ZPLootCasesModule extends ZPModule {
                     .addNonBreakable("zpm3:aid_kit",               2, 1)
                     .addNonBreakable("zpm3:radiation_protection_pill", 1, 1)
             )
-            .build(new ZPLootTable.RollRules(0.85f, 1, 3, ZPRandomization.power(2.5f)));
+            .build(new ZPLootTable.RollRules(0.85f, 1, 2, ZPRandomization.power(2.5f)));
 
     // ====================================================
 
     public static final ZPLootTable loot_hospital_tier1 = ZPLootTable.builder("loot_hospital_tier1")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"),
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"),
                     new ZPLootTable.TableExtension("zpm3:loot_pharmacy_tier1",
                             new ZPLootTable.RollRules(0.25f, 1, 1, ZPRandomization.uniform()))
             )
@@ -1441,13 +1451,13 @@ public class ZPLootCasesModule extends ZPModule {
                     .addNonBreakable("zpm3:better_vision_pill",    2, 1)
                     .addNonBreakable("zpm3:chisel_material",       2, 1)
             )
-            .build(new ZPLootTable.RollRules(0.75f, 1, 2, ZPRandomization.power(2.5f)));
+            .build(new ZPLootTable.RollRules(0.75f, 1, 1, ZPRandomization.power(2.5f)));
 
     // ====================================================
 
     public static final ZPLootTable loot_pharmacy_tier2 = ZPLootTable.builder("loot_pharmacy_tier2")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"),
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"),
                     new ZPLootTable.TableExtension("zpm3:loot_city_tier1",
                             new ZPLootTable.RollRules(0.70f, 1, 1, ZPRandomization.uniform()))
             )
@@ -1505,7 +1515,7 @@ public class ZPLootCasesModule extends ZPModule {
 
     public static final ZPLootTable loot_pharmacy_tier1 = ZPLootTable.builder("loot_pharmacy_tier1")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"),
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"),
                     new ZPLootTable.TableExtension("zpm3:loot_city_tier1", new ZPLootTable.RollRules(0.30f, 1, 1, ZPRandomization.uniform()))
             )
             .commonGroup("medical_supplies", 50, new ZPLootTable.RollRules(1.0f, 1, 2, ZPRandomization.power(4.0f)), (g) -> g
@@ -1546,7 +1556,7 @@ public class ZPLootCasesModule extends ZPModule {
     public static final ZPLootTable loot_fishing_tier2 = ZPLootTable.builder("loot_fishing_tier2")
             .extendBy(new ZPLootTable.TableExtension("zpm3:loot_fishing_tier1", new ZPLootTable.RollRules(0.10f, 1, 1, ZPRandomization.uniform())),
                     ZPLootTable.TableExtension.defaultInst("zpm3:loot_village_tier3"),
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("aqualung", 20, new ZPLootTable.RollRules(1.0f, 1, 2, ZPRandomization.power(8.0f)), (g) -> g
                             .addBreakable("zpm3:aqualung_costume_helmet", 3, 0.30f, 0.70f, ZPRandomization.power(2.0f))
@@ -1621,7 +1631,7 @@ public class ZPLootCasesModule extends ZPModule {
 
     public static final ZPLootTable loot_fishing_tier1 = ZPLootTable.builder("loot_fishing_tier1")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"),
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"),
                     ZPLootTable.TableExtension.defaultInst("zpm3:loot_village_tier2")
             )
             .commonGroup("aqualung", 12, (g) -> g
@@ -1678,7 +1688,7 @@ public class ZPLootCasesModule extends ZPModule {
                     .addNonBreakable("minecraft:gold_nugget",    3, 1, 5)
                     .addNonBreakable("minecraft:emerald",         1, 1)
             )
-            .build(new ZPLootTable.RollRules(0.85f, 1, 2, ZPRandomization.power(3.0f)));
+            .build(new ZPLootTable.RollRules(0.85f, 1, 1, ZPRandomization.power(3.0f)));
 
     // ====================================================
 
@@ -1686,12 +1696,12 @@ public class ZPLootCasesModule extends ZPModule {
             .extendBy(
                     new ZPLootTable.TableExtension("zpm3:loot_police_tier2", new ZPLootTable.RollRules(0.50f, 1, 1, ZPRandomization.uniform())),
                     ZPLootTable.TableExtension.defaultInst("zpm3:loot_city_tier3"),
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("firearms_pistols", 18, (g) -> g
                     .addBreakable("zpm3:makarov",  4, 0.70f, 0.95f,
                             nbt -> nbt.addRandom("zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(), 0, 8, ZPRandomization.power(2.0f)))
-                    .addBreakable("zpm3:usp",      5, 0.65f, 0.90f,
+                    .addBreakable("zpm3:usp",      5, 0.65f, 1.0f,
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
                                     0, 10, ZPRandomization.power(2.0f)))
@@ -1708,16 +1718,16 @@ public class ZPLootCasesModule extends ZPModule {
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
                                     0, 1, ZPRandomization.power(2.0f))))
             .commonGroup("firearms_automatic", 7, (g) -> g
-                    .addBreakable("zpm3:uzi", 4, 0.50f, 0.80f,
+                    .addBreakable("zpm3:uzi", 4, 0.50f, 1.0f,
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
                                     0, 30, ZPRandomization.power(2.0f)))
-                    .addBreakable("zpm3:mp5", 1, 0.05f, 0.25f,
+                    .addBreakable("zpm3:mp5", 1, 0.5f, 1.0f,
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
                                     0, 20, ZPRandomization.power(1.5f))))
             .commonGroup("firearms_special", 8, (g) -> g
-                    .addBreakable("zpm3:shotgun", 3, 0.05f, 0.20f,
+                    .addBreakable("zpm3:shotgun", 3, 0.5f, 1.0f,
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
                                     0, 6, ZPRandomization.power(1.5f)))
@@ -1728,19 +1738,19 @@ public class ZPLootCasesModule extends ZPModule {
             .commonGroup("ammunition", 35,
                     new ZPLootTable.RollRules(
                             1.0f, 2, 5, ZPRandomization.power(1.20f)), (g) -> g
-                            .addNonBreakable("zpm3:_makarov",         5, 2, 16,
+                            .addNonBreakable("zpm3:_makarov",         5, 16, 32,
                                     ZPRandomization.power(1.5f))
-                            .addNonBreakable("zpm3:_usp",             6, 2, 20,
+                            .addNonBreakable("zpm3:_usp",             6, 16, 32,
                                     ZPRandomization.power(1.5f))
-                            .addNonBreakable("zpm3:_m1911",           5, 2, 18,
+                            .addNonBreakable("zpm3:_m1911",           5, 16, 32,
                                     ZPRandomization.power(1.5f))
-                            .addNonBreakable("zpm3:_colt",            5, 2, 16,
+                            .addNonBreakable("zpm3:_colt",            5, 4, 16,
                                     ZPRandomization.power(1.5f))
-                            .addNonBreakable("zpm3:_uzi",             6, 2, 24,
+                            .addNonBreakable("zpm3:_uzi",             6, 16, 32,
                                     ZPRandomization.power(1.5f))
-                            .addNonBreakable("zpm3:_shotgun",         4, 1, 6,
+                            .addNonBreakable("zpm3:_shotgun",         4, 2, 12,
                                     ZPRandomization.power(1.25f))
-                            .addNonBreakable("zpm3:_mp5",             3, 1, 8,
+                            .addNonBreakable("zpm3:_mp5",             3, 12, 24,
                                     ZPRandomization.power(1.25f))
                             .addNonBreakable("zpm3:_mosin",           2, 1, 4,
                                     ZPRandomization.power(1.5f)))
@@ -1808,7 +1818,7 @@ public class ZPLootCasesModule extends ZPModule {
     public static final ZPLootTable loot_police_tier2 = ZPLootTable.builder("loot_police_tier2")
             .extendBy(
                     ZPLootTable.TableExtension.defaultInst("zpm3:loot_city_tier2"),
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"),
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"),
                     new ZPLootTable.TableExtension(
                             "zpm3:loot_police_tier1",
                             new ZPLootTable.RollRules(
@@ -1819,35 +1829,35 @@ public class ZPLootCasesModule extends ZPModule {
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
                                     0, 6, ZPRandomization.power(2.0f)))
-                    .addBreakable("zpm3:usp", 4, 0.45f, 0.75f,
+                    .addBreakable("zpm3:usp", 5, 0.45f, 0.75f,
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
                                     0, 8, ZPRandomization.power(2.0f)))
-                    .addBreakable("zpm3:uzi", 3, 0.25f, 0.50f,
+                    .addBreakable("zpm3:uzi", 5, 0.25f, 0.50f,
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
                                     0, 10, ZPRandomization.power(2.0f))))
             .commonGroup("firearms_special", 5, (g) -> g
-                    .addBreakable("zpm3:shotgun", 1, 0.01f, 0.05f,
+                    .addBreakable("zpm3:shotgun", 2, 0.15f, 0.5f,
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
                                     0, 4, ZPRandomization.power(1.5f)))
-                    .addBreakable("zpm3:mp5", 1, 0.01f, 0.08f,
+                    .addBreakable("zpm3:mp5", 2, 0.15f, 0.5f,
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
                                     0, 8, ZPRandomization.power(1.5f))))
             .commonGroup("ammunition", 30,
                     new ZPLootTable.RollRules(
                             1.0f, 2, 4, ZPRandomization.power(1.25f)), (g) -> g
-                            .addNonBreakable("zpm3:_usp",             5, 1, 16,
+                            .addNonBreakable("zpm3:_usp",             5, 8, 16,
                                     ZPRandomization.power(1.5f))
-                            .addNonBreakable("zpm3:_colt",            4, 1, 14,
+                            .addNonBreakable("zpm3:_colt",            4, 8, 14,
                                     ZPRandomization.power(1.5f))
-                            .addNonBreakable("zpm3:_uzi",             5, 1, 18,
+                            .addNonBreakable("zpm3:_uzi",             5, 8, 18,
                                     ZPRandomization.power(1.5f))
-                            .addNonBreakable("zpm3:_shotgun",         3, 1, 4,
+                            .addNonBreakable("zpm3:_shotgun",         3, 2, 4,
                                     ZPRandomization.power(1.25f))
-                            .addNonBreakable("zpm3:_mp5",             2, 1, 8,
+                            .addNonBreakable("zpm3:_mp5",             2, 8, 16,
                                     ZPRandomization.power(1.25f)))
             .commonGroup("equipment", 10, (g) -> g
                     .addBreakable("minecraft:iron_helmet",      2, 0.20f, 0.50f)
@@ -1901,7 +1911,7 @@ public class ZPLootCasesModule extends ZPModule {
                     .addNonBreakable("minecraft:emerald",    1, 1)
                     .addNonBreakable("zpm3:_usp",            2, 1, 8,
                             ZPRandomization.power(1.5f))
-                    .addNonBreakable("zpm3:_uzi",            2, 1, 10,
+                    .addNonBreakable("zpm3:_uzi",            2, 1, 12,
                             ZPRandomization.power(1.5f))
                     .addNonBreakable("minecraft:shield",     1, 1))
             .build(new ZPLootTable.RollRules(
@@ -1912,29 +1922,37 @@ public class ZPLootCasesModule extends ZPModule {
     public static final ZPLootTable loot_police_tier1 = ZPLootTable.builder("loot_police_tier1")
             .extendBy(
                     ZPLootTable.TableExtension.defaultInst("zpm3:loot_city_tier1"),
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("firearms", 15, (g) -> g
                     .addBreakable("zpm3:makarov", 3, 0.45f, 0.75f,
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
-                                    0, 6, ZPRandomization.power(2.0f)))
+                                    0, 6, ZPRandomization.power(1.5f)))
                     .addBreakable("zpm3:colt", 2, 0.40f, 0.65f,
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
-                                    0, 4, ZPRandomization.power(2.0f)))
+                                    0, 4, ZPRandomization.power(1.5f)))
                     .addBreakable("zpm3:m1911", 3, 0.40f, 0.70f,
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
-                                    0, 6, ZPRandomization.power(2.0f)))
+                                    0, 6, ZPRandomization.power(1.5f)))
                     .addBreakable("zpm3:usp", 2, 0.25f, 0.50f,
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
-                                    0, 6, ZPRandomization.power(2.0f)))
-                    .addBreakable("zpm3:uzi", 1, 0.10f, 0.20f,
+                                    0, 6, ZPRandomization.power(1.5f)))
+                    .addBreakable("zpm3:uzi", 2, 0.10f, 0.30f,
                             nbt -> nbt.addRandom(
                                     "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
-                                    0, 8, ZPRandomization.power(2.0f)))
+                                    0, 8, ZPRandomization.power(1.5f)))
+                    .addBreakable("zpm3:shotgun", 1, 0.05f, 0.05f,
+                            nbt -> nbt.addRandom(
+                                    "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
+                                    0, 4, ZPRandomization.power(1.5f)))
+                    .addBreakable("zpm3:mp5", 2, 0.05f, 0.05f,
+                            nbt -> nbt.addRandom(
+                                    "zpgun_s:" + ZPTagID.GUN_AMMO_INSIDE_TAG.id(),
+                                    0, 15, ZPRandomization.power(1.5f)))
             )
             .commonGroup("ammunition", 35,
                     new ZPLootTable.RollRules(
@@ -1948,6 +1966,10 @@ public class ZPLootCasesModule extends ZPModule {
                             .addNonBreakable("zpm3:_usp", 5, 2, 20,
                                     ZPRandomization.power(2.0f))
                             .addNonBreakable("zpm3:_uzi", 4, 2, 24,
+                                    ZPRandomization.power(2.0f))
+                            .addNonBreakable("zpm3:_shotgun",         2, 1, 4,
+                                    ZPRandomization.power(2.0f))
+                            .addNonBreakable("zpm3:_mp5",             2, 1, 8,
                                     ZPRandomization.power(2.0f))
             )
             .commonGroup("melee", 15, (g) -> g
@@ -2020,7 +2042,7 @@ public class ZPLootCasesModule extends ZPModule {
                     .addNonBreakable("minecraft:chain",      3, 2, 6)
                     .addNonBreakable("zpm3:chain_link",      3, 4, 16)
             )
-            .build(new ZPLootTable.RollRules(0.90f, 1, 3, ZPRandomization.power(2.0f)));
+            .build(new ZPLootTable.RollRules(0.75f, 1, 1, ZPRandomization.power(2.0f)));
 
     // ====================================================
 
@@ -2028,7 +2050,7 @@ public class ZPLootCasesModule extends ZPModule {
             .extendBy(
                     ZPLootTable.TableExtension.defaultInst("zpm3:loot_city_tier1"),
                     new ZPLootTable.TableExtension("zpm3:loot_firefighter", new ZPLootTable.RollRules(0.85f, 1, 1, ZPRandomization.uniform())),
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("professional_tools", 20, (g) -> g
                     .addBreakable("zpm3:hatchet",             6, 0.45f, 0.85f)
@@ -2126,12 +2148,12 @@ public class ZPLootCasesModule extends ZPModule {
                     .addNonBreakable("minecraft:iron_bars",     3, 2, 6)
             )
             .build(new ZPLootTable.RollRules(
-                    0.85f, 1, 2, ZPRandomization.power(2.0f)));
+                    0.8f, 1, 2, ZPRandomization.power(2.0f)));
 
     public static final ZPLootTable loot_firefighter_tier1 = ZPLootTable.builder("loot_firefighter_tier1")
             .extendBy(
                     ZPLootTable.TableExtension.defaultInst("zpm3:loot_city_tier1"),
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("firefighter_tools", 25, (g) -> g
                     .addBreakable("zpm3:hatchet",        6, 0.25f, 0.60f)
@@ -2198,13 +2220,13 @@ public class ZPLootCasesModule extends ZPModule {
                     .addNonBreakable("minecraft:campfire",    2, 1)
                     .addNonBreakable("minecraft:iron_bars",   3, 2, 6))
             .build(new ZPLootTable.RollRules(
-                    0.85f, 1, 3, ZPRandomization.power(2.0f)));
+                    0.8f, 1, 3, ZPRandomization.power(2.0f)));
 
     // ====================================================
 
     public static final ZPLootTable loot_construction_site = ZPLootTable.builder("loot_construction_site")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("tools", 30, new ZPLootTable.RollRules(1.0f, 1, 2, ZPRandomization.power(1.5f)), (g) -> g
                     .addBreakable("minecraft:wooden_axe",      6, 0.30f, 0.80f)
@@ -2317,7 +2339,7 @@ public class ZPLootCasesModule extends ZPModule {
     public static final ZPLootTable loot_home_stash = ZPLootTable.builder("loot_home_stash")
             .extendBy(
                     ZPLootTable.TableExtension.defaultInst("zpm3:loot_city_tier1"),
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("firearms", 22, (g) -> g
                     .addBreakable("zpm3:makarov", 5, 0.80f, 1.00f,
@@ -2391,7 +2413,7 @@ public class ZPLootCasesModule extends ZPModule {
     public static final ZPLootTable loot_building_store_tier2 = ZPLootTable.builder("loot_building_store_tier2")
             .extendBy(
                     ZPLootTable.TableExtension.defaultInst("zpm3:loot_building_store_tier1"),
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("advanced_building_materials", 45,
                     new ZPLootTable.RollRules(1.0f, 2, 4, ZPRandomization.power(1.25f)), (g) -> g
@@ -2540,7 +2562,7 @@ public class ZPLootCasesModule extends ZPModule {
 
     public static final ZPLootTable loot_building_store_tier1 = ZPLootTable.builder("loot_building_store_tier1")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("building_materials", 55,
                     new ZPLootTable.RollRules(1.0f, 1, 5, ZPRandomization.power(1.25f)), (g) -> g
@@ -2654,7 +2676,7 @@ public class ZPLootCasesModule extends ZPModule {
 
     public static final ZPLootTable loot_bar_tier1 = ZPLootTable.builder("loot_bar_tier1")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"),
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"),
                     ZPLootTable.TableExtension.defaultInst("zpm3:loot_village_tier1")
             )
             .commonGroup("food", 35, new ZPLootTable.RollRules(1.0f, 1, 3, ZPRandomization.power(2.5f)), (g) -> g
@@ -2711,7 +2733,7 @@ public class ZPLootCasesModule extends ZPModule {
     // =============================================
 
     public static final ZPLootTable loot_restaurant_tier1 = ZPLootTable.builder("loot_restaurant_tier1")
-            .extendBy(ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"))
+            .extendBy(ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"))
             .commonGroup("food", 70, new ZPLootTable.RollRules(1.0f, 2, 4, ZPRandomization.power(2.5f)), (g) -> g
                     .addNonBreakable("minecraft:cooked_salmon",    5, 1, 2)
                     .addNonBreakable("zpm3:water",                 7, 1, 2)
@@ -2764,7 +2786,7 @@ public class ZPLootCasesModule extends ZPModule {
 
     public static final ZPLootTable loot_kitchen_tier1 = ZPLootTable.builder("loot_kitchen_tier1")
             .extendBy(
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"),
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"),
                     new ZPLootTable.TableExtension("zpm3:loot_city_tier1", new ZPLootTable.RollRules(0.10f, 1, 1, ZPRandomization.uniform()))
             )
             .commonGroup("food", 70, new ZPLootTable.RollRules(1.0f, 2, 6, ZPRandomization.power(2.0f)), (g) -> g
@@ -2866,14 +2888,14 @@ public class ZPLootCasesModule extends ZPModule {
                     .addNonBreakable("minecraft:iron_ingot",     2, 1)
                     .addNonBreakable("minecraft:cake",            2, 1)
                     .addNonBreakable("minecraft:honey_bottle",   2, 1))
-            .build(new ZPLootTable.RollRules(0.85f, 1, 3, ZPRandomization.power(2.25f)));
+            .build(new ZPLootTable.RollRules(0.75f, 1, 3, ZPRandomization.power(2.25f)));
 
     // =============================================
 
     public static final ZPLootTable loot_garage_tier1 = ZPLootTable.builder("loot_garage_tier1")
             .extendBy(
                     ZPLootTable.TableExtension.defaultInst("zpm3:loot_city_tier1"),
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"),
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"),
                     new ZPLootTable.TableExtension("zpm3:loot_village_tier1",
                             new ZPLootTable.RollRules(0.05f, 1, 1, ZPRandomization.uniform())),
                     new ZPLootTable.TableExtension("zpm3:loot_village_tier2",
@@ -2993,7 +3015,7 @@ public class ZPLootCasesModule extends ZPModule {
                             new ZPLootTable.RollRules(0.50f, 1, 1, ZPRandomization.uniform())),
                     new ZPLootTable.TableExtension("zpm3:loot_city_tier2",
                             new ZPLootTable.RollRules(0.75f, 1, 1, ZPRandomization.uniform())),
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("melee", 30, (g) -> g
                     .addBreakable("minecraft:iron_sword", 8, 0.20f, 0.80f)
@@ -3105,7 +3127,7 @@ public class ZPLootCasesModule extends ZPModule {
                             new ZPLootTable.RollRules(0.75f, 1, 1, ZPRandomization.uniform())),
                     new ZPLootTable.TableExtension("zpm3:loot_village_tier3",
                             new ZPLootTable.RollRules(0.5f, 1, 1, ZPRandomization.uniform())),
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("armor_iron", 10, (g) -> g
                     .addBreakable("minecraft:iron_helmet",        1, 0.05f, 0.10f)
@@ -3257,7 +3279,7 @@ public class ZPLootCasesModule extends ZPModule {
             .extendBy(
                     new ZPLootTable.TableExtension("zpm3:loot_village_tier2",
                             new ZPLootTable.RollRules(0.10f, 1, 1, ZPRandomization.uniform())),
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("armor_leather", 30, (g) -> g
                     .addBreakable("minecraft:leather_helmet",     1, 0.15f, 0.30f)
@@ -3423,7 +3445,7 @@ public class ZPLootCasesModule extends ZPModule {
                     .addNonBreakable("minecraft:flower_pot",               3, 1)
                     .addNonBreakable("minecraft:hanging_roots",             2, 1, 2)
                     .addNonBreakable("minecraft:vine",                    3, 1, 3))
-            .build(new ZPLootTable.RollRules(0.7f, 1, 1, ZPRandomization.uniform()));
+            .build(new ZPLootTable.RollRules(0.5f, 1, 1, ZPRandomization.uniform()));
 
     // ===========================================================
 
@@ -3433,7 +3455,7 @@ public class ZPLootCasesModule extends ZPModule {
                             new ZPLootTable.RollRules(0.20f, 1, 1, ZPRandomization.uniform())),
                     new ZPLootTable.TableExtension("zpm3:loot_village_tier2",
                             new ZPLootTable.RollRules(0.50f, 1, 1, ZPRandomization.uniform())),
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("iron_tools", 35, (g) -> g
                     .addBreakable("minecraft:iron_axe",        10, 0.40f, 0.80f)
@@ -3503,14 +3525,14 @@ public class ZPLootCasesModule extends ZPModule {
                     .addNonBreakable("minecraft:gold_nugget", 3, 1, 3)
                     .addNonBreakable("minecraft:emerald",     2, 1)
                     .addNonBreakable("minecraft:iron_ingot",  2, 1, 2))
-            .build(new ZPLootTable.RollRules(0.85f, 1, 2, ZPRandomization.power(3.0f)));
+            .build(new ZPLootTable.RollRules(0.7f, 1, 2, ZPRandomization.power(3.0f)));
 
     // =============================================================
 
     public static final ZPLootTable loot_village_tier2 = ZPLootTable.builder("loot_village_tier2")
             .extendBy(
                     new ZPLootTable.TableExtension("zpm3:loot_village_tier1", new ZPLootTable.RollRules(0.4f, 1, 1, ZPRandomization.uniform())),
-                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris")
+                    ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk")
             )
             .commonGroup("armor_leather", 50, (g) -> g
                     .addBreakable("minecraft:leather_helmet",        1, 0.30f, 0.70f)
@@ -3649,12 +3671,12 @@ public class ZPLootCasesModule extends ZPModule {
                     .addNonBreakable("minecraft:bone",                5, 1, 3)
                     .addNonBreakable("minecraft:emerald",             2, 1)
                     .addNonBreakable("minecraft:iron_nugget",         4, 1, 4))
-            .build(new ZPLootTable.RollRules(0.7f, 1, 2, ZPRandomization.power(4.0f)));
+            .build(new ZPLootTable.RollRules(0.8f, 1, 2, ZPRandomization.power(4.0f)));
 
     // ==================================================
 
     public static final ZPLootTable loot_village_tier1 = ZPLootTable.builder("loot_village_tier1")
-            .extendBy(ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"))
+            .extendBy(ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"))
             .commonGroup("building", 16, (g) -> g
                     .addNonBreakable("minecraft:oak_log",              3, 1)
                     .addNonBreakable("minecraft:oak_planks",           5, 1, 4)
@@ -3758,11 +3780,11 @@ public class ZPLootCasesModule extends ZPModule {
                     .addNonBreakable("minecraft:name_tag",      1, 1)
             )
 
-            .build(new ZPLootTable.RollRules(0.7f, 1, 2, ZPRandomization.power(3.0f)));
+            .build(new ZPLootTable.RollRules(0.5f, 1, 1, ZPRandomization.power(3.0f)));
 
     // ================================================================
 
-    public static final ZPLootTable loot_debris = ZPLootTable.builder("loot_debris")
+    public static final ZPLootTable loot_junk = ZPLootTable.builder("loot_junk")
             .commonGroup("garbage", 100, (g) -> g
                     .addNonBreakable("minecraft:rotten_flesh", 20, 1)
                     .addNonBreakable("minecraft:dead_bush", 45, 1)
@@ -3897,7 +3919,7 @@ public class ZPLootCasesModule extends ZPModule {
             1200
     );
     public static final ZPLootTable sample = ZPLootTable.builder("sample")
-            .extendBy(ZPLootTable.TableExtension.defaultInst("zpm3:loot_debris"))
+            .extendBy(ZPLootTable.TableExtension.defaultInst("zpm3:loot_junk"))
             .commonGroup("sample1", 20, (g) -> g
                     .addNonBreakable("minecraft:dead_bush",           1,  1, 32)
                     .addBreakable("minecraft:wooden_sword",           1, 0.0f, 1.0f)

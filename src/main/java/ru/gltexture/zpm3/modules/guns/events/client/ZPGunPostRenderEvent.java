@@ -40,7 +40,6 @@ public class ZPGunPostRenderEvent implements ZPForgeEventHandlerClass {
     @SubscribeEvent
     public static void exec(@NotNull RenderLevelStageEvent renderLevelStageEvent) {
         if (renderLevelStageEvent.getStage() == RenderLevelStageEvent.Stage.AFTER_LEVEL) {
-            ZPGunLayersProcessing.postRender((ZPDefaultGunMuzzleflashFX) ZPDefaultGunRenderers.defaultMuzzleflashFXUniversal);
         } else if (renderLevelStageEvent.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
             ZPBulletTracerManager.INSTANCE.renderAll(renderLevelStageEvent.getPoseStack(), renderLevelStageEvent.getPartialTick(), IZPClientManager.DELTA_TIME());
         }

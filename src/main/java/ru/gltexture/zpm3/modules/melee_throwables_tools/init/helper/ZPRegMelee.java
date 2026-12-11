@@ -39,7 +39,7 @@ import ru.gltexture.zpm3.modules.melee_throwables_tools.init.ZPMeleeThrowableToo
 
 public abstract class ZPRegMelee {
     public static void init(@NotNull ZPCommonRegistry.ZPRegSupplier<Item> regSupplier) {
-        ZPMeleeThrowableToolsItems.bat = regSupplier.register("bat", () -> new ZPItemSword(ZPCommonToolMeleeTiers.ZP_WOOD, 6, -2.8F, new Item.Properties())
+        ZPMeleeThrowableToolsItems.bat = regSupplier.register("bat", () -> new ZPItemSword(ZPCommonToolMeleeTiers.ZP_WOOD, 6, -2.6F, new Item.Properties())
         ).afterCreated((e, utils) -> {
             ZPUtility.sides().onlyClient(() -> {
                 ZPItemTabAddHelper.addItemInTab(e, ZPTabs.zp_melee_tab);
@@ -82,7 +82,7 @@ public abstract class ZPRegMelee {
                         utils.items().addItemInTab(e, ZPTabs.zp_melee_tab);
                         utils.items().addItemModel(e, ZPDataGenHelper.DEFAULT_MELEE, ZPGenTextureData.LAYER0_KEY, ZPDataGenHelper.MELEE_ITEMS_DIRECTORY);
                     });
-            utils.items().setItemDistanceBonus(e.getId(), -0.05f);
+            utils.items().setItemDistanceBonus(e.getId(), -0.1f);
         }).end();
 
         ZPMeleeThrowableToolsItems.cleaver = regSupplier.register("cleaver", () -> new ZPItemSword(ZPCommonToolMeleeTiers.ZP_IRON_1, 2, -0.1F, new Item.Properties())
@@ -91,7 +91,7 @@ public abstract class ZPRegMelee {
                         utils.items().addItemInTab(e, ZPTabs.zp_melee_tab);
                         utils.items().addItemModel(e, ZPDataGenHelper.DEFAULT_MELEE, ZPGenTextureData.LAYER0_KEY, ZPDataGenHelper.MELEE_ITEMS_DIRECTORY);
                     });
-            utils.items().setItemDistanceBonus(e.getId(), -0.125f);
+            utils.items().setItemDistanceBonus(e.getId(), -0.15f);
         }).end();
 
         ZPMeleeThrowableToolsItems.broom = regSupplier.register("broom", () -> new ZPBroomSword(ZPCommonToolMeleeTiers.ZP_WOOD_FUN, 1, 0.0F, new Item.Properties())
@@ -100,25 +100,25 @@ public abstract class ZPRegMelee {
                 utils.items().addItemInTab(e, ZPTabs.zp_melee_tab);
                 utils.items().addItemModel(e, ZPDataGenHelper.DEFAULT_BRUSH, ZPGenTextureData.LAYER0_KEY, ZPDataGenHelper.MELEE_ITEMS_DIRECTORY);
             });
-            utils.items().setItemDistanceBonus(e.getId(), 0.15f);
+            utils.items().setItemDistanceBonus(e.getId(), 0.125f);
         }).end();
 
-        ZPMeleeThrowableToolsItems.hatchet = regSupplier.register("hatchet", () -> new ZPItemAxe(ZPCommonToolMeleeTiers.ZP_IRON_3, 5.0f, -2.8F, new Item.Properties())
+        ZPMeleeThrowableToolsItems.hatchet = regSupplier.register("hatchet", () -> new ZPItemAxe(ZPCommonToolMeleeTiers.ZP_IRON_3, 5.0f, -1.8F, new Item.Properties())
         ).afterCreated((e, utils) -> {
                     ZPUtility.sides().onlyClient(() -> {
                         utils.items().addItemInTab(e, ZPTabs.zp_melee_tab);
                         utils.items().addItemModel(e, ZPDataGenHelper.DEFAULT_MELEE, ZPGenTextureData.LAYER0_KEY, ZPDataGenHelper.MELEE_ITEMS_DIRECTORY);
                     });
-            utils.items().setItemDistanceBonus(e.getId(), 0.15f);
+            utils.items().setItemDistanceBonus(e.getId(), 0.175f);
         }).end();
 
-        ZPMeleeThrowableToolsItems.sledgehammer = regSupplier.register("sledgehammer", () -> new ZPItemPickaxe(ZPCommonToolMeleeTiers.ZP_IRON_3, 5, -2.8F, new Item.Properties())
+        ZPMeleeThrowableToolsItems.sledgehammer = regSupplier.register("sledgehammer", () -> new ZPItemPickaxe(ZPCommonToolMeleeTiers.ZP_IRON_3, 7, -2.8F, new Item.Properties())
         ).afterCreated((e, utils) -> {
                     ZPUtility.sides().onlyClient(() -> {
                         utils.items().addItemInTab(e, ZPTabs.zp_melee_tab);
                         utils.items().addItemModel(e, ZPDataGenHelper.DEFAULT_MELEE, ZPGenTextureData.LAYER0_KEY, ZPDataGenHelper.MELEE_ITEMS_DIRECTORY);
                     });
-            utils.items().setItemDistanceBonus(e.getId(), 0.15f);
+            utils.items().setItemDistanceBonus(e.getId(), 0.175f);
         }).end();
     }
 

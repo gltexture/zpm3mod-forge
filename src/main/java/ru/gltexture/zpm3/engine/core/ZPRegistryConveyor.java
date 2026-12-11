@@ -139,6 +139,7 @@ public final class ZPRegistryConveyor {
         MATERIAL_CONDITION(79, Registries.MATERIAL_CONDITION),
         MATERIAL_RULE(80, Registries.MATERIAL_RULE),
         MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST(81, Registries.MULTI_NOISE_BIOME_SOURCE_PARAMETER_LIST),
+        CHUNK_GENERATOR(82, Registries.CHUNK_GENERATOR),
 
         // VANILLA_SYS
         MENU(91, Registries.MENU),

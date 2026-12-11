@@ -21,8 +21,6 @@
 package ru.gltexture.zpm3.modules.blocks.init.helper;
 
 import net.minecraft.advancements.critereon.ItemPredicate;
-import net.minecraft.client.renderer.ItemBlockRenderTypes;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.block.Block;
@@ -60,6 +58,15 @@ import java.util.concurrent.atomic.AtomicReference;
 
 public abstract class ZPRegCommonBlocks {
     public static void init(@NotNull ZPCommonRegistry.ZPRegSupplier<Block> regSupplier) {
+        ZPBlocks.inf_fire_cobblestone = regSupplier.register("inf_fire_cobblestone", () -> new ZPBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.DRAGON).strength(1.5f).sound(SoundType.STONE))
+        ).afterCreated((e, utils) -> {
+            utils.blocks().addTagToBlock(e, BlockTags.INFINIBURN_OVERWORLD);
+            ZPUtility.sides().onlyClient(() -> {
+                utils.blocks().addBlockModelKey_ValueArray(e, ZPDataGenHelper.DEFAULT_BLOCK_CUBE,
+                        Pair.of(ZPGenTextureData.ALL_KEY, () -> new ZPPath(ZPDataGenHelper.MINECRAFT_VANILLA_ROOT, "cobblestone")));
+            });
+        }).end();
+
         ZPBlocks.sand_layer = regSupplier.register("sand_layer", () -> new ZPLayerBlock(BlockBehaviour.Properties.of()
                 .mapColor(MapColor.SAND)
                 .replaceable()

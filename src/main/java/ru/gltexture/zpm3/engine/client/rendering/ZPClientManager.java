@@ -73,13 +73,15 @@ public class ZPClientManager implements IZPClientManager, IZPClientManager.Resou
     }
 
     private void checkAndSetImGui() {
-        try {
-            Class.forName("imgui.ImGui", false, ZPClientManager.class.getClassLoader());
-            this.imGuiManager = new ZPImGuiInterfacesManager();
-            this.imGuiRenderer = new ZPImGuiInterfacesRenderer(this.clientCallbacksManager, this.imGuiManager);
-            ZPLogger.info("IMGUI Ready.");
-        } catch (ClassNotFoundException e) {
-            ZPLogger.error("Couldn't find IMGUI library in your client! IMGUI Disabled.");
+        if (false) {
+            try {
+                Class.forName("imgui.ImGui", false, ZPClientManager.class.getClassLoader());
+                this.imGuiManager = new ZPImGuiInterfacesManager();
+                this.imGuiRenderer = new ZPImGuiInterfacesRenderer(this.clientCallbacksManager, this.imGuiManager);
+                ZPLogger.info("IMGUI Ready.");
+            } catch (ClassNotFoundException e) {
+                ZPLogger.error("Couldn't find IMGUI library in your client! IMGUI Disabled.");
+            }
         }
     }
 
@@ -142,7 +144,7 @@ public class ZPClientManager implements IZPClientManager, IZPClientManager.Resou
     }
 
     public boolean isImGuiValid() {
-        return this.imGuiRenderer != null;
+        return this.imGuiRenderer != null && false;
     }
 
     @Override

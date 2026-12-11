@@ -63,9 +63,7 @@ public class ZPArchivedMapsMenuScreen extends ZPScreen {
         this.addRenderableWidget(this.mapList);
         this.addRenderableWidget(this.archivedMapInfoScrollScreen);
 
-        ZPMapArchivedRegistry.streamMaps().forEach(map -> {
-            this.mapList.addEntry(new ZPArchivedMapList.MapEntry(mapList, map));
-        });
+        ZPMapArchivedRegistry.streamMaps().forEach(map -> this.mapList.addEntry(new ZPArchivedMapList.MapEntry(mapList, map)));
 
         this.launchButton = Button.builder(Component.translatable("ui.zpm3.launch"), b -> {
             if (this.mapList.getSelected() != null) {

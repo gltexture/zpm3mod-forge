@@ -33,6 +33,7 @@ import ru.gltexture.zpm3.engine.core.api.modules.context.IModulePreInitContext;
 import ru.gltexture.zpm3.engine.service.ZPPath;
 import ru.gltexture.zpm3.engine.service.ZPUtility;
 import ru.gltexture.zpm3.modules.worldgen.archiver.ZPMapArchivedRegistry;
+import ru.gltexture.zpm3.modules.worldgen.init.ZPWorldGenCodecs;
 
 public class ZPWorldGenModule extends ZPModule {
     public ZPWorldGenModule(@NotNull ZPModuleData zpModuleData) {
@@ -61,11 +62,11 @@ public class ZPWorldGenModule extends ZPModule {
     @OnlyIn(Dist.CLIENT)
     @Override
     public void clientShutDown() {
-
     }
 
     @Override
     public void initialize(@NotNull IModuleInitContext context) {
+        context.addCommonZp3RegistryClass(ZPWorldGenCodecs.class);
         ZPUtility.sides().onlyClient(() -> {
            // moduleEntry.addMinecraftEventClass(ZPRenderWorldEventWithPickUpCheck.class);
         });

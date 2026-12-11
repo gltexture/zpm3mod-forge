@@ -124,12 +124,12 @@ public abstract class ZPAbstractZombie extends Monster {
             }
         }
         float f1 = ZPZombieConfig.ZOMBIE_SPAWN_AT_DAY_TIME_CHANCE.getVar();
-        if (pLevel.getDifficulty() == Difficulty.NORMAL) {
-            f1 *= 0.5f;
+        if (pLevel.getDifficulty() == Difficulty.HARD) {
+            f1 *= 2.0f;
         } else  if (pLevel.getDifficulty() == Difficulty.EASY) {
-            f1 *= 0.0f;
+            f1 *= 0.5f;
         }
-        boolean random = (pLevel.getLevel().getGameTime() % 60 == 0 && ZPRandom.getRandom().nextFloat() <= f1);
+        boolean random = (ZPRandom.getRandom().nextFloat() <= (f1 / 50.0f));
         if (pLevel.getDifficulty() != Difficulty.PEACEFUL && ((random || ZPAbstractZombie.isDarkEnoughToSpawn(pLevel, pPos, pRandom)) && Monster.checkMobSpawnRules(pType, pLevel, pSpawnType, pPos, pRandom))) {
             if (!ZPZoneChecks.INSTANCE.isZombieBlockSpawn(pLevel.getLevel(), pPos)) {
                 return true;

@@ -55,6 +55,6 @@ void main()
 
     vec3 finalColor = (calcMFlashBlink(uv_coordinates, mflash_posLeft) * scissorFactor(mflash_scissorLeft) + calcMFlashBlink(uv_coordinates, mflash_posRight) * scissorFactor(mflash_scissorRight)) * gun.a;
 
-    vec4 mixedGunMFlash = mix(gun + vec4(finalColor, 0.0), bloom, bloom.a);
+    vec4 mixedGunMFlash = mix(gun + vec4(finalColor, 0.0), bloom, bloom.a * 0.85);
     frag_color = mixedGunMFlash + mflash;
 }

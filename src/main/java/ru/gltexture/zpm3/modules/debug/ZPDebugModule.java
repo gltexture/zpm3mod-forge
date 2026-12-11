@@ -20,6 +20,10 @@
 
 package ru.gltexture.zpm3.modules.debug;
 
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.renderer.RenderStateShard;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.api.distmarker.OnlyIn;
 import org.jetbrains.annotations.NotNull;
@@ -27,6 +31,7 @@ import ru.gltexture.zpm3.engine.core.api.modules.context.IModuleClientSetupConte
 import ru.gltexture.zpm3.engine.core.api.modules.context.IModuleInitContext;
 import ru.gltexture.zpm3.engine.core.api.modules.context.IModulePostInitContext;
 import ru.gltexture.zpm3.engine.core.api.modules.context.IModulePreInitContext;
+import ru.gltexture.zpm3.modules.debug.events.ZPDebugXRayEvent;
 import ru.gltexture.zpm3.modules.debug.events.ZPFreeCameraEvents;
 import ru.gltexture.zpm3.modules.debug.events.ZPRenderStuffEvent;
 import ru.gltexture.zpm3.modules.debug.events.ZPTestChestEvent;
@@ -83,7 +88,8 @@ public class ZPDebugModule extends ZPModule {
         ZPUtility.sides().onlyClient(() -> {
             context.registerForgeEventHandlerClass(ZPFreeCameraEvents.class);
             context.registerForgeEventHandlerClass(ZPRenderStuffEvent.class);
-            context.registerForgeEventHandlerClass(ZPTestChestEvent.class);
+           // context.registerForgeEventHandlerClass(ZPTestChestEvent.class);
+            context.registerForgeEventHandlerClass(ZPDebugXRayEvent.class);
         });
     }
 

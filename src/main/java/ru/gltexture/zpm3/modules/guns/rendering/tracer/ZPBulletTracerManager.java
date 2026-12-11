@@ -46,7 +46,7 @@ public final class ZPBulletTracerManager {
 
     private ZPBulletTracerManager() {
         this.tracerSet = new HashSet<>();
-        this.tracerSpeed = 312.0f;
+        this.tracerSpeed = 462.0f;
     }
 
     public boolean addNew(@NotNull Vector3f start, @NotNull Vector3f end) {
@@ -64,7 +64,7 @@ public final class ZPBulletTracerManager {
         Iterator<Tracer> tracerIterator = this.tracerSet.iterator();
         while (tracerIterator.hasNext()) {
             Tracer tracer = tracerIterator.next();
-            ZPBulletTracerManager.drawShortLine(poseStack, tracer.getTracerPath().start, tracer.getTracerPath().end, tracer.getCurrentPos(), 1.0f, 0.9f, 0.85f, 0.65f);
+            ZPBulletTracerManager.drawShortLine(poseStack, tracer.getTracerPath().start, tracer.getTracerPath().end, tracer.getCurrentPos(), 1.0f, 0.9f, 0.85f, 0.6f);
             final float speed = this.tracerSpeed;
             final float distance = tracer.getTracerPath().end.distance(tracer.getTracerPath().start);
             final float deltaProgress = (speed / distance) * deltaTicks;

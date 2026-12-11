@@ -30,7 +30,7 @@ public abstract class ZPBiomeModifyingHelper {
     private static List<ModifyEntryAddSpawns> modifyAddSpawnsEntries = new ArrayList<>();
     private static List<ModifyEntryRemoveSpawns> modifyRemoveSpawnsEntries = new ArrayList<>();
 
-    public static String ADD_FEATURES = "forge:add_features";
+    public static String ADD_FEATURES = "forge:add_features"; //TODO
     public static String REMOVE_FEATURES = "forge:remove_features";
     public static String ADD_SPAWNS = "forge:add_spawns";
     public static String REMOVE_SPAWNS = "forge:remove_spawns";

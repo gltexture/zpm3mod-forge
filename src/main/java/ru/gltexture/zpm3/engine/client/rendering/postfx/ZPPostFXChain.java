@@ -95,13 +95,13 @@ public class ZPPostFXChain implements IZPPostFXChain {
     }
 
     @SuppressWarnings("unchecked")
-    public void render(float deltaTime, float partialTicks) {
+    public void renderPostFXChain(float deltaTime, float partialTicks) {
         if (ZPPostFXChain.screenFBO != null && Minecraft.getInstance().getMainRenderTarget().width > 0 && Minecraft.getInstance().getMainRenderTarget().height > 0) {
             if (GLFW.glfwGetWindowAttrib(Minecraft.getInstance().getWindow().getWindow(), GLFW.GLFW_ICONIFIED) == GLFW.GLFW_FALSE) {
                 ZPPostFXChain.TIMER += deltaTime;
                 this.getProcessors().forEach(e -> {
                     if (!e.bypass()) {
-                        // GL46.glDisable(GL46.GL_DEPTH_TEST);
+                      //   GL46.glDisable(GL46.GL_DEPTH_TEST);
                         {
                             ZPPostFXChain.screenFBO.bindFBO();
                             GL46.glClear(GL46.GL_COLOR_BUFFER_BIT | GL46.GL_DEPTH_BUFFER_BIT);
@@ -152,7 +152,7 @@ public class ZPPostFXChain implements IZPPostFXChain {
         }};
 
         ZPPostFXChain.screenFBO = new FBOTexture2DProgram(true);
-        ZPPostFXChain.screenFBO.createFrameBuffer2DTexture(new Vector2i(width, height), c, false, GL46.GL_NEAREST, GL46.GL_NONE, GL46.GL_LESS, GL46.GL_CLAMP_TO_EDGE, null);
+        ZPPostFXChain.screenFBO.createFrameBuffer2DTexture(new Vector2i(width, height), c, false, GL46.GL_NEAREST, GL46.GL_NONE, GL46.GL_NONE, GL46.GL_CLAMP_TO_EDGE, null);
     }
 
     @Override

@@ -76,7 +76,7 @@ public class ZPNetwork {
     public record PacketData <T extends ZPPacket> (int id, Class<T> packetClass, ZPPacket.Encoder<T> encoder, ZPPacket.Decoder<T> decoder) { }
 
     public interface ZPPacket {
-        default void handle(Supplier<NetworkEvent.Context> contextSupplier) {
+        default void handle(final Supplier<NetworkEvent.Context> contextSupplier) {
             final NetworkEvent.Context context = contextSupplier.get();
             if (context.getDirection() == NetworkDirection.PLAY_TO_SERVER && context.getSender() != null) {
                 context.enqueueWork(() -> this.onServer(context.getSender(), (ServerLevel) context.getSender().level()));

@@ -131,11 +131,11 @@ public class ZPGlobalBlocksDestroyMemory {
             coefficient += 0.001f;
         }
         final float maxHardness = ZPZombieConfig.ZOMBIE_MINING_MAX_BLOCK_HARDNESS.getVar();
-        final double hardness = Math.min(blockState.getDestroySpeed(level, blockPos), 256.0);
+        final double hardness = Math.min(blockState.getDestroySpeed(level, blockPos), ZPZombieConfig.ZOMBIE_MINING_BLOCK_HARDNESS_LIMIT.getVar());
         if (coefficient <= 0.0f) {
-            return (int) (maxHardness * hardness / 256.0);
+            return (int) (maxHardness * hardness / ZPZombieConfig.ZOMBIE_MINING_BLOCK_HARDNESS_LIMIT.getVar());
         }
-        return (int) (maxHardness * ((1.0 - Math.exp(-coefficient * hardness)) / (1.0 - Math.exp(-coefficient * 256.0))));
+        return (int) (maxHardness * ((1.0 - Math.exp(-coefficient * hardness)) / (1.0 - Math.exp(-coefficient * ZPZombieConfig.ZOMBIE_MINING_BLOCK_HARDNESS_LIMIT.getVar()))));
     }
 
     public void resetTicks(@NotNull Level level, @NotNull Vector3i pos) {

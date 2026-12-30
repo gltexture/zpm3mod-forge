@@ -106,11 +106,17 @@ public class ZPMobEffectsModule extends ZPModule {
                         return Optional.empty();
                     }
                     int amplifier = 0;
-                    if (level >= 260) {
+                    if (level >= 160) {
                         amplifier = 1;
                     }
-                    if (level >= 360) {
+                    if (level >= 260) {
                         amplifier = 2;
+                    }
+                    if (level >= 360) {
+                        amplifier = 3;
+                    }
+                    if (level >= 420) {
+                        amplifier = 4;
                     }
                     return Optional.of(new ZPLocalPlayerFakeEffectsManager.ZPFakeEffectSetOnPlayerCondition.Data(amplifier));
                 });

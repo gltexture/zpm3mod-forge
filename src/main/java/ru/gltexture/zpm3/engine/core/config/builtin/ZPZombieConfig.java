@@ -144,13 +144,17 @@ public class ZPZombieConfig implements ZPConfigConstantsClass {
     public static final ZPConfig_INT MAX_ZOMBIES_SPAWN_IN_CHUNK =
             new ZPConfig_INT(136);
 
-    @ZPVarDefinition(description = "Maximum effective block hardness for zombie mining. Defines the upper limit A in the formula H(x) = A * (1 - exp(-k * x)), where x is the original block hardness.")
+    @ZPVarDefinition(description = "Maximum effective block hardness for zombie mining. Defines A in the formula H(x) = A * (1 - exp(-k * x)) / (1 - exp(-k * L)). Blocks with original hardness equal to or greater than L reach this maximum.")
     public static final ZPConfig_FLOAT ZOMBIE_MINING_MAX_BLOCK_HARDNESS =
             new ZPConfig_FLOAT(25200.0f);
 
-    @ZPVarDefinition(description = "Block hardness growth rate for zombie mining. Defines the coefficient k in the formula H(x) = A * (1 - exp(-k * x)). Higher values make blocks harder to break and cause effective hardness to approach the maximum faster.")
+    @ZPVarDefinition(description = "Base block hardness growth rate for zombie mining. Defines k in the formula H(x) = A * (1 - exp(-k * x)) / (1 - exp(-k * L)). Higher values increase effective hardness for intermediate blocks. Reduced by 0.001 on Hard difficulty and increased by 0.001 on Easy. If the adjusted value is zero or negative, linear scaling is used: H(x) = A * x / L.")
     public static final ZPConfig_FLOAT ZOMBIE_MINING_BLOCK_HARDNESS_GROWTH_RATE =
             new ZPConfig_FLOAT(0.004f);
+
+    @ZPVarDefinition(description = "Original block hardness limit for zombie mining. Defines L in the hardness formula. The original block hardness x is capped at this value before scaling. Blocks at or above this limit have the same maximum effective hardness. Must be greater than zero.")
+    public static final ZPConfig_FLOAT ZOMBIE_MINING_BLOCK_HARDNESS_LIMIT =
+            new ZPConfig_FLOAT(256.0f);
 
     @ZPVarDefinition(description = "Use shared zombie mining memory.")
     public static final ZPConfig_BOOL USE_ZOMBIE_MINING_SHARED_GLOBAL_MEM =

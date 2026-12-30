@@ -64,7 +64,7 @@ public class ZPCommonZombie extends ZPAbstractZombie {
 
     @Override
     protected void registerGoals() {
-        this.goalSelector.addGoal(1, new ZPZombieMiningGoal(this, ZPZombieMiningGoal.DEFAULT_BLOCKS_FILTER(), ZPZombieMiningGoal.DEFAULT_MINING_CONDITION(60.0f)));
+        this.goalSelector.addGoal(1, new ZPZombieMiningGoal(this, ZPZombieMiningGoal.DEFAULT_BLOCKS_FILTER(), ZPZombieMiningGoal.DEFAULT_MINING_CONDITION(256.0f)));
         this.goalSelector.addGoal(2, new ZPZombieThrowAGiftGoal(this,
                 Pair.of(() -> new ZPPlateEntity(ZPEntities.plate_entity.get(), this.level()), 60),
                 Pair.of(() -> new ZPRockEntity(ZPEntities.rock_entity.get(), this.level()), 10),
@@ -91,13 +91,13 @@ public class ZPCommonZombie extends ZPAbstractZombie {
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
                 .add(ForgeMod.SWIM_SPEED.get(), 1.0f)
-                .add(Attributes.MAX_HEALTH, 36.0f * ZPZombieConfig.ZOMBIE_MAX_HEALTH_MULTIPLIER.getVar())
+                .add(Attributes.MAX_HEALTH, 32.0f * ZPZombieConfig.ZOMBIE_MAX_HEALTH_MULTIPLIER.getVar())
                 .add(Attributes.FOLLOW_RANGE, ZPZombieConfig.ZOMBIE_FOLLOW_RANGE.getVar())
                 .add(Attributes.MOVEMENT_SPEED, 0.23f * ZPZombieConfig.ZOMBIE_MOVEMENT_SPEED_MULTIPLIER.getVar())
-                .add(Attributes.ATTACK_DAMAGE, 3.0f * ZPZombieConfig.ZOMBIE_ATTACK_DAMAGE_MULTIPLIER.getVar())
+                .add(Attributes.ATTACK_DAMAGE, 4.0f * ZPZombieConfig.ZOMBIE_ATTACK_DAMAGE_MULTIPLIER.getVar())
                 .add(Attributes.ARMOR, 0.5f)
                 .add(ZPEntityAttributes.zm_attack_range_multiplier.get(), 0.65f / ZPZombieConfig.ZOMBIE_ATTACK_RANGE_MULTIPLIER.getVar())
-                .add(ZPEntityAttributes.zm_mining_speed.get(), 0.00275f * ZPZombieConfig.ZOMBIE_MINING_SPEED_MULTIPLIER.getVar())
+                .add(ZPEntityAttributes.zm_mining_speed.get(), 1.0f * ZPZombieConfig.ZOMBIE_MINING_SPEED_MULTIPLIER.getVar())
                 .add(ZPEntityAttributes.zm_random_effect_chance.get(), 0.015f * ZPZombieConfig.ZOMBIE_APPLY_NEGATIVE_EFFECT_ON_ENTITY_CHANCE_MULTIPLIER.getVar())
                 .add(ZPEntityAttributes.zm_throw_a_gift_chance.get(), 0.0075f * ZPZombieConfig.ZOMBIE_THROW_A_GIFT_CHANCE_MULTIPLIER.getVar());
     }
@@ -117,7 +117,7 @@ public class ZPCommonZombie extends ZPAbstractZombie {
         this.addRandomAttributeValue(Attributes.ARMOR, ZPAbstractZombie.getRandomSalt(0.0f, 0.5f));
         //this.addRandomAttributeValue(Attributes.SPAWN_REINFORCEMENTS_CHANCE, 0.3f);
         this.addRandomAttributeValue(ZPEntityAttributes.zm_attack_range_multiplier.get(), ZPAbstractZombie.getRandomSalt(-0.05f, 0.06f));
-        this.addRandomAttributeValue(ZPEntityAttributes.zm_mining_speed.get(), ZPAbstractZombie.getRandomSalt(-0.001f, 0.001f));
+        this.addRandomAttributeValue(ZPEntityAttributes.zm_mining_speed.get(), ZPAbstractZombie.getRandomSalt(-0.1f, 0.1f));
         this.addRandomAttributeValue(ZPEntityAttributes.zm_random_effect_chance.get(), ZPAbstractZombie.getRandomSalt(-0.005f, 0.005f));
         this.addRandomAttributeValue(ZPEntityAttributes.zm_throw_a_gift_chance.get(), ZPAbstractZombie.getRandomSalt(-0.0025f, 0.0025f));
     }

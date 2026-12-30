@@ -18,6 +18,7 @@
     "common.ZPFlowingFluidMixin",
     "common.ZPWallBlockMixin",
     "common.ZPWallTorchMixin",
+    "common.ZPWaterLoggedMixinFix",
     "common.waterlog.ZPAnvilWaterloggedMixin",
     "common.waterlog.ZPBedWaterloggedMixin",
     "common.waterlog.ZPBellBlockWaterloggedMixin",

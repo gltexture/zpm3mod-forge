@@ -21,6 +21,7 @@
 package ru.gltexture.zpm3.modules.commands.events.client;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.world.level.ChunkPos;
@@ -134,35 +135,49 @@ public class ZPRenderSpecialZoneEffectsOnClient implements ZPForgeEventHandlerCl
 
         final int particles = 1;
 
+        final ClientLevel level = Minecraft.getInstance().level;
+        if (level == null || minX >= maxX || minZ >= maxZ || min.y() >= max.y()) {
+            return;
+        }
+
+        final Random random = ZPRandom.getRandom();
+        final BlockPos.MutableBlockPos blockPos = new BlockPos.MutableBlockPos();
+        final int maxAttempts = 6;
         for (int i = 0; i < particles; i++) {
-            if (minX == maxX || minZ == maxZ || min.y() == max.y()) {
-                break;
+            float x;
+            float y;
+            float z;
+            int currentAttempt = 0;
+            do {
+                x = random.nextFloat(minX, maxX);
+                y = random.nextFloat(min.y(), max.y());
+                z = random.nextFloat(minZ, maxZ);
+                blockPos.set(x, y, z);
+                currentAttempt++;
+            } while (currentAttempt < maxAttempts && level.getBlockState(blockPos).isCollisionShapeFullBlock(level, blockPos));
+
+            if (level.getBlockState(blockPos).isCollisionShapeFullBlock(level, blockPos)) {
+                continue;
             }
-            Vector3f pos = new Vector3f(ZPRandom.getRandom().nextFloat(minX, maxX), ZPRandom.getRandom().nextFloat(min.y(), max.y()), ZPRandom.getRandom().nextFloat(minZ, maxZ));
-            Vector3f vel = ZPRandom.instance.randomVector3f(new Vector3f(-0.005f), new Vector3f(0.005f, 0.02f, 0.005f));
-            if (ZPRandom.getRandom().nextFloat() <= 0.01f) {
-                float scale = 4.5f + ZPRandom.getRandom().nextFloat() * 2.5f;
+            if (acid ? ZPZoneChecks.INSTANCE.isNoAcidAffection(level, blockPos) : ZPZoneChecks.INSTANCE.isNoToxicAffection(level, blockPos)) {
+                continue;
+            }
+            final Vector3f pos = new Vector3f(x, y, z);
+            final Vector3f vel = ZPRandom.instance.randomVector3f(new Vector3f(-0.005f), new Vector3f(0.005f, 0.02f, 0.005f));
+            if (random.nextFloat() <= 0.015f) {
+                final float scale = 4.5f + random.nextFloat() * 2.5f;
+
                 if (acid) {
-                    if (!ZPZoneChecks.INSTANCE.isNoAcidAffection(Minecraft.getInstance().level, new BlockPos(new Vec3i((int) pos.x, (int) pos.y, (int) pos.z)))) {
-                        ZPCommonClientUtils.emmitAcidParticle(true, scale, pos, vel);
-                    }
+                    ZPCommonClientUtils.emmitAcidParticle(true, scale, pos, vel);
                 } else {
-                    if (!ZPZoneChecks.INSTANCE.isNoToxicAffection(Minecraft.getInstance().level, new BlockPos(new Vec3i((int) pos.x, (int) pos.y, (int) pos.z)))) {
-                        ZPCommonClientUtils.emmitToxicParticle(true, scale, pos, vel);
-                    }
+                    ZPCommonClientUtils.emmitToxicParticle(true, scale, pos, vel);
                 }
             }
-            {
-                float scale = 1.5f + ZPRandom.getRandom().nextFloat() * 1.5f;
-                if (acid) {
-                    if (!ZPZoneChecks.INSTANCE.isNoAcidAffection(Minecraft.getInstance().level, new BlockPos(new Vec3i((int) pos.x, (int) pos.y, (int) pos.z)))) {
-                        ZPCommonClientUtils.emmitAcidParticle(false, scale, pos, vel);
-                    }
-                } else {
-                    if (!ZPZoneChecks.INSTANCE.isNoToxicAffection(Minecraft.getInstance().level, new BlockPos(new Vec3i((int) pos.x, (int) pos.y, (int) pos.z)))) {
-                        ZPCommonClientUtils.emmitToxicParticle(false, scale, pos, vel);
-                    }
-                }
+            final float scale = 1.5f + random.nextFloat() * 1.5f;
+            if (acid) {
+                ZPCommonClientUtils.emmitAcidParticle(false, scale, pos, vel);
+            } else {
+                ZPCommonClientUtils.emmitToxicParticle(false, scale, pos, vel);
             }
         }
     }

@@ -82,7 +82,7 @@ public class ZPZombieMiningGoal extends Goal {
         this.mineDir = null;
         this.mineConditions = mineConditions;
         this.predicateToFilterBlocks = predicateToFilterBlocks;
-        this.ticksBeforeCanMine = ZPRandom.getRandom().nextInt(1200);
+        this.ticksBeforeCanMine = ZPRandom.getRandom().nextInt(3600);
         this.maxUpdateMineDirTicks = 10;
     }
 

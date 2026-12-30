@@ -20,8 +20,12 @@ void main()
     vec2 quanted_uv = floor(uv_coordinates * tex_size / 2.) * 2. * pixel;
     float rand_fl = 0.75 + random(quanted_uv.xy) * 0.25;
 
+    float dist_raw = 1.- distance(uv_coordinates, vec2(0.5, 0.5));
+    float adist = (dist_raw * dist_raw);
+
     vec4 screen = texture(texture_map, quanted_uv);
     screen = (screen - 0.5) * ((1.18 + intensity) - (rand_fl * 0.02)) + 0.5;
-    float core = dot(screen.rgb * vec3(rand_fl), vec3(0.2126, 0.7152, 0.0722));
+    float core = dot(screen.rgb * adist * vec3(rand_fl), vec3(0.2126, 0.7152, 0.0722));
+
     frag_color = vec4(0., core, 0., 1.) * vec4(vec3((1.0f + (1.5f * adjBrightnessNormalized)) + rand_fl * 0.1), 1.);
 }

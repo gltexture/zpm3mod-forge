@@ -39,13 +39,11 @@ import org.jetbrains.annotations.Nullable;
 
 import ru.gltexture.zpm3.engine.core.config.builtin.ZPCombatConfig;
 import ru.gltexture.zpm3.modules.commands.zones.ZPZoneChecks;
-import ru.gltexture.zpm3.modules.entity.mixins.ext.IZPLivingEntityExt;
 import ru.gltexture.zpm3.modules.entity.util.ZPLivingStat;
 import ru.gltexture.zpm3.modules.misc_items.init.ZPMiscItems;
 import ru.gltexture.zpm3.engine.core.ZPLogger;
 import ru.gltexture.zpm3.engine.exceptions.ZPRuntimeException;
 import ru.gltexture.zpm3.engine.registry.ZPRegistryCollections;
-import ru.gltexture.zpm3.modules.mob_effects.utils.ZPEffectUtils;
 
 import java.util.Objects;
 import java.util.function.Consumer;
@@ -104,6 +102,8 @@ public class ZPItemMedicine extends ZPItem {
             this.addEatEffect(pFood, pLevel, entityToAffect);
             if (this.getZpMedicineProperties().getIntoxication() > 0) {
                 ZPLivingStat.INTOXICATION.add(entityToAffect, this.getZpMedicineProperties().getIntoxication(), true);
+            } else {
+                ZPLivingStat.INTOXICATION.set(entityToAffect, 0, true);
             }
             if (this.getZpMedicineProperties().getConsumer() != null) {
                 this.getZpMedicineProperties().getConsumer().accept(entityToAffect);
@@ -113,7 +113,7 @@ public class ZPItemMedicine extends ZPItem {
                     pFood.hurtAndBreak(1, entityWhoUsed, e -> {
                         e.broadcastBreakEvent(entityWhoUsed.getUsedItemHand());
                     });
-                } else {
+                } else if (this.foodProperties != null && this.foodProperties.getNutrition() <= 0){
                     pFood.shrink(1);
                 }
             }
@@ -237,6 +237,12 @@ public class ZPItemMedicine extends ZPItem {
         public int getIntoxication() {
             return this.intoxication;
         }
+
+        public ZPMedicineProperties setCanRemoveIntoxication() {
+            this.intoxication = -1;
+            return this;
+        }
+
 
         public ZPMedicineProperties setIntoxication(int intoxication) {
             this.intoxication = intoxication;

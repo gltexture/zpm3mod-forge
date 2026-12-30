@@ -57,10 +57,10 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-// TODO TEMPORARY!!!!
+// TODO TEMPORARY!!!! (REMOVE)!!
 @OnlyIn(Dist.CLIENT)
 public class ZPDebugXRayEvent implements ZPForgeEventHandlerClass {
-    private static final int SCAN_INTERVAL = 10;
+    private static final int SCAN_INTERVAL = 100;
     private static final RenderType XRAY_LINES = RenderType.create(
             "zpm3_xray_lines",
             DefaultVertexFormat.POSITION_COLOR_NORMAL,
@@ -80,28 +80,27 @@ public class ZPDebugXRayEvent implements ZPForgeEventHandlerClass {
     );
 
     private static final Set<Block> TARGET_BLOCKS = Set.of(
-            Blocks.COAL_ORE,
-            Blocks.DEEPSLATE_COAL_ORE,
-            Blocks.IRON_ORE,
-            Blocks.DEEPSLATE_IRON_ORE,
-            Blocks.COPPER_ORE,
-            Blocks.DEEPSLATE_COPPER_ORE,
-            Blocks.GOLD_ORE,
-            Blocks.DEEPSLATE_GOLD_ORE,
-            Blocks.REDSTONE_ORE,
-            Blocks.DEEPSLATE_REDSTONE_ORE,
-            Blocks.LAPIS_ORE,
-            Blocks.DEEPSLATE_LAPIS_ORE,
-            Blocks.DIAMOND_ORE,
-            Blocks.DEEPSLATE_DIAMOND_ORE,
-            Blocks.EMERALD_ORE,
-            Blocks.DEEPSLATE_EMERALD_ORE,
-            Blocks.NETHER_GOLD_ORE,
-            Blocks.NETHER_QUARTZ_ORE,
-            Blocks.ANCIENT_DEBRIS,
-
-            Blocks.MOSSY_COBBLESTONE,
-            Blocks.OBSIDIAN,
+            //Blocks.COAL_ORE,
+            //Blocks.DEEPSLATE_COAL_ORE,
+            //Blocks.IRON_ORE,
+            //Blocks.DEEPSLATE_IRON_ORE,
+            //Blocks.COPPER_ORE,
+            //Blocks.DEEPSLATE_COPPER_ORE,
+            //Blocks.GOLD_ORE,
+            //Blocks.DEEPSLATE_GOLD_ORE,
+            //Blocks.REDSTONE_ORE,
+            //Blocks.DEEPSLATE_REDSTONE_ORE,
+            //Blocks.LAPIS_ORE,
+            //Blocks.DEEPSLATE_LAPIS_ORE,
+            //Blocks.DIAMOND_ORE,
+            //Blocks.DEEPSLATE_DIAMOND_ORE,
+            //Blocks.EMERALD_ORE,
+            //Blocks.DEEPSLATE_EMERALD_ORE,
+            //Blocks.NETHER_GOLD_ORE,
+            //Blocks.NETHER_QUARTZ_ORE,
+            //Blocks.ANCIENT_DEBRIS,
+            //Blocks.MOSSY_COBBLESTONE,
+            //Blocks.OBSIDIAN,
             Blocks.CHEST
     );
 
@@ -127,9 +126,9 @@ public class ZPDebugXRayEvent implements ZPForgeEventHandlerClass {
         if (event.phase != TickEvent.Phase.END) {
             return;
         }
-        if (!InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), GLFW.GLFW_KEY_U)) {
-            return;
-        }
+      // if (!InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), GLFW.GLFW_KEY_U)) {
+      //     return;
+      // }
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null) {
             FOUND_BLOCKS.clear();
@@ -140,7 +139,7 @@ public class ZPDebugXRayEvent implements ZPForgeEventHandlerClass {
             FOUND_BLOCKS.clear();
             scannedLevel = mc.level;
         }
-        if (mc.level.getGameTime() % SCAN_INTERVAL != 0) {
+        if (mc.level.getDayTime() % SCAN_INTERVAL != 0) {
             return;
         }
         scanChunks(mc);
@@ -194,7 +193,7 @@ public class ZPDebugXRayEvent implements ZPForgeEventHandlerClass {
     @SubscribeEvent
     public static void onRenderWorld(RenderLevelStageEvent event) {
         if (event.getStage() == RenderLevelStageEvent.Stage.AFTER_ENTITIES) {
-            if (Minecraft.getInstance().level == null || !InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), GLFW.GLFW_KEY_U) || FOUND_BLOCKS.isEmpty()) {
+            if (Minecraft.getInstance().level == null || /*!InputConstants.isKeyDown(Minecraft.getInstance().getWindow().getWindow(), GLFW.GLFW_KEY_U) ||*/ FOUND_BLOCKS.isEmpty()) {
                 return;
             }
             Minecraft mc = Minecraft.getInstance();
@@ -209,10 +208,5 @@ public class ZPDebugXRayEvent implements ZPForgeEventHandlerClass {
             }
             buffers.endBatch(XRAY_LINES);
         }
-    }
-
-    public static void addTargetBlock(@NotNull Block block) {
-        // TARGET_BLOCKS намеренно сделаем изменяемым в следующей версии,
-        // если понадобится динамическая регистрация.
     }
 }

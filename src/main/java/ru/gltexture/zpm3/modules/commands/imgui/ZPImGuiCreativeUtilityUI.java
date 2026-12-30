@@ -308,7 +308,11 @@ public class ZPImGuiCreativeUtilityUI implements IZPImGuiInterface {
 
     @Override
     public void drawGui(@NotNull Window window, @NotNull Input input) {
-        if (!ZPImGuiCreativeUtilityUI.ALLOW_IN_SURVIVAL() || Minecraft.getInstance().player == null) {
+        if (Minecraft.getInstance().player == null) {
+            return;
+        }
+
+        if (!ZPImGuiCreativeUtilityUI.ALLOW_IN_SURVIVAL() && !(Minecraft.getInstance().player.isCreative() || Minecraft.getInstance().player.isSpectator())) {
             return;
         }
 

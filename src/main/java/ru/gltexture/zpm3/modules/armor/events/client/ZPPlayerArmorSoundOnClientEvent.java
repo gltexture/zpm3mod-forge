@@ -98,16 +98,26 @@ public class ZPPlayerArmorSoundOnClientEvent implements ZPForgeEventHandlerClass
     @OnlyIn(Dist.CLIENT)
     @SubscribeEvent
     public static void tick(LivingEvent.LivingTickEvent event) {
-        if (Minecraft.getInstance().player != null && ZPClientConfig.ARMOR_LOOPED_SOUNDS.getVar()) {
-            ZPPlayerArmorSoundOnClientEvent.trackedSoundLaunchers.forEach(e -> {
-                if (e.getEntityPredicate().test(event.getEntity())) {
-                    if (!e.getSoundMap().containsKey(event.getEntity().getUUID()) || e.getSoundMap().get(event.getEntity().getUUID()).isStopped()) {
-                        ZPLoopedSound loopedSound = new ZPLoopedSound(e.getSoundEvent().get(), SoundSource.PLAYERS, e.volume(), e.pitch(), event.getEntity(), 0L);
-                        e.getSoundMap().put(event.getEntity().getUUID(), loopedSound);
-                        Minecraft.getInstance().getSoundManager().play(loopedSound);
-                    }
-                }
-            });
+        LivingEntity entity = event.getEntity();
+        if (!entity.level().isClientSide()) {
+            return;
+        }
+        Minecraft minecraft = Minecraft.getInstance();
+        if (!minecraft.isSameThread() || minecraft.level != entity.level() || minecraft.player == null || !ZPClientConfig.ARMOR_LOOPED_SOUNDS.getVar()) {
+            return;
+        }
+
+        UUID id = entity.getUUID();
+        for (TrackedSoundLauncher launcher : trackedSoundLaunchers) {
+            if (!launcher.getEntityPredicate().test(entity)) {
+                continue;
+            }
+            ZPLoopedSound current = launcher.getSoundMap().get(id);
+            if (current == null || current.isStopped()) {
+                ZPLoopedSound sound = new ZPLoopedSound(launcher.getSoundEvent().get(), SoundSource.PLAYERS, launcher.volume(), launcher.pitch(), entity, 0L);
+                minecraft.getSoundManager().play(sound);
+                launcher.getSoundMap().put(id, sound);
+            }
         }
     }
 

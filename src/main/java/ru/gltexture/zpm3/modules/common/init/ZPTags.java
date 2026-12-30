@@ -59,6 +59,8 @@ public abstract class ZPTags {
     public static final TagKey<Item> I_AQUALUNG_O2_ITEM = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ZombiePlague3.MOD_ID(), "i_aqualung_o2_item"));
     public static final TagKey<Item> I_ARMOR_AQUALUNG = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ZombiePlague3.MOD_ID(), "i_aqualung"));
     public static final TagKey<Item> I_ARMOR_ACID_PROTECTION = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ZombiePlague3.MOD_ID(), "i_acid_protection"));
+    public static final TagKey<Item> I_ARMOR_TOXIC_PROTECTION = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ZombiePlague3.MOD_ID(), "i_toxic_protection"));
+    public static final TagKey<Item> I_ARMOR_TOXIC_GASMASK_PROTECTION = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ZombiePlague3.MOD_ID(), "i_toxic_gasmask_protection"));
     public static final TagKey<Item> I_ARMOR_RADIOPROTECTION = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ZombiePlague3.MOD_ID(), "i_radioprotection"));
 
     public static final TagKey<Item> I_ARMOR_VIGNETTE = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(ZombiePlague3.MOD_ID(), "i_armor_vignette_screen"));

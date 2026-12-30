@@ -43,6 +43,7 @@ public class ZPFoodMedicineItems extends ZPCommonRegistry<Item> implements IZPCo
     public static RegistryObject<ZPItemFood> rotten_apple;
     public static RegistryObject<ZPItemFood> chocolate;
     public static RegistryObject<ZPItemFood> minecake;
+    public static RegistryObject<ZPItemFood> fried_tropical_fish;
 
     //MEDICINE
     public static RegistryObject<ZPItemMedicine> adrenaline_syringe;

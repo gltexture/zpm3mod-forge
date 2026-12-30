@@ -24,14 +24,14 @@ import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.registries.RegistryObject;
 import org.jetbrains.annotations.NotNull;
 import ru.gltexture.zpm3.modules.fluids.data.AcidFluidType;
-import ru.gltexture.zpm3.modules.fluids.data.ToxicFluidType;
+import ru.gltexture.zpm3.modules.fluids.data.ZPToxicFluidType;
 import ru.gltexture.zpm3.engine.core.ZPRegistryConveyor;
 import ru.gltexture.zpm3.engine.registry.ZPCommonRegistry;
 import ru.gltexture.zpm3.engine.registry.collection.IZPCollectRegistryObjects;
 
 public class ZPFluidTypes extends ZPCommonRegistry<FluidType> implements IZPCollectRegistryObjects {
     public static RegistryObject<AcidFluidType> acid_fluid_type;
-    public static RegistryObject<ToxicFluidType> toxic_fluid_type;
+    public static RegistryObject<ZPToxicFluidType> toxic_fluid_type;
 
     public ZPFluidTypes() {
         super(ZPRegistryConveyor.Target.FLUID_TYPE);
@@ -40,7 +40,7 @@ public class ZPFluidTypes extends ZPCommonRegistry<FluidType> implements IZPColl
     @Override
     protected void runRegister(@NotNull ZPRegSupplier<FluidType> regSupplier) {
         ZPFluidTypes.acid_fluid_type = regSupplier.register("acid_fluid_type", AcidFluidType::new).end();
-        ZPFluidTypes.toxic_fluid_type = regSupplier.register("toxic_fluid_type", ToxicFluidType::new).end();
+        ZPFluidTypes.toxic_fluid_type = regSupplier.register("toxic_fluid_type", ZPToxicFluidType::new).end();
     }
 
     @Override

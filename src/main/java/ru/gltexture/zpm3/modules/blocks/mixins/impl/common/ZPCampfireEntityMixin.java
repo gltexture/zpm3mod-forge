@@ -86,6 +86,7 @@ public abstract class ZPCampfireEntityMixin implements ICampfireExt {
                 Objects.requireNonNull(blockEntity.getLevel()).gameEvent(GameEvent.BLOCK_CHANGE, blockEntity.getBlockPos(), GameEvent.Context.of(pEntity, blockEntity.getBlockState()));
                 this.markUpdated();
                 cir.setReturnValue(true);
+                return;
             }
         }
         cir.setReturnValue(false);
@@ -134,14 +135,27 @@ public abstract class ZPCampfireEntityMixin implements ICampfireExt {
                             return;
                         }
                         if (!isFinalStage) {
-                            if ((Object) level.getBlockEntity(pos) instanceof ZPCampfireEntityMixin fadingBlockEntity) {
-                                fadingBlockEntity.setActive(true);
-                                fadingBlockEntity.zpm3forge$setTimeLock(fadingBlock.zpm3forge$getTimeLock() + ZPWorldConfig.CAMPFIRE_FADING_TIME.getVar());
+                            final CompoundTag tag = blockEntity.saveWithoutMetadata();
+                            tag.putBoolean("active", true);
+                            tag.putInt("cooldown", 0);
+                            tag.putLong("timeLock", level.getGameTime() + ZPWorldConfig.CAMPFIRE_FADING_TIME.getVar());
+                            blockEntity.getItems().clear();
+                            if (!level.setBlock(pos, newState, Block.UPDATE_ALL)) {
+                                blockEntity.load(tag);
+                                blockEntity.setChanged();
+                                return;
+                            }
+                            if (level.getBlockEntity(pos) instanceof CampfireBlockEntity newCampfire) {
+                                newCampfire.load(tag);
+                                newCampfire.setChanged();
+                                level.sendBlockUpdated(pos, newState, newState, Block.UPDATE_CLIENTS);
+                            } else {
+                                blockEntity.load(tag);
+                                Containers.dropContents(level, pos, blockEntity.getItems());
                             }
                         } else {
-                            Containers.dropContents(level, pos, blockEntity.getItems());
+                            level.setBlock(pos, newState, Block.UPDATE_ALL);
                         }
-                        level.setBlock(pos, newState, Block.UPDATE_ALL);
                         level.playSound(null, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, SoundEvents.FIRE_EXTINGUISH, SoundSource.BLOCKS, 1.0F, 1.0F);
                     }
                 //}

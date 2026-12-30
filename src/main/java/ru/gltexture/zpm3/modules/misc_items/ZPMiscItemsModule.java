@@ -229,6 +229,20 @@ public class ZPMiscItemsModule extends ZPModule {
                         .group("iron_ingot")
                         .save(writer, ResourceLocation.fromNamespaceAndPath(ZombiePlague3.MOD_ID(), "iron_scrap_smelting"));
             }));
+
+            recipeToAdd.add((writer -> {
+                SimpleCookingRecipeBuilder.blasting(Ingredient.of(ZPMiscItems.scrap_stack_material.get()), RecipeCategory.MISC, Items.IRON_INGOT, 0.5f, 150)
+                        .unlockedBy("has_rf", IZPRecipeSpec.has(ZPMiscItems.scrap_material.get()))
+                        .group("iron_ingot")
+                        .save(writer, ResourceLocation.fromNamespaceAndPath(ZombiePlague3.MOD_ID(), "iron_scrap_blasting"));
+            }));
+
+            recipeToAdd.add((writer -> {
+                SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(ZPMiscItems.scrap_stack_material.get()), RecipeCategory.MISC, Items.IRON_INGOT, 0.5f, 900)
+                        .unlockedBy("has_rf", IZPRecipeSpec.has(ZPMiscItems.scrap_material.get()))
+                        .group("iron_ingot")
+                        .save(writer, ResourceLocation.fromNamespaceAndPath(ZombiePlague3.MOD_ID(), "iron_scrap_campfire"));
+            }));
         }
 
         @Override

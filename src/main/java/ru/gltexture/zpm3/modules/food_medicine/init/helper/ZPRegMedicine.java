@@ -40,23 +40,23 @@ import ru.gltexture.zpm3.engine.service.ZPUtility;
 public abstract class ZPRegMedicine {
     public static final ZPItemMedicine.ZPMedicineProperties VODKA = new ZPItemMedicine.ZPMedicineProperties(ZPRegMedicine.DEFAULT_MEDICINE()
             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 2400, 0), 1.0F)
-            .effect(() -> new MobEffectInstance(ZPMobEffects.adrenaline.get(), 900), 1.0F)
-            .effect(() -> new MobEffectInstance(ZPMobEffects.radiation_protection.get(), 600), 1.0F)
+            .effect(() -> new MobEffectInstance(ZPMobEffects.adrenaline.get(), 2400), 1.0F)
+            .effect(() -> new MobEffectInstance(ZPMobEffects.radiation_protection.get(), 900), 1.0F)
             .build())
                 .setMedicineAnim(ZPItemMedicine.MedicineAnim.DRINK)
                 .setIntoxication(80);
 
     public static final ZPItemMedicine.ZPMedicineProperties WHISKEY = new ZPItemMedicine.ZPMedicineProperties(ZPRegMedicine.DEFAULT_MEDICINE()
             .nutrition(1).saturationMod(0.05f)
-            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 3000, 0), 1.0F)
-            .effect(() -> new MobEffectInstance(ZPMobEffects.adrenaline.get(), 1800), 1.0F)
-            .effect(() -> new MobEffectInstance(ZPMobEffects.radiation_protection.get(), 900), 1.0F)
+            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 3600, 0), 1.0F)
+            .effect(() -> new MobEffectInstance(ZPMobEffects.adrenaline.get(), 1200), 1.0F)
+            .effect(() -> new MobEffectInstance(ZPMobEffects.radiation_protection.get(), 1200), 1.0F)
             .build())
                 .setMedicineAnim(ZPItemMedicine.MedicineAnim.DRINK)
                 .setIntoxication(96);
 
     public static final ZPItemMedicine.ZPMedicineProperties RADIOPROTECTION = new ZPItemMedicine.ZPMedicineProperties(ZPRegMedicine.DEFAULT_MEDICINE()
-            .effect(() -> new MobEffectInstance(ZPMobEffects.radiation_protection.get(), 4800), 1.0F)
+            .effect(() -> new MobEffectInstance(ZPMobEffects.radiation_protection.get(), 5200), 1.0F)
             .build())
                 .setMedicineAnim(ZPItemMedicine.MedicineAnim.EAT);
 
@@ -69,7 +69,8 @@ public abstract class ZPRegMedicine {
 
     public static final ZPItemMedicine.ZPMedicineProperties MORPHINE = new ZPItemMedicine.ZPMedicineProperties(ZPRegMedicine.DEFAULT_MEDICINE()
             .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 400), 1.0F)
-            .effect(() -> new MobEffectInstance(ZPMobEffects.fracture.get(), -10), 1.0F)
+            .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 400), 1.0F)
+            .effect(() -> new MobEffectInstance(ZPMobEffects.fracture.get(), -10, -6), 1.0F)
             .build())
                  .setMedicineAnim(ZPItemMedicine.MedicineAnim.BLOCK)
                  .setCanBeAffectedOnOther(true)
@@ -95,7 +96,7 @@ public abstract class ZPRegMedicine {
 
     public static final ZPItemMedicine.ZPMedicineProperties ANTI_HUNGER = new ZPItemMedicine.ZPMedicineProperties(ZPRegMedicine.DEFAULT_MEDICINE()
             .effect(() -> new MobEffectInstance(MobEffects.HUNGER, -10), 1.0F)
-            .nutrition(1).saturationMod(4.0f)
+            .nutrition(1).saturationMod(5.0f)
             .build())
                 .setMedicineAnim(ZPItemMedicine.MedicineAnim.EAT);
 
@@ -131,6 +132,7 @@ public abstract class ZPRegMedicine {
             .effect(() -> new MobEffectInstance(ZPMobEffects.immune.get(), 1200), 1.0F)
             .build())
                 .setMedicineAnim(ZPItemMedicine.MedicineAnim.BLOCK)
+                .setCanRemoveIntoxication()
                 .setCanBeAffectedOnOther(true)
                 .setSoundToPlayOnConsume(() -> ZPSounds.syringe.get());
 
@@ -147,7 +149,7 @@ public abstract class ZPRegMedicine {
 
     public static final ZPItemMedicine.ZPMedicineProperties VITAMIN = new ZPItemMedicine.ZPMedicineProperties(ZPRegMedicine.DEFAULT_MEDICINE()
             .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 600), 1.0F)
-            .effect(() -> new MobEffectInstance(ZPMobEffects.immune.get(), 4800), 1.0F)
+            .effect(() -> new MobEffectInstance(ZPMobEffects.immune.get(), 5200), 1.0F)
             .build())
                 .setMedicineAnim(ZPItemMedicine.MedicineAnim.EAT);
 
@@ -164,7 +166,8 @@ public abstract class ZPRegMedicine {
                 .setIntoxication(200);
 
     public static final ZPItemMedicine.ZPMedicineProperties SPLINT = new ZPItemMedicine.ZPMedicineProperties(ZPRegMedicine.DEFAULT_MEDICINE()
-            .effect(() -> new MobEffectInstance(ZPMobEffects.fracture.get(), -1), 1.0F)
+            .effect(() -> new MobEffectInstance(ZPMobEffects.fracture.get(), -1, -1), 1.0F)
+            .effect(() -> new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 2400), 1.0F)
             .build())
                 .setEatTime(196)
                 .setMedicineAnim(ZPItemMedicine.MedicineAnim.BLOCK)

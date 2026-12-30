@@ -88,11 +88,11 @@ public class ZPWorldTickEvent implements ZPForgeEventHandlerClass {
         }
         final ResourceKey<Level> dim = event.level.dimension();
         int t = ticks.getOrDefault(dim, 0) + 1;
-        final int updTicks = 5;
+        final int updTicks = 4 + ZPRandom.getRandom().nextInt(3);
         if (t >= updTicks) {
-            if (event.level.dimension().equals(Level.OVERWORLD)) {
-                //System.out.println(ZPZombieMiningGoal.affectedBlocks.size());
-            }
+           // if (event.level.dimension().equals(Level.OVERWORLD)) {
+           //     //System.out.println(ZPZombieMiningGoal.affectedBlocks.size());
+           // }
             Iterator<Map.Entry<BlockPos, Pair<Integer, ResourceKey<Level>>>> it = ZPZombieMiningGoal.affectedBlocks.entrySet().iterator();
             while (it.hasNext()) {
                 Map.Entry<BlockPos, Pair<Integer, ResourceKey<Level>>> e = it.next();

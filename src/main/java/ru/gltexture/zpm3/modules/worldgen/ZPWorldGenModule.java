@@ -56,7 +56,7 @@ public class ZPWorldGenModule extends ZPModule {
     @OnlyIn(Dist.CLIENT)
     @Override
     public void clientSetup(@NotNull IModuleClientSetupContext context) {
-        context.registerZpArchivedMap(ZombiePlague3.MOD_ID(), new ZPPath(ZPMapArchivedRegistry.MAPS_DIR, "test_map").getFullPath());
+        context.registerZpArchivedMap(ZombiePlague3.MOD_ID(), new ZPPath(ZPMapArchivedRegistry.MAPS_DIR, "zp3world").getFullPath());
     }
 
     @OnlyIn(Dist.CLIENT)
@@ -76,9 +76,6 @@ public class ZPWorldGenModule extends ZPModule {
 
     @Override
     public void preInitialize(@NotNull IModulePreInitContext context) {
-        ZPUtility.sides().onlyClient(() -> {
-           // ZPMapArchivedRegistry.registerZpArchivedMap(ZombiePlague3.MOD_ID(), new ZPPath(ZPMapArchivedRegistry.MAPS_DIR, "zombie_city").getFullPath());
-        });
       //  ZPUtility.sides().onlyClient(() -> {
       //      ZombiePlague3.registerKeyBindings(new ZPPickUpKeyBindings());
       //  });

@@ -36,6 +36,7 @@ import ru.gltexture.zpm3.engine.client.rendering.gl.fbo.FBOTexture2DProgram;
 import ru.gltexture.zpm3.engine.client.rendering.gl.fbo.attachments.T2DAttachmentContainer;
 import ru.gltexture.zpm3.engine.client.rendering.postfx.processors.*;
 import ru.gltexture.zpm3.engine.service.Pair;
+import ru.gltexture.zpm3.modules.guns.rendering.ZPGunLayersProcessing;
 
 import java.util.Collections;
 import java.util.Comparator;
@@ -99,22 +100,24 @@ public class ZPPostFXChain implements IZPPostFXChain {
         if (ZPPostFXChain.screenFBO != null && Minecraft.getInstance().getMainRenderTarget().width > 0 && Minecraft.getInstance().getMainRenderTarget().height > 0) {
             if (GLFW.glfwGetWindowAttrib(Minecraft.getInstance().getWindow().getWindow(), GLFW.GLFW_ICONIFIED) == GLFW.GLFW_FALSE) {
                 ZPPostFXChain.TIMER += deltaTime;
-                this.getProcessors().forEach(e -> {
-                    if (!e.bypass()) {
-                      //   GL46.glDisable(GL46.GL_DEPTH_TEST);
-                        {
-                            ZPPostFXChain.screenFBO.bindFBO();
-                            GL46.glClear(GL46.GL_COLOR_BUFFER_BIT | GL46.GL_DEPTH_BUFFER_BIT);
-                            e.renderTextureInFBO(deltaTime, partialTicks, Minecraft.getInstance().getMainRenderTarget().getColorTextureId());
-                            ZPPostFXChain.screenFBO.unBindFBO();
+                try (ZPGunLayersProcessing.OpenGLStateGuard openGLStateGuard = new ZPGunLayersProcessing.OpenGLStateGuard()) {
+                    this.getProcessors().forEach(e -> {
+                        if (!e.bypass()) {
+                            //   GL46.glDisable(GL46.GL_DEPTH_TEST);
+                            {
+                                ZPPostFXChain.screenFBO.bindFBO();
+                                GL46.glClear(GL46.GL_COLOR_BUFFER_BIT | GL46.GL_DEPTH_BUFFER_BIT);
+                                e.renderTextureInFBO(deltaTime, partialTicks, Minecraft.getInstance().getMainRenderTarget().getColorTextureId());
+                                ZPPostFXChain.screenFBO.unBindFBO();
 
-                            ZPPostFXChain.screenFBO.copyFBOtoFBOColor(Minecraft.getInstance().getMainRenderTarget().frameBufferId, new Pair[]{Pair.of(GL46.GL_COLOR_ATTACHMENT0, GL46.GL_COLOR_ATTACHMENT0)}
-                                    , new Vector2i(Minecraft.getInstance().getMainRenderTarget().width, Minecraft.getInstance().getMainRenderTarget().height)
-                                    , new Vector2i(Minecraft.getInstance().getMainRenderTarget().width, Minecraft.getInstance().getMainRenderTarget().height));
+                                ZPPostFXChain.screenFBO.copyFBOtoFBOColor(Minecraft.getInstance().getMainRenderTarget().frameBufferId, new Pair[]{Pair.of(GL46.GL_COLOR_ATTACHMENT0, GL46.GL_COLOR_ATTACHMENT0)}
+                                        , new Vector2i(Minecraft.getInstance().getMainRenderTarget().width, Minecraft.getInstance().getMainRenderTarget().height)
+                                        , new Vector2i(Minecraft.getInstance().getMainRenderTarget().width, Minecraft.getInstance().getMainRenderTarget().height));
+                            }
+                            // GL46.glEnable(GL46.GL_DEPTH_TEST);
                         }
-                        // GL46.glEnable(GL46.GL_DEPTH_TEST);
-                    }
-                });
+                    });
+                }
             }
         }
     }

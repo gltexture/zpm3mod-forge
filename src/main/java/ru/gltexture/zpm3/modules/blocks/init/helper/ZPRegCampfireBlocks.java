@@ -62,7 +62,7 @@ public abstract class ZPRegCampfireBlocks {
                         .strength(2.0F)
                         .sound(SoundType.WOOD)
                         .noOcclusion()
-                        .lightLevel(litBlockEmission(11))
+                        .lightLevel(litBlockEmission(13))
                         .ignitedByLava())
         ).afterCreated((e, utils) -> {
             utils.loot().addSelfDropLootTable(e);

@@ -71,6 +71,9 @@ public class ZPFlintAndSteelTorchMixin {
         if (targetBlock == null) {
             return;
         }
+        if (block == ZPTorchBlocks.torch2_wall.get() || block == ZPTorchBlocks.torch3_wall.get() || block == ZPTorchBlocks.torch4_wall.get() || block == ZPTorchBlocks.torch5_wall.get()) {
+            targetBlock = Blocks.WALL_TORCH;
+        }
         if (block == ZPTorchBlocks.torch2.get() || block == ZPTorchBlocks.torch3.get() || block == ZPTorchBlocks.torch4.get() || block == ZPTorchBlocks.torch5.get()) {
             targetBlock = Blocks.TORCH;
         }
@@ -83,12 +86,12 @@ public class ZPFlintAndSteelTorchMixin {
             itemStack.hurtAndBreak(1, player, p -> {
                 p.broadcastBreakEvent(pContext.getHand());
             });
+            BlockState newState = targetBlock.defaultBlockState();
+            newState = ZPUtility.blocks().copyProperties(level.getBlockState(blockPos), newState);
             if (targetBlock instanceof CampfireBlock campfireBlock) {
-                BlockState newState = targetBlock.defaultBlockState();
-                newState = ZPUtility.blocks().copyProperties(level.getBlockState(blockPos), newState);
                 level.setBlockAndUpdate(blockPos, newState.setValue(CampfireBlock.LIT, Boolean.TRUE));
             } else {
-                level.setBlockAndUpdate(blockPos, targetBlock.defaultBlockState());
+                level.setBlockAndUpdate(blockPos, newState);
             }
             if (level.getBlockEntity(blockPos) instanceof IFadingBlockEntity fadingBlock) {
                 fadingBlock.setActive(true);

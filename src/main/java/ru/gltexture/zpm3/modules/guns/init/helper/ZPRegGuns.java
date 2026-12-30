@@ -115,8 +115,8 @@ public abstract class ZPRegGuns {
             ZPGunItems.handmade_pistol = regSupplier.register("handmade_pistol",
                     () -> new ZPGunPistol(new Item.Properties(), new ZPBaseGun.GunProperties(ZPGunItems._handmade_pistol.get(), ZPBaseGun.GunProperties.HeldType.PISTOL)
                             .setCustomShotParticlesEmitter(IZPGunParticlesFX.DEFAULT_PARTICLES_EMITTER_SUPER_SMOKY_NO_SHELL)
-                            .setDamage(7)
-                            .setDurability(90)
+                            .setDamage(8)
+                            .setDurability(120)
                             .setInaccuracy(2.0f)
                             .setMaxAmmo(1)
                             .setReloadTime(60)

@@ -60,7 +60,7 @@ public abstract class ZPRegCommonBlocks {
     public static void init(@NotNull ZPCommonRegistry.ZPRegSupplier<Block> regSupplier) {
         ZPBlocks.inf_fire_cobblestone = regSupplier.register("inf_fire_cobblestone", () -> new ZPBlock(BlockBehaviour.Properties.of().mapColor(MapColor.STONE).instrument(NoteBlockInstrument.DRAGON).strength(1.5f).sound(SoundType.STONE))
         ).afterCreated((e, utils) -> {
-            utils.blocks().addTagToBlock(e, BlockTags.INFINIBURN_OVERWORLD);
+            //utils.blocks().addTagToBlock(e, BlockTags.INFINIBURN_OVERWORLD);
             ZPUtility.sides().onlyClient(() -> {
                 utils.blocks().addBlockModelKey_ValueArray(e, ZPDataGenHelper.DEFAULT_BLOCK_CUBE,
                         Pair.of(ZPGenTextureData.ALL_KEY, () -> new ZPPath(ZPDataGenHelper.MINECRAFT_VANILLA_ROOT, "cobblestone")));
@@ -335,7 +335,7 @@ public abstract class ZPRegCommonBlocks {
                     new ZPBlockRegFamily(b1)
                             .setSlab(b2)
                             .setStairs(b3),
-                    BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BIT).strength(360.0f, 600.0f).pushReaction(PushReaction.IGNORE).sound(SoundType.METAL),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BIT).strength(480.0f, 600.0f).pushReaction(PushReaction.NORMAL).sound(SoundType.METAL),
                     (e, regUtils) -> {
                         regUtils.blocks().addTagToBlock(e, BlockTags.MINEABLE_WITH_PICKAXE);
                         regUtils.blocks().addTagToBlock(e, ZPTags.B_IGNORE_ACID);
@@ -353,7 +353,7 @@ public abstract class ZPRegCommonBlocks {
                     new ZPBlockRegFamily(b1)
                             .setSlab(b2)
                             .setStairs(b3),
-                    BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BIT).strength(360.0f, 600.0f).pushReaction(PushReaction.IGNORE).sound(SoundType.METAL),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.TERRACOTTA_WHITE).instrument(NoteBlockInstrument.BIT).strength(480.0f, 600.0f).pushReaction(PushReaction.IGNORE).sound(SoundType.METAL),
                     (e, regUtils) -> {
                         regUtils.blocks().addTagToBlock(e, BlockTags.MINEABLE_WITH_PICKAXE);
                         regUtils.blocks().addTagToBlock(e, ZPTags.B_IGNORE_ACID);
@@ -494,7 +494,7 @@ public abstract class ZPRegCommonBlocks {
                     new ZPBlockRegFamily(b1)
                             .setSlab(b2)
                             .setStairs(b3),
-                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).instrument(NoteBlockInstrument.BANJO).strength(10.0F, 3.0F).sound(SoundType.METAL),
+                    BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).instrument(NoteBlockInstrument.BANJO).strength(12.5F, 3.0F).sound(SoundType.METAL),
                     (e, regUtils) -> {
                         regUtils.loot().addBlockLootTable(e, () -> new LootPool.Builder()
                                 .setRolls(UniformGenerator.between(1, 3))
@@ -513,7 +513,7 @@ public abstract class ZPRegCommonBlocks {
         }
 
 
-        ZPBlocks.scrap_door = regSupplier.register("scrap_door", () -> new ZPRustyDoor(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(10.0F, 2.0F).noOcclusion().sound(SoundType.METAL), BlockSetType.IRON)
+        ZPBlocks.scrap_door = regSupplier.register("scrap_door", () -> new ZPRustyDoor(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(12.5F, 2.0F).noOcclusion().sound(SoundType.METAL), BlockSetType.IRON)
         ).afterCreated((e, utils) -> {
             //utils.addBlockLootTable(e, () -> new LootPool.Builder().setRolls(UniformGenerator.between(0, 2)).add(LootItem.lootTableItem(Items.IRON_NUGGET)));
             utils.loot().addBlockLootTable(e, () -> new LootPool.Builder()
@@ -536,7 +536,7 @@ public abstract class ZPRegCommonBlocks {
             });
         }).end();
 
-        ZPBlocks.scrap_trapDoor = regSupplier.register("scrap_trapdoor", () -> new ZPRustyTrapDoor(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).noOcclusion().strength(10.0F, 2.0F).sound(SoundType.METAL), BlockSetType.IRON)
+        ZPBlocks.scrap_trapDoor = regSupplier.register("scrap_trapdoor", () -> new ZPRustyTrapDoor(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).noOcclusion().strength(12.5F, 2.0F).sound(SoundType.METAL), BlockSetType.IRON)
         ).afterCreated((e, utils) -> {
             //utils.addBlockLootTable(e, () -> new LootPool.Builder().setRolls(UniformGenerator.between(0, 2)).add(LootItem.lootTableItem(Items.IRON_NUGGET)));
             utils.loot().addBlockLootTable(e, () -> new LootPool.Builder()
@@ -557,7 +557,7 @@ public abstract class ZPRegCommonBlocks {
             });
         }).end();
 
-        ZPBlocks.scrap_bars = regSupplier.register("scrap_bars", () -> new ZPIronBarsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).instrument(NoteBlockInstrument.BASEDRUM).strength(10.0F, 2.0F).sound(SoundType.METAL))
+        ZPBlocks.scrap_bars = regSupplier.register("scrap_bars", () -> new ZPIronBarsBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).instrument(NoteBlockInstrument.BASEDRUM).strength(12.5F, 2.0F).sound(SoundType.METAL))
         ).afterCreated((e, utils) -> {
             utils.blocks().addTagToBlock(e, ZPTags.B_BULLET_50PRC_IGNORE);
             utils.loot().addBlockLootTable(e, () -> new LootPool.Builder()
@@ -570,12 +570,6 @@ public abstract class ZPRegCommonBlocks {
             utils.blocks().addTagToBlock(e, BlockTags.MINEABLE_WITH_PICKAXE);
             utils.blocks().addTagToBlock(e, ZPTags.B_MINEABLE_WITH_WRENCH);
             utils.blocks().addTagToBlock(e, ZPTags.B_MINEABLE_WITH_CROWBAR);
-            utils.loot().addBlockLootTable(e, () -> new LootPool.Builder()
-                    .add(LootItem.lootTableItem(e.get()))
-                    .when(MatchTool.toolMatches(
-                            ItemPredicate.Builder.item().of(ZPTags.I_CAN_MINE_CHAIN_LINK)
-                    ))
-            );
             ZPUtility.sides().onlyClient(() -> {
                 utils.blocks().addBlockModelKey_ValueArray(e, ZPDataGenHelper.NO_REFERENCE, Pair.of(ZPGenTextureData.ALL_KEY, () -> new ZPPath(ZPDataGenHelper.COMMON_BLOCKS_DIRECTORY, "scrap_bars")));
                 utils.blocks().setBlockRenderType(e, ZPDataGenHelper.CUTOUT_RENDER_TYPE);

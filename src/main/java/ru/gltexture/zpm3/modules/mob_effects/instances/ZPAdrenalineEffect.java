@@ -41,8 +41,8 @@ public class ZPAdrenalineEffect extends ZPDefaultMobEffect {
 
     public ZPAdrenalineEffect(MobEffectCategory pCategory, int pColor) {
         super(pCategory, pColor);
-        this.addAttributeModifier(Attributes.MOVEMENT_SPEED, ZPAdrenalineEffect.ADRENALINE_SLOW_UUID.toString(), 0.08, AttributeModifier.Operation.MULTIPLY_TOTAL);
-        this.addAttributeModifier(ForgeMod.ENTITY_REACH.get(), ZPAdrenalineEffect.ADRENALINE_HANDS_UUID.toString(), 0.25f, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        this.addAttributeModifier(Attributes.MOVEMENT_SPEED, ZPAdrenalineEffect.ADRENALINE_SLOW_UUID.toString(), 0.1f, AttributeModifier.Operation.MULTIPLY_TOTAL);
+        this.addAttributeModifier(ForgeMod.ENTITY_REACH.get(), ZPAdrenalineEffect.ADRENALINE_HANDS_UUID.toString(), 0.3f, AttributeModifier.Operation.MULTIPLY_TOTAL);
     }
 
     @Override

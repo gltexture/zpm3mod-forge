@@ -41,14 +41,15 @@ public abstract class ZPRegFood {
     public static final FoodProperties PEACHES = (new FoodProperties.Builder()).nutrition(6).saturationMod(1.2F).build();
     public static final FoodProperties FRIED_EGG = (new FoodProperties.Builder()).nutrition(3).saturationMod(0.5F).build();
     public static final FoodProperties CHOCOLATE = (new FoodProperties.Builder()).nutrition(2).saturationMod(0.3F).build();
-    public static final FoodProperties MINECAKE = (new FoodProperties.Builder()).nutrition(4).saturationMod(0.6F).build();
+    public static final FoodProperties MINECAKE = (new FoodProperties.Builder()).nutrition(3).saturationMod(0.05F).build();
     public static final FoodProperties ROTTEN_APPLE = (new FoodProperties.Builder()).nutrition(3).saturationMod(0.1F)
-            .effect(() -> new MobEffectInstance(MobEffects.HUNGER, 200), 0.25F)
-            .effect(() -> new MobEffectInstance(MobEffects.POISON, 200), 0.05F)
-            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 200), 0.15F).build();
+            .effect(() -> new MobEffectInstance(MobEffects.HUNGER, 400), 0.25F)
+            .effect(() -> new MobEffectInstance(MobEffects.POISON, 300), 0.05F)
+            .effect(() -> new MobEffectInstance(MobEffects.CONFUSION, 400), 0.15F).build();
     public static final FoodProperties SODA = (new FoodProperties.Builder()).nutrition(2).saturationMod(0.5F).build();
     public static final FoodProperties SPRATS = (new FoodProperties.Builder()).nutrition(4).saturationMod(0.6F).effect(() -> new MobEffectInstance(MobEffects.POISON, 400), 0.3F).build();
     public static final FoodProperties WATER = (new FoodProperties.Builder()).nutrition(3).saturationMod(1.0F).build();
+    public static final FoodProperties FRIED_TROPICAL_FISH = (new FoodProperties.Builder()).nutrition(4).saturationMod(0.6F).build();
 
 
     public static final ZPItemFood.ZPFoodProperties DEFAULT = new ZPItemFood.ZPFoodProperties();
@@ -57,6 +58,14 @@ public abstract class ZPRegFood {
     public static final ZPItemFood.ZPFoodProperties FAST_EAT = new ZPItemFood.ZPFoodProperties().setEatTime(16);
 
     public static void init(@NotNull ZPCommonRegistry.ZPRegSupplier<Item> regSupplier) {
+        ZPFoodMedicineItems.fried_tropical_fish = regSupplier.register("fried_tropical_fish", () -> new ZPItemFood(new Item.Properties().stacksTo(16), ZPRegFood.FRIED_TROPICAL_FISH, ZPRegFood.DEFAULT))
+                .afterCreated((e, utils) -> {
+                    ZPUtility.sides().onlyClient(() -> {
+                        utils.items().addItemInTab(e, ZPTabs.zp_food_tab);
+                        utils.items().addItemModel(e, ZPDataGenHelper.DEFAULT_FOOD, ZPGenTextureData.LAYER0_KEY, ZPDataGenHelper.FOOD_ITEMS_DIRECTORY);
+                    });
+                }).end();
+
         ZPFoodMedicineItems.bean = regSupplier.register("bean", () -> new ZPItemFood(new Item.Properties().stacksTo(16), ZPRegFood.BEAN, ZPRegFood.DEFAULT))
                 .afterCreated((e, utils) -> {
                     ZPUtility.sides().onlyClient(() -> {

@@ -24,7 +24,6 @@ import ru.gltexture.zpm3.engine.core.config.ZPConfigConstantsClass;
 import ru.gltexture.zpm3.engine.core.config.vars.*;
 
 public class ZPNetworkConfig implements ZPConfigConstantsClass {
-
     @ZPVarDefinition(description = "Frequency in ticks at which the player ping packet is sent for latency tracking.")
     public static final ZPConfig_INT PLAYER_PING_PACKET_FREQ =
             new ZPConfig_INT(20);

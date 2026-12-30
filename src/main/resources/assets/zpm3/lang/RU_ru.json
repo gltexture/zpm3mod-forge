@@ -238,6 +238,7 @@
   "item.zpm3.cleaver": "Тесак",
   "item.zpm3.broom": "Веник",
 
+  "item.zpm3.fried_tropical_fish": "Жареная тропическая рыба",
   "item.zpm3.bean": "Фасоль",
   "item.zpm3.sprats": "Шпроты",
   "item.zpm3.jam": "Варенье",
@@ -300,6 +301,7 @@
   "item.zpm3._mp5": "Патроны для MP-5",
   "item.zpm3._machinegun": "Патроны для крупнокалиберного пулемёта",
 
+  "item.zpm3.gasmask": "Противогаз",
   "item.zpm3.forest_helmet": "Лесной шлем",
   "item.zpm3.forest_chestplate": "Лесная куртка",
   "item.zpm3.forest_leggings": "Лесные штаны",
@@ -359,6 +361,7 @@
   "fake_effect.zpm3.fake_intoxicaton": "Интоксикация",
   "fake_effect.zpm3.fake_seasickness": "Истощение",
 
+  "tooltip.zpm3.durability": "Прочность: %s",
   "tooltip.zpm3.weapon.hand_bonus": " Радиуса удара: %s",
 
   "death.attack.damage.zpm3.zp_bullet": "%1$s был застрелен!",
@@ -369,7 +372,7 @@
 
   "ui.zpm3.config.SHOW_VERSION_INFO_ON_SCREEN": "Версия на экране: %s",
   "ui.zpm3.config.RENDER_MUZZLE_FLASHES": "Вспышки выстрелов: %s",
-  "ui.zpm3.config.RENDER_BULLET_TRACERS": "Следы от пуль: %s",
+  "ui.zpm3.config.RENDER_BULLET_TRACERS": "Трассера от пуль: %s",
   "ui.zpm3.config.RENDER_ARMOR_LAYERS_ON_HANDS": "Броня на руках: %s",
   "ui.zpm3.config.FANCY_ITEM_ENTITIES": "Прикольные предметы: %s",
   "ui.zpm3.config.FIRST_PERSON_RENDER_SPACE_SCALE_BY_FOV": "FOV-Масштаб: %s",
@@ -391,5 +394,7 @@
   "ui.zpm3.folder": "Каталог",
   "ui.zpm3.launch": "Запуск",
 
-  "generator.zpm3.zpm_default": "ZPM Default"
+  "generator.zpm3.zpm_default": "ZPM Default",
+  "generator.zpm3.zpm_retrogen145": "ZPM Retro 1.4.5 (без руд)",
+  "generator.zpm3.zpm_retrogen145_with_ores": "ZPM Retro 1.4.5 (с рудами)"
 }

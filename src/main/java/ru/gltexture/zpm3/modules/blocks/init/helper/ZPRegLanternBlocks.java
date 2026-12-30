@@ -39,7 +39,7 @@ public abstract class ZPRegLanternBlocks {
     public static void init(ZPLanternBlocks lanternBLocks, @NotNull ZPCommonRegistry.ZPRegSupplier<Block> regSupplier) {
         lanternBLocks.initInstanceCollecting("lanterns");
         
-        ZPLanternBlocks.lantern2 = regSupplier.register("lantern2", () -> new ZPFadingLanternBlock(BlockBehaviour.Properties.of().lightLevel((p_50755_) -> 12).mapColor(MapColor.METAL).forceSolidOn().requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.LANTERN), () -> ZPLanternBlocks.lantern3.get())
+        ZPLanternBlocks.lantern2 = regSupplier.register("lantern2", () -> new ZPFadingLanternBlock(BlockBehaviour.Properties.of().lightLevel((p_50755_) -> 13).mapColor(MapColor.METAL).forceSolidOn().requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.LANTERN), () -> ZPLanternBlocks.lantern3.get())
         ).afterCreated((e, utils) -> {
             utils.loot().addSelfDropLootTable(e);
             utils.blocks().addTagToBlock(e, ZPTags.B_CRASH_BY_BULLET);
@@ -51,7 +51,7 @@ public abstract class ZPRegLanternBlocks {
             });
         }).end();
 
-        ZPLanternBlocks.lantern3 = regSupplier.register("lantern3", () -> new ZPFadingLanternBlock(BlockBehaviour.Properties.of().lightLevel((p_50755_) -> 9).mapColor(MapColor.METAL).forceSolidOn().requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.LANTERN), () -> ZPLanternBlocks.lantern4.get())
+        ZPLanternBlocks.lantern3 = regSupplier.register("lantern3", () -> new ZPFadingLanternBlock(BlockBehaviour.Properties.of().lightLevel((p_50755_) -> 11).mapColor(MapColor.METAL).forceSolidOn().requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.LANTERN), () -> ZPLanternBlocks.lantern4.get())
         ).afterCreated((e, utils) -> {
             utils.loot().addSelfDropLootTable(e);
             utils.blocks().addTagToBlock(e, ZPTags.B_CRASH_BY_BULLET);
@@ -63,7 +63,7 @@ public abstract class ZPRegLanternBlocks {
             });
         }).end();
 
-        ZPLanternBlocks.lantern4 = regSupplier.register("lantern4", () -> new ZPFadingLanternBlock(BlockBehaviour.Properties.of().lightLevel((p_50755_) -> 5).mapColor(MapColor.METAL).forceSolidOn().requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.LANTERN), () -> ZPLanternBlocks.lantern5.get())
+        ZPLanternBlocks.lantern4 = regSupplier.register("lantern4", () -> new ZPFadingLanternBlock(BlockBehaviour.Properties.of().lightLevel((p_50755_) -> 8).mapColor(MapColor.METAL).forceSolidOn().requiresCorrectToolForDrops().strength(3.5F).sound(SoundType.LANTERN), () -> ZPLanternBlocks.lantern5.get())
         ).afterCreated((e, utils) -> {
             utils.loot().addSelfDropLootTable(e);
             utils.blocks().addTagToBlock(e, ZPTags.B_CRASH_BY_BULLET);

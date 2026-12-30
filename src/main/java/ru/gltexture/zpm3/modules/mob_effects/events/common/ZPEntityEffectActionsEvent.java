@@ -107,13 +107,16 @@ public class ZPEntityEffectActionsEvent implements ZPForgeEventHandlerClass {
                     if (event.getAmount() >= 3.0f) {
                         float damNorm = event.getAmount() / 20.0f;
                         float fractureChance = (float) (4.0f * Math.pow(damNorm, 0.4f * Math.E)) * ZPCombatConfig.FRACTURE_CHANCE_MULTIPLIER.getVar();
-                        if (ZPRandom.getRandom().nextFloat() <= fractureChance) {
+                        if (ZPRandom.getRandom().nextFloat() < fractureChance) {
+                            MobEffectInstance effect = entity.getEffect(ZPMobEffects.fracture.get());
+                            float timeMultiplier = event.getAmount() / 3.0f;
                             if (ZPEffectUtils.isFractured(entity)) {
-                                event.setAmount(event.getAmount() * 2.0f);
+                                event.setAmount(event.getAmount() * 2.25f);
+                                entity.removeEffect(ZPMobEffects.fracture.get());
+                                entity.addEffect(new MobEffectInstance(ZPMobEffects.fracture.get(), (int) (Objects.requireNonNull(effect).getDuration() + (3600 * timeMultiplier)), effect.getAmplifier() + 1));
                             } else {
                                 player.setSprinting(false);
-                                float timeMultiplier = event.getAmount() / 3.0f;
-                                entity.addEffect(new MobEffectInstance(ZPMobEffects.fracture.get(), (int) (7200 * timeMultiplier)));
+                                entity.addEffect(new MobEffectInstance(ZPMobEffects.fracture.get(), (int) (7200 * timeMultiplier), event.getAmount() >= 11 ? 1 : 0));
                                 player.level().playSound(null, player.getOnPos(), ZPSounds.fracture.get(), SoundSource.MASTER, 1.0f, 1.0f);
                             }
                         }

@@ -20,6 +20,7 @@
 
 package ru.gltexture.zpm3.modules.net_pack.data.data_ent;
 
+import com.google.common.collect.MapMaker;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectOpenHashMap;
 import net.minecraft.network.FriendlyByteBuf;
@@ -41,15 +42,15 @@ import ru.gltexture.zpm3.modules.net_pack.packets.S2C.ZPSyncGroupOfEntitiesDataV
 import java.util.*;
 
 public class ZPNetEntDataSyncer implements IZPNetEntDataSyncer {
-    private final WeakHashMap<Entity, ZPNetEntityData> thisTick_dirtyValues;
-    private final WeakHashMap<Entity, ZPNetEntityData> container_VarsPerEntity;
+    private final Map<Entity, ZPNetEntityData> thisTick_dirtyValues;
+    private final Map<Entity, ZPNetEntityData> container_VarsPerEntity;
     private final Map<ServerPlayer, List<Entity>> serverPlayer_dirtyTrackedEntities;
     private final Int2ObjectMap<ZPNetDataAccessor<?>> dataAccessors_idMap;
     private final Map<Class<? extends Entity>, List<ZPNetDataAccessor<?>>> dataAccessors_Registry;
 
     public ZPNetEntDataSyncer() {
-        this.thisTick_dirtyValues = new WeakHashMap<>();
-        this.container_VarsPerEntity = new WeakHashMap<>();
+        this.thisTick_dirtyValues = new MapMaker().weakKeys().makeMap();
+        this.container_VarsPerEntity = new MapMaker().weakKeys().makeMap();
         this.serverPlayer_dirtyTrackedEntities = new HashMap<>();
         this.dataAccessors_Registry = new HashMap<>();
         this.dataAccessors_idMap = new Int2ObjectOpenHashMap<>();
@@ -79,6 +80,15 @@ public class ZPNetEntDataSyncer implements IZPNetEntDataSyncer {
         return ZPAccessorsNetEntSyncUtil.DECODE_ALL_ENTITIES(buffer, this::getAccessorUnsafe);
     }
 
+    public void copyEntityData(@NotNull Entity original, @NotNull Entity target) {
+        final ZPNetEntityData originalData = this.container_VarsPerEntity.get(original);
+        final ZPNetEntityData targetData = this.container_VarsPerEntity.get(target);
+        if (originalData == null || targetData == null) {
+            return;
+        }
+        targetData.vars().putAll(originalData.vars());
+    }
+
     public void initializeOnEntity(@NotNull Entity entity) {
         if (this.container_VarsPerEntity.containsKey(entity)) {
             ZPLogger.warn(this.getClass().getSimpleName() + " : Entity " + entity.getId() + " was initialized twice.");
@@ -95,9 +105,10 @@ public class ZPNetEntDataSyncer implements IZPNetEntDataSyncer {
         });
     }
 
-    public void clearEntity(@NotNull Entity entity) {
-        this.container_VarsPerEntity.remove(entity);
-    }
+    //public void clearEntity(@NotNull Entity entity) {
+    //    this.container_VarsPerEntity.remove(entity);
+    //    //this.broadcastAllFromServer(entity);
+    //}
 
     @SuppressWarnings("all")
     public <T> ZPNetDataAccessor<T> getAccessorUnsafe(int id) {
@@ -116,7 +127,9 @@ public class ZPNetEntDataSyncer implements IZPNetEntDataSyncer {
                 while (iterator.hasNext()) {
                     Map.Entry<Entity, ZPNetEntityData> entry = iterator.next();
                     final Entity entity = entry.getKey();
-                    this.broadcastDirtyFromServer(entity, entry.getValue());
+                    if (!entity.isRemoved()) {
+                        this.broadcastDirtyFromServer(entity, entry.getValue());
+                    }
                     iterator.remove();
                 }
             }

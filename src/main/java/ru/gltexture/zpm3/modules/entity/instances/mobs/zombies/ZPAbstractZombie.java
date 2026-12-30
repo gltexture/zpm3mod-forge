@@ -89,6 +89,8 @@ public abstract class ZPAbstractZombie extends Monster {
     protected ZPAbstractZombie(EntityType<? extends ZPAbstractZombie> pEntityType, Level pLevel) {
         super(pEntityType, pLevel);
         this.moveControl = new ZPAbstractZombie.DrownedMoveControl(this);
+        this.setPathfindingMalus(BlockPathTypes.RAIL, 0.0F);
+        this.setPathfindingMalus(BlockPathTypes.UNPASSABLE_RAIL, 0.0F);
         this.setPathfindingMalus(BlockPathTypes.WATER, 0.0F);
         this.setPathfindingMalus(BlockPathTypes.WATER_BORDER, 0.0F);
         this.wantsToNullTarget = false;
@@ -123,7 +125,7 @@ public abstract class ZPAbstractZombie extends Monster {
                 }
             }
         }
-        float f1 = ZPZombieConfig.ZOMBIE_SPAWN_AT_DAY_TIME_CHANCE.getVar();
+        float f1 = ZPZombieConfig.ZOMBIE_SPAWN_ON_DAY_TIME_CHANCE.getVar();
         if (pLevel.getDifficulty() == Difficulty.HARD) {
             f1 *= 2.0f;
         } else  if (pLevel.getDifficulty() == Difficulty.EASY) {

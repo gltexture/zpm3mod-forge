@@ -74,6 +74,7 @@
   "block.zpm3.steel_white_stairs": "White Steel Stairs",
   "block.zpm3.steel_white_wall": "White Steel Wall",
 
+  "item.zpm3.gasmask": "Gasmask",
   "block.zpm3.camo_forest_slab": "Forest Camouflage Slab",
   "block.zpm3.camo_forest_stairs": "Forest Camouflage Stairs",
   "block.zpm3.camo_snow_slab": "Winter Camouflage Slab",
@@ -244,6 +245,7 @@
   "item.zpm3.cleaver": "Cleaver",
   "item.zpm3.broom": "Broom",
 
+  "item.zpm3.fried_tropical_fish": "Fried Tropical Fish",
   "item.zpm3.bean": "Beans",
   "item.zpm3.sprats": "Canned Sprats",
   "item.zpm3.jam": "Jam",
@@ -364,6 +366,7 @@
   "fake_effect.zpm3.fake_intoxicaton": "Intoxication",
   "fake_effect.zpm3.fake_seasickness": "Exhaustion",
 
+  "tooltip.zpm3.durability": "Durability: %s",
   "tooltip.zpm3.weapon.hand_bonus": " Attack Reach: %s",
 
   "death.attack.damage.zpm3.zp_bullet": "%1$s was shot!",
@@ -396,5 +399,7 @@
   "ui.zpm3.folder": "Directory",
   "ui.zpm3.launch": "Launch",
 
-  "generator.zpm3.zpm_default": "ZPM Default"
+  "generator.zpm3.zpm_default": "ZPM Default",
+  "generator.zpm3.zpm_retrogen145": "ZPM Retro 1.4.5 (No Ores)",
+  "generator.zpm3.zpm_retrogen145_with_ores": "ZPM Retro 1.4.5 (With Ores)"
 }

@@ -40,6 +40,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import ru.gltexture.zpm3.modules.blocks.mixins.ext.ZPBlockWaterlogMixinUtils;
 import ru.gltexture.zpm3.modules.blocks.mixins.impl.common.ZPBlockStateRegAccessor;
 
 @Mixin(PressurePlateBlock.class)
@@ -53,9 +54,11 @@ public class ZPPressurePlateWaterloggedMixin extends Block implements SimpleWate
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void zp$onInit(PressurePlateBlock.Sensitivity pSensitivity, Properties pProperties, BlockSetType pType, CallbackInfo ci) {
-        ((ZPBlockStateRegAccessor) this).zp$registerDefaultState(((Block) (Object) this).getStateDefinition().any()
-                .setValue(PressurePlateBlock.POWERED, Boolean.valueOf(false))
-                .setValue(ZPPressurePlateWaterloggedMixin.zpm3forge$WATERLOGGED, false));
+        if (ZPBlockWaterlogMixinUtils.isVanillaBlock(this)) {
+            ((ZPBlockStateRegAccessor) this).zp$registerDefaultState(((Block) (Object) this).getStateDefinition().any()
+                    .setValue(PressurePlateBlock.POWERED, Boolean.valueOf(false))
+                    .setValue(ZPPressurePlateWaterloggedMixin.zpm3forge$WATERLOGGED, false));
+        }
 
     }
 
@@ -63,19 +66,25 @@ public class ZPPressurePlateWaterloggedMixin extends Block implements SimpleWate
     public BlockState getStateForPlacement(BlockPlaceContext pContext) {
         LevelAccessor levelaccessor = pContext.getLevel();
         BlockPos blockpos = pContext.getClickedPos();
-        return this.defaultBlockState().setValue(zpm3forge$WATERLOGGED, levelaccessor.getFluidState(blockpos).getType() == Fluids.WATER);
+        BlockState state = this.defaultBlockState();
+        if (state.hasProperty(zpm3forge$WATERLOGGED)) {
+            state = state.setValue(zpm3forge$WATERLOGGED, levelaccessor.getFluidState(blockpos).getType() == Fluids.WATER);
+        }
+        return state;
     }
 
 
     @Inject(method = "createBlockStateDefinition", at = @At("TAIL"))
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder, CallbackInfo ci) {
-        pBuilder.add(ZPPressurePlateWaterloggedMixin.zpm3forge$WATERLOGGED);
+        if (ZPBlockWaterlogMixinUtils.isVanillaBlock(this)) {
+            pBuilder.add(ZPPressurePlateWaterloggedMixin.zpm3forge$WATERLOGGED);
+        }
     }
 
     @Override
     @SuppressWarnings("all")
     public @NotNull BlockState updateShape(BlockState pState, @NotNull Direction pFacing, @NotNull BlockState pFacingState, @NotNull LevelAccessor pLevel, @NotNull BlockPos pCurrentPos, @NotNull BlockPos pFacingPos) {
-        if (pState.getValue(zpm3forge$WATERLOGGED)) {
+        if (pState.hasProperty(zpm3forge$WATERLOGGED) && pState.getValue(zpm3forge$WATERLOGGED)) {
             pLevel.scheduleTick(pCurrentPos, Fluids.WATER, Fluids.WATER.getTickDelay(pLevel));
         }
         return super.updateShape(pState, pFacing, pFacingState, pLevel, pCurrentPos, pFacingPos);
@@ -84,6 +93,6 @@ public class ZPPressurePlateWaterloggedMixin extends Block implements SimpleWate
     @Override
     @SuppressWarnings("all")
     public @NotNull FluidState getFluidState(BlockState pState) {
-        return pState.getValue(ZPPressurePlateWaterloggedMixin.zpm3forge$WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(pState);
+        return pState.hasProperty(zpm3forge$WATERLOGGED) && pState.getValue(ZPPressurePlateWaterloggedMixin.zpm3forge$WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(pState);
     }
 }

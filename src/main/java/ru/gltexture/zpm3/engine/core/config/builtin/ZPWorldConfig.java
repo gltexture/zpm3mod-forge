@@ -79,7 +79,7 @@ public class ZPWorldConfig implements ZPConfigConstantsClass {
 
     @ZPVarDefinition(description = "Increases cooking time. Affects all vanilla crafting blocks (furnace, campfire, etc.).")
     public static final ZPConfig_FLOAT ZP_COOKING_TIME_MULTIPLIER =
-            new ZPConfig_FLOAT(4.25f);
+            new ZPConfig_FLOAT(4.0f);
 
     @ZPVarDefinition(description = "Duration in ticks before a placed torch light source fades.")
     public static final ZPConfig_INT TORCH_FADING_TIME =

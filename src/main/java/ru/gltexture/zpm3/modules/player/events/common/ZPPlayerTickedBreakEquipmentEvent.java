@@ -22,6 +22,7 @@ package ru.gltexture.zpm3.modules.player.events.common;
 
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -44,6 +45,9 @@ public class ZPPlayerTickedBreakEquipmentEvent implements ZPForgeEventHandlerCla
     private static final Map<ArmorItem, ArmorBreakPredicate> armorBreakConditions = new HashMap<>();
     private static final Map<Item, ItemBreakPredicate> itemBreakConditions = new HashMap<>();
 
+    private static final Map<TagKey<Item>, ArmorBreakPredicate> armorTagBreakConditions = new LinkedHashMap<>();
+    private static final Map<TagKey<Item>, ItemBreakPredicate> itemTagBreakConditions = new LinkedHashMap<>();
+
     private static @Nullable Map<Supplier<ArmorItem>, ArmorBreakPredicate> TEMP_armorBreakConditions = new HashMap<>();
     private static @Nullable Map<Supplier<Item>, ItemBreakPredicate> TEMP_itemBreakConditions = new HashMap<>();
 
@@ -53,6 +57,14 @@ public class ZPPlayerTickedBreakEquipmentEvent implements ZPForgeEventHandlerCla
 
     public static void registerItemBreakPerTickCondition(@NotNull Supplier<Item> item, @NotNull ItemBreakPredicate itemBreakPredicate) {
         Objects.requireNonNull(ZPPlayerTickedBreakEquipmentEvent.TEMP_itemBreakConditions).put(item, itemBreakPredicate);
+    }
+
+    public static void registerArmorBreakPerTickCondition(@NotNull TagKey<Item> tag, @NotNull ArmorBreakPredicate predicate) {
+        ZPPlayerTickedBreakEquipmentEvent.armorTagBreakConditions.put(Objects.requireNonNull(tag), Objects.requireNonNull(predicate));
+    }
+
+    public static void registerItemBreakPerTickCondition(@NotNull TagKey<Item> tag, @NotNull ItemBreakPredicate predicate) {
+        ZPPlayerTickedBreakEquipmentEvent.itemTagBreakConditions.put(Objects.requireNonNull(tag), Objects.requireNonNull(predicate));
     }
 
     private static void LAZY_INIT() {
@@ -75,19 +87,36 @@ public class ZPPlayerTickedBreakEquipmentEvent implements ZPForgeEventHandlerCla
     public ZPPlayerTickedBreakEquipmentEvent() {
     }
 
-    @Override
-    public @NotNull ZPSide getSide() {
-        return ZPSide.COMMON;
+    private static boolean shouldDamageArmor(Player player, ItemStack stack, ArmorItem armor, EquipmentSlot slot, int tick) {
+        ArmorBreakPredicate direct = ZPPlayerTickedBreakEquipmentEvent.armorBreakConditions.get(armor);
+        if (direct != null && direct.canBreak(player, armor, slot, tick)) {
+            return true;
+        }
+        for (var entry : ZPPlayerTickedBreakEquipmentEvent.armorTagBreakConditions.entrySet()) {
+            if (stack.is(entry.getKey()) && entry.getValue().canBreak(player, armor, slot, tick)) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    @Override
-    public @NotNull Mod.EventBusSubscriber.Bus getBus() {
-        return Mod.EventBusSubscriber.Bus.FORGE;
+    private static boolean shouldDamageItem(Player player, ItemStack stack, int tick) {
+        Item item = stack.getItem();
+        ItemBreakPredicate direct = ZPPlayerTickedBreakEquipmentEvent.itemBreakConditions.get(item);
+        if (direct != null && direct.canBreak(player, stack, item, tick)) {
+            return true;
+        }
+        for (var entry : ZPPlayerTickedBreakEquipmentEvent.itemTagBreakConditions.entrySet()) {
+            if (stack.is(entry.getKey()) && entry.getValue().canBreak(player, stack, item, tick)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @SubscribeEvent
     public static void tick(TickEvent.PlayerTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) {
+        if (event.phase != TickEvent.Phase.END || event.player.level().isClientSide()) {
             return;
         }
         if (ZPPlayerTickedBreakEquipmentEvent.TEMP_itemBreakConditions != null ||  ZPPlayerTickedBreakEquipmentEvent.TEMP_armorBreakConditions != null) {
@@ -103,26 +132,15 @@ public class ZPPlayerTickedBreakEquipmentEvent implements ZPForgeEventHandlerCla
             if (stack.isEmpty() || !(stack.getItem() instanceof ArmorItem armorItem)) {
                 continue;
             }
-            final ArmorBreakPredicate predicate = ZPPlayerTickedBreakEquipmentEvent.armorBreakConditions.get(armorItem);
-            if (predicate == null) {
-                continue;
-            }
-            if (predicate.canBreak(player, armorItem, slot, tick)) {
-                stack.hurtAndBreak(1, player, e -> {
-                    e.broadcastBreakEvent(slot);
-                });
+            if (ZPPlayerTickedBreakEquipmentEvent.shouldDamageArmor(player, stack, armorItem, slot, tick)) {
+                stack.hurtAndBreak(1, player, e -> {e.broadcastBreakEvent(slot);});
             }
         }
-
         for (ItemStack stack : Stream.concat(player.getInventory().items.stream(), player.getInventory().offhand.stream()).toArray(ItemStack[]::new)) {
             if (stack.isEmpty()) {
                 continue;
             }
-            ItemBreakPredicate predicate = ZPPlayerTickedBreakEquipmentEvent.itemBreakConditions.get(stack.getItem());
-            if (predicate == null) {
-                continue;
-            }
-            if (predicate.canBreak(player, stack, stack.getItem(), tick)) {
+            if (ZPPlayerTickedBreakEquipmentEvent.shouldDamageItem(player, stack, tick)) {
                 stack.hurtAndBreak(1, player, e -> {});
                 if (stack.isEmpty()) {
                     player.level().playSound(player, player.getX(), player.getY(), player.getZ(), SoundEvents.ITEM_BREAK, SoundSource.PLAYERS, 0.8F, 0.8F + player.getRandom().nextFloat() * 0.4F);
@@ -139,5 +157,15 @@ public class ZPPlayerTickedBreakEquipmentEvent implements ZPForgeEventHandlerCla
     @FunctionalInterface
     public interface ItemBreakPredicate {
         boolean canBreak(Entity entity, ItemStack stack, Item item, int tick);
+    }
+
+    @Override
+    public @NotNull ZPSide getSide() {
+        return ZPSide.COMMON;
+    }
+
+    @Override
+    public @NotNull Mod.EventBusSubscriber.Bus getBus() {
+        return Mod.EventBusSubscriber.Bus.FORGE;
     }
 }

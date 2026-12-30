@@ -85,6 +85,15 @@ public abstract class ZPArmorMaterialsList {
 
     public static final ZPArmorMaterial ACID_COSTUME = new ZPArmorMaterial(ZombiePlague3.MOD_ID + ":acid_costume",
             new ZPArmorMaterial.ZPArmorProperties(),
+            19, Util.make(new EnumMap<>(ArmorItem.Type.class), (e) -> {
+        e.put(ArmorItem.Type.BOOTS, 2);
+        e.put(ArmorItem.Type.LEGGINGS, 2);
+        e.put(ArmorItem.Type.CHESTPLATE, 3);
+        e.put(ArmorItem.Type.HELMET, 2);
+    }), 9, SoundEvents.ARMOR_EQUIP_ELYTRA, 0.0F, 0.0F, () -> null);
+
+    public static final ZPArmorMaterial GASMASK = new ZPArmorMaterial(ZombiePlague3.MOD_ID + ":gasmask",
+            new ZPArmorMaterial.ZPArmorProperties(),
             17, Util.make(new EnumMap<>(ArmorItem.Type.class), (e) -> {
         e.put(ArmorItem.Type.BOOTS, 2);
         e.put(ArmorItem.Type.LEGGINGS, 2);
@@ -94,7 +103,7 @@ public abstract class ZPArmorMaterialsList {
 
     public static final ZPArmorMaterial RADIATION_COSTUME = new ZPArmorMaterial(ZombiePlague3.MOD_ID + ":radiation_costume",
             new ZPArmorMaterial.ZPArmorProperties(),
-            17, Util.make(new EnumMap<>(ArmorItem.Type.class), (e) -> {
+            19, Util.make(new EnumMap<>(ArmorItem.Type.class), (e) -> {
         e.put(ArmorItem.Type.BOOTS, 2);
         e.put(ArmorItem.Type.LEGGINGS, 2);
         e.put(ArmorItem.Type.CHESTPLATE, 3);

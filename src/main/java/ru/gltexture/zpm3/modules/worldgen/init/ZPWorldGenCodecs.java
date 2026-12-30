@@ -47,9 +47,14 @@ import ru.gltexture.zpm3.modules.melee_throwables_tools.instances.items.ZPWrench
 import ru.gltexture.zpm3.modules.melee_throwables_tools.instances.items.admin.ZPAdminWrenchFadingBlocks;
 import ru.gltexture.zpm3.modules.melee_throwables_tools.instances.melee.ZPBroomSword;
 import ru.gltexture.zpm3.modules.worldgen.generation.ZPChunkGen;
+import ru.gltexture.zpm3.modules.worldgen.generation.ZPRetro145ChunkGen;
+import ru.gltexture.zpm3.modules.worldgen.generation.ZPRetro145ChunkGenWithOres;
+import ru.gltexture.zpm3.modules.worldgen.generation.ZPRetro145ChunkGenWithoutOres;
 
 public class ZPWorldGenCodecs extends ZPCommonRegistry<Codec<? extends ChunkGenerator>> implements IZPCollectRegistryObjects {
     public static RegistryObject<Codec<ZPChunkGen>> zpm_chunk;
+    public static RegistryObject<Codec<ZPRetro145ChunkGenWithoutOres>> zpm_retro145_chunk;
+    public static RegistryObject<Codec<ZPRetro145ChunkGenWithOres>> zpm_retro145_with_ores__chunk;
 
     public ZPWorldGenCodecs() {
         super(ZPRegistryConveyor.Target.CHUNK_GENERATOR);
@@ -58,6 +63,8 @@ public class ZPWorldGenCodecs extends ZPCommonRegistry<Codec<? extends ChunkGene
     @Override
     protected void runRegister(@NotNull ZPRegSupplier<Codec<? extends ChunkGenerator>> regSupplier) {
         ZPWorldGenCodecs.zpm_chunk = regSupplier.register("zpm_chunk", () -> ZPChunkGen.CODEC).end();
+        ZPWorldGenCodecs.zpm_retro145_chunk = regSupplier.register("zpm_retro145_chunk", () -> ZPRetro145ChunkGenWithoutOres.CODEC).end();
+        ZPWorldGenCodecs.zpm_retro145_with_ores__chunk = regSupplier.register("zpm_retro145_with_ores__chunk", () -> ZPRetro145ChunkGenWithOres.CODEC).end();
     }
 
     @Override

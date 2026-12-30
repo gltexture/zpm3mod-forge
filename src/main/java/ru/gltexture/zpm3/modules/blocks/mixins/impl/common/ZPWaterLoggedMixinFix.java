@@ -21,21 +21,40 @@
 package ru.gltexture.zpm3.modules.blocks.mixins.impl.common;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.SimpleWaterloggedBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.material.Fluid;
+import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-@Deprecated
 @Mixin(SimpleWaterloggedBlock.class)
-public class ZPWaterLoggedMixinFix {
+public interface ZPWaterLoggedMixinFix {
     @Inject(method = "canPlaceLiquid", at = @At("HEAD"), cancellable = true)
-    public void canPlaceLiquid(BlockGetter pLevel, BlockPos pPos, BlockState pState, Fluid pFluid, CallbackInfoReturnable<Boolean> cir) {
-        cir.setReturnValue(pFluid == Fluids.WATER);
+    private void zp$guardCanPlaceLiquid(BlockGetter level, BlockPos pos, BlockState state, Fluid fluid, CallbackInfoReturnable<Boolean> cir) {
+        if (!state.hasProperty(BlockStateProperties.WATERLOGGED)) {
+            cir.setReturnValue(false);
+        }
+    }
+
+    @Inject(method = "placeLiquid", at = @At("HEAD"), cancellable = true)
+    private void zp$guardPlaceLiquid(LevelAccessor level, BlockPos pos, BlockState state, FluidState fluid, CallbackInfoReturnable<Boolean> cir) {
+        if (!state.hasProperty(BlockStateProperties.WATERLOGGED)) {
+            cir.setReturnValue(false);
+        }
+    }
+
+    @Inject(method = "pickupBlock", at = @At("HEAD"), cancellable = true)
+    private void zp$guardPickupBlock(LevelAccessor level, BlockPos pos, BlockState state, CallbackInfoReturnable<ItemStack> cir) {
+        if (!state.hasProperty(BlockStateProperties.WATERLOGGED)) {
+            cir.setReturnValue(ItemStack.EMPTY);
+        }
     }
 }

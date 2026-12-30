@@ -119,6 +119,24 @@ public class ZPFoodMedicineModule extends ZPModule {
             }));
 
             recipeToAdd.add((writer -> {
+                SimpleCookingRecipeBuilder.smelting(Ingredient.of(Items.TROPICAL_FISH), RecipeCategory.FOOD, ZPFoodMedicineItems.fried_tropical_fish.get(), 0.25f, 200)
+                        .unlockedBy("has_rf", IZPRecipeSpec.has(Items.TROPICAL_FISH))
+                        .save(writer, ResourceLocation.fromNamespaceAndPath(ZombiePlague3.MOD_ID(), "tropical_fish_smelting"));
+            }));
+
+            recipeToAdd.add((writer -> {
+                SimpleCookingRecipeBuilder.smoking(Ingredient.of(Items.TROPICAL_FISH), RecipeCategory.FOOD, ZPFoodMedicineItems.fried_tropical_fish.get(), 0.25f, 100)
+                        .unlockedBy("has_rf", IZPRecipeSpec.has(Items.TROPICAL_FISH))
+                        .save(writer, ResourceLocation.fromNamespaceAndPath(ZombiePlague3.MOD_ID(), "tropical_fish_smoking"));
+            }));
+
+            recipeToAdd.add((writer -> {
+                SimpleCookingRecipeBuilder.campfireCooking(Ingredient.of(Items.TROPICAL_FISH), RecipeCategory.FOOD, ZPFoodMedicineItems.fried_tropical_fish.get(), 0.25f, 600)
+                        .unlockedBy("has_rf", IZPRecipeSpec.has(Items.TROPICAL_FISH))
+                        .save(writer, ResourceLocation.fromNamespaceAndPath(ZombiePlague3.MOD_ID(), "tropical_fish_campfire"));
+            }));
+
+            recipeToAdd.add((writer -> {
                 ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ZPFoodMedicineItems.splint.get())
                         .pattern(" I ").pattern("ICI").pattern(" I ")
                         .define('I', Items.STICK)

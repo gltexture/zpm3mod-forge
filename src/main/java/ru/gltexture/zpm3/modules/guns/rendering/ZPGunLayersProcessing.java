@@ -66,6 +66,7 @@ public abstract class ZPGunLayersProcessing {
                 GL46.glDrawBuffers(new int[]{GL46.GL_COLOR_ATTACHMENT0, GL46.GL_COLOR_ATTACHMENT1, GL46.GL_COLOR_ATTACHMENT2});
                 GL46.glClear(GL46.GL_COLOR_BUFFER_BIT | GL46.GL_DEPTH_BUFFER_BIT | GL46.GL_STENCIL_BUFFER_BIT);
                 ZPDefaultGunMuzzleflashFX.muzzleflashFBO.unBindFBO();
+                return;
             }
 
             final int w = ZPRenderingUtil.getWindowSize().x;

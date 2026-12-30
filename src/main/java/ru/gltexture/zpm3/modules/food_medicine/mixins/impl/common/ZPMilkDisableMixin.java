@@ -41,6 +41,6 @@ public class ZPMilkDisableMixin {
             CriteriaTriggers.CONSUME_ITEM.trigger(serverplayer, pStack);
             serverplayer.awardStat(Stats.ITEM_USED.get((MilkBucketItem) (Object) this));
         }
-        cir.setReturnValue(pStack.isEmpty() ? new ItemStack(Items.BUCKET) : pStack);
+        cir.setReturnValue(new ItemStack(Items.BUCKET));
     }
 }

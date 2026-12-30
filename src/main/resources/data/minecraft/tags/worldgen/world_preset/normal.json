@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "zpm3:zpm_default"
+    "zpm3:zpm_default",
+    "zpm3:zpm_retrogen145",
+    "zpm3:zpm_retrogen145_with_ores"
   ]
 }

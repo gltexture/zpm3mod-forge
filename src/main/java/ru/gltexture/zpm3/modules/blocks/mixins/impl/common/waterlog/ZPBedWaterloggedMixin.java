@@ -40,6 +40,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import ru.gltexture.zpm3.modules.blocks.mixins.ext.ZPBlockWaterlogMixinUtils;
 import ru.gltexture.zpm3.modules.blocks.mixins.impl.common.ZPBlockStateRegAccessor;
 
 import java.util.Objects;
@@ -55,28 +56,34 @@ public class ZPBedWaterloggedMixin extends Block implements SimpleWaterloggedBlo
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void zp$onInit(DyeColor pColor, Properties pProperties, CallbackInfo ci) {
-        ((ZPBlockStateRegAccessor) this).zp$registerDefaultState(((Block) (Object) this).getStateDefinition().any()
-                .setValue(BedBlock.PART, BedPart.FOOT)
-                .setValue(BedBlock.OCCUPIED, Boolean.FALSE)
-                .setValue(ZPBedWaterloggedMixin.zpm3forge$WATERLOGGED, false));
-
+        if (ZPBlockWaterlogMixinUtils.isVanillaBlock(this)) {
+            ((ZPBlockStateRegAccessor) this).zp$registerDefaultState(((Block) (Object) this).getStateDefinition().any()
+                    .setValue(BedBlock.PART, BedPart.FOOT)
+                    .setValue(BedBlock.OCCUPIED, Boolean.FALSE)
+                    .setValue(ZPBedWaterloggedMixin.zpm3forge$WATERLOGGED, false));
+        }
     }
 
     @Inject(method = "getStateForPlacement", at = @At("RETURN"), cancellable = true)
     private void zp$getStateForPlacement(BlockPlaceContext pContext, CallbackInfoReturnable<BlockState> cir) {
-        BlockState state = cir.getReturnValue();
+        final BlockState state = cir.getReturnValue();
+        if (state == null || !state.hasProperty(zpm3forge$WATERLOGGED)) {
+            return;
+        }
         final boolean waterlogged = pContext.getLevel().getFluidState(pContext.getClickedPos()).getType() == Fluids.WATER;
-        cir.setReturnValue(Objects.requireNonNullElseGet(state, this::defaultBlockState).setValue(BlockStateProperties.WATERLOGGED, waterlogged));
+        cir.setReturnValue(state.setValue(zpm3forge$WATERLOGGED, waterlogged));
     }
 
     @Inject(method = "createBlockStateDefinition", at = @At("TAIL"))
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder, CallbackInfo ci) {
-        pBuilder.add(ZPBedWaterloggedMixin.zpm3forge$WATERLOGGED);
+        if (ZPBlockWaterlogMixinUtils.isVanillaBlock(this)) {
+            pBuilder.add(ZPBedWaterloggedMixin.zpm3forge$WATERLOGGED);
+        }
     }
 
     @Inject(method = "updateShape", at = @At("HEAD"))
     public void updateShape(BlockState pState, Direction pFacing, BlockState pFacingState, LevelAccessor pLevel, BlockPos pCurrentPos, BlockPos pFacingPos, CallbackInfoReturnable<BlockState> cir) {
-        if (pState.getValue(ZPBedWaterloggedMixin.zpm3forge$WATERLOGGED)) {
+        if (pState.hasProperty(zpm3forge$WATERLOGGED) && pState.getValue(ZPBedWaterloggedMixin.zpm3forge$WATERLOGGED)) {
             pLevel.scheduleTick(pCurrentPos, Fluids.WATER, Fluids.WATER.getTickDelay(pLevel));
         }
     }
@@ -84,6 +91,6 @@ public class ZPBedWaterloggedMixin extends Block implements SimpleWaterloggedBlo
     @Override
     @SuppressWarnings("all")
     public @NotNull FluidState getFluidState(BlockState pState) {
-        return pState.getValue(ZPBedWaterloggedMixin.zpm3forge$WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(pState);
+        return (pState.hasProperty(zpm3forge$WATERLOGGED) && pState.getValue(ZPBedWaterloggedMixin.zpm3forge$WATERLOGGED)) ? Fluids.WATER.getSource(false) : super.getFluidState(pState);
     }
 }

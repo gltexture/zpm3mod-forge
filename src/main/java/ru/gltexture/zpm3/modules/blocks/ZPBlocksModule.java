@@ -179,6 +179,35 @@ public class ZPBlocksModule extends ZPModule {
                     .setRolls(UniformGenerator.between(8, 16))
                     .when(ExplosionCondition.survivesExplosion())
             );
+            ZPDataGenHelper.addBlockLootTable(() -> Blocks.REDSTONE_LAMP, () -> new LootPool.Builder()
+                    .add(LootItem.lootTableItem(Items.REDSTONE))
+                    .setRolls(UniformGenerator.between(1, 2))
+                    .when(ExplosionCondition.survivesExplosion())
+            );
+            for (Block bed : List.of(
+                    Blocks.WHITE_BED,
+                    Blocks.ORANGE_BED,
+                    Blocks.MAGENTA_BED,
+                    Blocks.LIGHT_BLUE_BED,
+                    Blocks.YELLOW_BED,
+                    Blocks.LIME_BED,
+                    Blocks.PINK_BED,
+                    Blocks.GRAY_BED,
+                    Blocks.LIGHT_GRAY_BED,
+                    Blocks.CYAN_BED,
+                    Blocks.PURPLE_BED,
+                    Blocks.BLUE_BED,
+                    Blocks.BROWN_BED,
+                    Blocks.GREEN_BED,
+                    Blocks.RED_BED,
+                    Blocks.BLACK_BED
+            )) {
+                ZPDataGenHelper.addBlockLootTable(() -> bed, () -> new LootPool.Builder()
+                        .add(LootItem.lootTableItem(Items.STICK))
+                        .setRolls(UniformGenerator.between(2, 6))
+                        .when(ExplosionCondition.survivesExplosion())
+                );
+            }
             ZPDataGenHelper.addBlockLootTable(() -> Blocks.CRAFTING_TABLE, () -> new LootPool.Builder()
                     .add(AlternativesEntry.alternatives(
                                     LootItem.lootTableItem(Blocks.CRAFTING_TABLE).when(MatchTool.toolMatches(ItemPredicate.Builder.item().of(ZPTags.I_CAN_MINE_CRAFTING_TABLE))),

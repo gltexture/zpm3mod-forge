@@ -40,8 +40,8 @@ import org.joml.Vector3f;
 
 import java.util.function.Consumer;
 
-public class ToxicFluidType extends FluidType {
-    public ToxicFluidType() {
+public class ZPToxicFluidType extends FluidType {
+    public ZPToxicFluidType() {
         super(Properties.create()
                 .descriptionId("block.zpm3.toxic_water")
                 .fallDistanceModifier(0F)

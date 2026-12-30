@@ -23,19 +23,11 @@ package ru.gltexture.zpm3.modules.worldgen.generation;
 import com.google.common.base.Suppliers;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import it.unimi.dsi.fastutil.ints.IntArraySet;
-import it.unimi.dsi.fastutil.ints.IntSet;
-import it.unimi.dsi.fastutil.objects.ObjectArraySet;
-import net.minecraft.CrashReport;
-import net.minecraft.ReportedException;
 import net.minecraft.SharedConstants;
 import net.minecraft.core.*;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.StructureManager;
-import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
 import net.minecraft.world.level.biome.BiomeSource;
@@ -48,17 +40,13 @@ import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.structure.BoundingBox;
-import net.minecraft.world.level.levelgen.structure.Structure;
 import net.minecraft.world.level.levelgen.structure.StructureSet;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 import org.jetbrains.annotations.NotNull;
-import org.spongepowered.asm.mixin.Unique;
 
 import java.util.*;
 import java.util.function.Function;
 import java.util.function.Supplier;
-import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 // TODO: Remake
@@ -178,7 +166,7 @@ public class ZPChunkGen extends NoiseBasedChunkGenerator {
         return pChunk;
     }
 
-    private static boolean isOre(BlockState state) {
+    public static boolean isOre(BlockState state) {
         return state.is(BlockTags.COAL_ORES)
                 || state.is(BlockTags.IRON_ORES)
                 || state.is(BlockTags.COPPER_ORES)
@@ -187,6 +175,11 @@ public class ZPChunkGen extends NoiseBasedChunkGenerator {
                 || state.is(BlockTags.LAPIS_ORES)
                 || state.is(BlockTags.DIAMOND_ORES)
                 || state.is(BlockTags.EMERALD_ORES);
+    }
+
+    @Override
+    public @NotNull Codec<ZPChunkGen> codec() {
+        return CODEC;
     }
 
     @Override

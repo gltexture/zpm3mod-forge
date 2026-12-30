@@ -165,7 +165,7 @@ public abstract class ZPRegColorBlocks {
         for (int i = 0; i < ZPRegColorBlocks.colorQueue.length; i++) {
             final int finalI = i;
             ZPRegColorBlocks.coloredStones[i].set(regSupplier.register("stone_" + ZPRegColorBlocks.colorQueue[i], () -> new ZPBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MAP_COLORS[finalI]).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(1.8F, 6.0F).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE))
+                    .mapColor(MAP_COLORS[finalI]).instrument(NoteBlockInstrument.BASEDRUM).requiresCorrectToolForDrops().strength(2.0F, 6.0F).instrument(NoteBlockInstrument.BASEDRUM).sound(SoundType.STONE))
             ).afterCreated((e, utils) -> {
                 utils.blocks().addTagToBlock(e, BlockTags.MINEABLE_WITH_PICKAXE);
                 utils.loot().addBlockLootTable(e, () -> new LootPool.Builder()

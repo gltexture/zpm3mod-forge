@@ -28,6 +28,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.Mth;
+import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -110,17 +111,31 @@ public class ZPGlobalBlocksDestroyMemory {
                 return;
             }
         }
-        float blockHardness = blockState.getDestroySpeed(level, blockPos) * ZPZombieConfig.ZOMBIE_MINING_BLOCK_HARDNESS_MULTIPLIER.getVar();
-        if (blockHardness < 0) {
+        if (blockState.getDestroySpeed(level, blockPos) < 0) {
             return;
         }
         if (blockMemory == null) {
-            level.destroyBlockProgress(this.getFakeId(pos), blockPos, this.getVisualProgress(progressInc, blockHardness));
+            level.destroyBlockProgress(this.getFakeId(pos), blockPos, this.getVisualProgress(progressInc, this.getBlockHardness(level, blockState, blockPos)));
             blockMemory = new BlockMemory(level.getBlockState(blockPos), pos, level.getGameTime(), 0.0f, memTicks);
             this.memory.put(pos, blockMemory);
         }
         blockMemory.timeStamp = level.getGameTime();
         blockMemory.progress += progressInc;
+    }
+
+    private int getBlockHardness(@NotNull Level level, @NotNull BlockState blockState, @NotNull BlockPos blockPos) {
+        float coefficient = ZPZombieConfig.ZOMBIE_MINING_BLOCK_HARDNESS_GROWTH_RATE.getVar();
+        if (level.getDifficulty() == Difficulty.HARD) {
+            coefficient -= 0.001f;
+        } else if (level.getDifficulty() == Difficulty.EASY) {
+            coefficient += 0.001f;
+        }
+        final float maxHardness = ZPZombieConfig.ZOMBIE_MINING_MAX_BLOCK_HARDNESS.getVar();
+        final double hardness = Math.min(blockState.getDestroySpeed(level, blockPos), 256.0);
+        if (coefficient <= 0.0f) {
+            return (int) (maxHardness * hardness / 256.0);
+        }
+        return (int) (maxHardness * ((1.0 - Math.exp(-coefficient * hardness)) / (1.0 - Math.exp(-coefficient * 256.0))));
     }
 
     public void resetTicks(@NotNull Level level, @NotNull Vector3i pos) {
@@ -157,7 +172,7 @@ public class ZPGlobalBlocksDestroyMemory {
                 continue;
             }
             final BlockState blockState = level.getBlockState(blockPos);
-            final float blockHardness = blockState.getDestroySpeed(level, blockPos); //* ZPZombieConfig.ZOMBIE_MINING_BLOCK_HARDNESS_MULTIPLIER.getVar();
+            final float blockHardness = this.getBlockHardness(level, blockState, blockPos); //* ZPZombieConfig.ZOMBIE_MINING_BLOCK_HARDNESS_MULTIPLIER.getVar();
             final int visualProgress = this.getVisualProgress(entry.getValue().progress, blockHardness);
             {
                 if (level.getGameTime() % 60 == 0 || entry.getValue().getPrevVisualProgress() != visualProgress) {

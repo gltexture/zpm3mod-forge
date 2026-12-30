@@ -28,9 +28,9 @@ public class ZPZombieConfig implements ZPConfigConstantsClass {
     public static final ZPConfig_STRING ZOMBIE_BLOCK_MINING_BLACKLIST =
             new ZPConfig_STRING("");
 
-    @ZPVarDefinition(description = "Allows zombie to spawn at day time, via the chance random.")
-    public static final ZPConfig_FLOAT ZOMBIE_SPAWN_AT_DAY_TIME_CHANCE =
-            new ZPConfig_FLOAT(0.015f);
+    @ZPVarDefinition(description = "Allows zombie to spawn on day time, via the chance random.")
+    public static final ZPConfig_FLOAT ZOMBIE_SPAWN_ON_DAY_TIME_CHANCE =
+            new ZPConfig_FLOAT(0.02f);
 
     @ZPVarDefinition(description = "Reduces brightness sensitivity for zombie's spawn calculation.")
     public static final ZPConfig_INT ZOMBIE_BRIGHTNESS_SPAWN_SENSITIVITY_REDUCE =
@@ -50,7 +50,7 @@ public class ZPZombieConfig implements ZPConfigConstantsClass {
 
     @ZPVarDefinition(description = "Maximum number of zombies a zombie can call for help.")
     public static final ZPConfig_INT MAX_ENTITIES_ZOMBIE_CAN_CALL_TO_HELP =
-            new ZPConfig_INT(2);
+            new ZPConfig_INT(3);
 
     @ZPVarDefinition(description = "Increases interval between zombie path updates.")
     public static final ZPConfig_FLOAT ZOMBIE_PATH_UPDATE_COOLDOWN_PUNISHMENT_GRADE =
@@ -142,11 +142,15 @@ public class ZPZombieConfig implements ZPConfigConstantsClass {
 
     @ZPVarDefinition(description = "Max zombies per chunk.")
     public static final ZPConfig_INT MAX_ZOMBIES_SPAWN_IN_CHUNK =
-            new ZPConfig_INT(152);
+            new ZPConfig_INT(136);
 
-    @ZPVarDefinition(description = "Block hardness multiplier for zombie mining.")
-    public static final ZPConfig_FLOAT ZOMBIE_MINING_BLOCK_HARDNESS_MULTIPLIER =
-            new ZPConfig_FLOAT(1.0f);
+    @ZPVarDefinition(description = "Maximum effective block hardness for zombie mining. Defines the upper limit A in the formula H(x) = A * (1 - exp(-k * x)), where x is the original block hardness.")
+    public static final ZPConfig_FLOAT ZOMBIE_MINING_MAX_BLOCK_HARDNESS =
+            new ZPConfig_FLOAT(25200.0f);
+
+    @ZPVarDefinition(description = "Block hardness growth rate for zombie mining. Defines the coefficient k in the formula H(x) = A * (1 - exp(-k * x)). Higher values make blocks harder to break and cause effective hardness to approach the maximum faster.")
+    public static final ZPConfig_FLOAT ZOMBIE_MINING_BLOCK_HARDNESS_GROWTH_RATE =
+            new ZPConfig_FLOAT(0.004f);
 
     @ZPVarDefinition(description = "Use shared zombie mining memory.")
     public static final ZPConfig_BOOL USE_ZOMBIE_MINING_SHARED_GLOBAL_MEM =
@@ -154,11 +158,11 @@ public class ZPZombieConfig implements ZPConfigConstantsClass {
 
     @ZPVarDefinition(description = "Short memory clear time.")
     public static final ZPConfig_INT TIME_TO_CLEAR_SHARED_ZOMBIE_MINING_SHORT_MEM =
-            new ZPConfig_INT(1200);
+            new ZPConfig_INT(12000);
 
     @ZPVarDefinition(description = "Long memory clear time.")
     public static final ZPConfig_INT TIME_TO_CLEAR_SHARED_ZOMBIE_MINING_LONG_MEM =
-            new ZPConfig_INT(6000);
+            new ZPConfig_INT(24000);
 
     @ZPVarDefinition(description = "Zombie hand mining reach.")
     public static final ZPConfig_FLOAT ZOMBIE_HANDS_LENGTH_FOR_MINING =

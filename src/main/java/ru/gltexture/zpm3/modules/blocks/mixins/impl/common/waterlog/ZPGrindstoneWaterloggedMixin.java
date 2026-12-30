@@ -38,6 +38,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import ru.gltexture.zpm3.modules.blocks.mixins.ext.ZPBlockWaterlogMixinUtils;
 import ru.gltexture.zpm3.modules.blocks.mixins.impl.common.ZPBlockStateRegAccessor;
 
 @Mixin(GrindstoneBlock.class)
@@ -51,10 +52,12 @@ public class ZPGrindstoneWaterloggedMixin extends Block implements SimpleWaterlo
 
     @Inject(method = "<init>", at = @At("TAIL"))
     private void zp$onInit(Properties pProperties, CallbackInfo ci) {
-        ((ZPBlockStateRegAccessor) this).zp$registerDefaultState(((Block) (Object) this).getStateDefinition().any()
-                .setValue(GrindstoneBlock.FACING, Direction.NORTH)
-                .setValue(GrindstoneBlock.FACE, AttachFace.WALL)
-                .setValue(ZPGrindstoneWaterloggedMixin.zpm3forge$WATERLOGGED, false));
+        if (ZPBlockWaterlogMixinUtils.isVanillaBlock(this)) {
+            ((ZPBlockStateRegAccessor) this).zp$registerDefaultState(((Block) (Object) this).getStateDefinition().any()
+                    .setValue(GrindstoneBlock.FACING, Direction.NORTH)
+                    .setValue(GrindstoneBlock.FACE, AttachFace.WALL)
+                    .setValue(ZPGrindstoneWaterloggedMixin.zpm3forge$WATERLOGGED, false));
+        }
 
     }
 
@@ -62,29 +65,35 @@ public class ZPGrindstoneWaterloggedMixin extends Block implements SimpleWaterlo
     public BlockState getStateForPlacement(BlockPlaceContext pContext) {
         LevelAccessor levelaccessor = pContext.getLevel();
         BlockPos blockpos = pContext.getClickedPos();
+        BlockState state = this.defaultBlockState();
+        if (state.hasProperty(zpm3forge$WATERLOGGED)) {
+            state = state.setValue(zpm3forge$WATERLOGGED, levelaccessor.getFluidState(blockpos).getType() == Fluids.WATER);
+        }
         for(Direction direction : pContext.getNearestLookingDirections()) {
             BlockState blockstate;
             if (direction.getAxis() == Direction.Axis.Y) {
-                blockstate = this.defaultBlockState().setValue(zpm3forge$WATERLOGGED, levelaccessor.getFluidState(blockpos).getType() == Fluids.WATER).setValue(GrindstoneBlock.FACE, direction == Direction.UP ? AttachFace.CEILING : AttachFace.FLOOR).setValue(GrindstoneBlock.FACING, pContext.getHorizontalDirection());
+                blockstate = state.setValue(GrindstoneBlock.FACE, direction == Direction.UP ? AttachFace.CEILING : AttachFace.FLOOR).setValue(GrindstoneBlock.FACING, pContext.getHorizontalDirection());
             } else {
-                blockstate = this.defaultBlockState().setValue(zpm3forge$WATERLOGGED, levelaccessor.getFluidState(blockpos).getType() == Fluids.WATER).setValue(GrindstoneBlock.FACE, AttachFace.WALL).setValue(GrindstoneBlock.FACING, direction.getOpposite());
+                blockstate = state.setValue(GrindstoneBlock.FACE, AttachFace.WALL).setValue(GrindstoneBlock.FACING, direction.getOpposite());
             }
             if (blockstate.canSurvive(pContext.getLevel(), pContext.getClickedPos())) {
                 return blockstate;
             }
         }
-        return this.defaultBlockState().setValue(zpm3forge$WATERLOGGED, levelaccessor.getFluidState(blockpos).getType() == Fluids.WATER);
+        return state;
     }
 
     @Inject(method = "createBlockStateDefinition", at = @At("TAIL"))
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> pBuilder, CallbackInfo ci) {
-        pBuilder.add(ZPGrindstoneWaterloggedMixin.zpm3forge$WATERLOGGED);
+        if (ZPBlockWaterlogMixinUtils.isVanillaBlock(this)) {
+            pBuilder.add(ZPGrindstoneWaterloggedMixin.zpm3forge$WATERLOGGED);
+        }
     }
 
     @Override
     @SuppressWarnings("all")
     public @NotNull BlockState updateShape(BlockState pState, @NotNull Direction pFacing, @NotNull BlockState pFacingState, @NotNull LevelAccessor pLevel, @NotNull BlockPos pCurrentPos, @NotNull BlockPos pFacingPos) {
-        if (pState.getValue(zpm3forge$WATERLOGGED)) {
+        if (pState.hasProperty(zpm3forge$WATERLOGGED) && pState.getValue(zpm3forge$WATERLOGGED)) {
             pLevel.scheduleTick(pCurrentPos, Fluids.WATER, Fluids.WATER.getTickDelay(pLevel));
         }
         return getConnectedDirection(pState).getOpposite() == pFacing && !pState.canSurvive(pLevel, pCurrentPos) ? Blocks.AIR.defaultBlockState() : super.updateShape(pState, pFacing, pFacingState, pLevel, pCurrentPos, pFacingPos);
@@ -101,6 +110,6 @@ public class ZPGrindstoneWaterloggedMixin extends Block implements SimpleWaterlo
     @Override
     @SuppressWarnings("all")
     public @NotNull FluidState getFluidState(BlockState pState) {
-        return pState.getValue(ZPGrindstoneWaterloggedMixin.zpm3forge$WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(pState);
+        return pState.hasProperty(zpm3forge$WATERLOGGED) && pState.getValue(ZPGrindstoneWaterloggedMixin.zpm3forge$WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(pState);
     }
 }

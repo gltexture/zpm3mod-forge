@@ -45,6 +45,8 @@ public class ZPArmorItems extends ZPCommonRegistry<Item> implements IZPCollectRe
     public static RegistryObject<ZPArmorItem> sand_leggings;
     public static RegistryObject<ZPArmorItem> sand_boots;
 
+    public static RegistryObject<ZPArmorItem> gasmask;
+
     public static RegistryObject<ZPArmorItem> acid_costume_helmet;
     public static RegistryObject<ZPArmorItem> acid_costume_chestplate;
     public static RegistryObject<ZPArmorItem> acid_costume_leggings;

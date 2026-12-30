@@ -29,11 +29,8 @@ import net.minecraft.world.level.material.FluidState;
 import org.jetbrains.annotations.NotNull;
 import ru.gltexture.zpm3.engine.instances.armor.ZPArmorItem;
 import ru.gltexture.zpm3.engine.instances.armor.ZPArmorMaterial;
-import ru.gltexture.zpm3.engine.service.ZPUtility;
 import ru.gltexture.zpm3.modules.armor.init.ZPArmorItems;
-import ru.gltexture.zpm3.modules.blocks.init.ZPBlocks;
 import ru.gltexture.zpm3.modules.common.init.ZPTags;
-import ru.gltexture.zpm3.modules.entity.mixins.ext.IZPEntityExt;
 import ru.gltexture.zpm3.modules.entity.util.ZPEntityUtil;
 
 import java.util.function.Predicate;
@@ -139,25 +136,28 @@ public class ZPArmorUtil {
         if (entity.getItemBySlot(EquipmentSlot.FEET).is(ZPTags.I_ARMOR_ACID_PROTECTION)) {
             pieces++;
         }
-        return pieces == 4 ? -1 : 0;
+        return pieces >= 4 ? -1 : 0;
     }
 
     //-1 = 0 factor
     public static int getToxicIncTickSlowdown(@NotNull LivingEntity entity, int toxicAddLevel) {
         int pieces = 0;
-        if (entity.getItemBySlot(EquipmentSlot.HEAD).is(ZPTags.I_ARMOR_ACID_PROTECTION)) {
+        if (toxicAddLevel < 2 && entity.getItemBySlot(EquipmentSlot.HEAD).is(ZPTags.I_ARMOR_TOXIC_GASMASK_PROTECTION)) {
+            pieces += 4;
+        }
+        if (entity.getItemBySlot(EquipmentSlot.HEAD).is(ZPTags.I_ARMOR_TOXIC_PROTECTION)) {
             pieces++;
         }
-        if (entity.getItemBySlot(EquipmentSlot.CHEST).is(ZPTags.I_ARMOR_ACID_PROTECTION)) {
+        if (entity.getItemBySlot(EquipmentSlot.CHEST).is(ZPTags.I_ARMOR_TOXIC_PROTECTION)) {
             pieces++;
         }
-        if (entity.getItemBySlot(EquipmentSlot.LEGS).is(ZPTags.I_ARMOR_ACID_PROTECTION)) {
+        if (entity.getItemBySlot(EquipmentSlot.LEGS).is(ZPTags.I_ARMOR_TOXIC_PROTECTION)) {
             pieces++;
         }
-        if (entity.getItemBySlot(EquipmentSlot.FEET).is(ZPTags.I_ARMOR_ACID_PROTECTION)) {
+        if (entity.getItemBySlot(EquipmentSlot.FEET).is(ZPTags.I_ARMOR_TOXIC_PROTECTION)) {
             pieces++;
         }
-        return pieces == 4 ? -1 : pieces * 2;
+        return pieces >= 4 ? -1 : pieces * 8;
     }
 
     public static double getReductionForArmorPeaceOnEntity(@NotNull LivingEntity entity) {

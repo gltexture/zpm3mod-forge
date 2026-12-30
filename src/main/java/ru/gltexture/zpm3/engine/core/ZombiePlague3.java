@@ -133,6 +133,7 @@ import ru.gltexture.zpm3.modules.net_pack.data.accessors.ZPGlobalAccessorsRegist
 import ru.gltexture.zpm3.modules.net_pack.data.accessors.ZPNetDataAccessor;
 import ru.gltexture.zpm3.modules.net_pack.data.data_ent.ZPNetDataVar;
 import ru.gltexture.zpm3.modules.worldgen.archiver.ZPMapArchivedRegistry;
+import ru.gltexture.zpm3.modules.worldgen.retroGen145.chunk.ZPLegacyBiomeSource;
 
 import java.io.IOException;
 import java.lang.reflect.InvocationTargetException;
@@ -151,7 +152,7 @@ public final class ZombiePlague3 {
     public static final String assetsJsonPath = "zpm3.modules.json";
     public static final String MOD_ID = "zpm3";
     static final Logger LOGGER = LoggerFactory.getLogger(ZombiePlague3.MOD_ID);
-    private static final ZPProject MOD_INFO = new ZPProject("ZombiePlague3Mod", ZombiePlague3.MOD_ID, "0.2.5a DEV");
+    private static final ZPProject MOD_INFO = new ZPProject("ZombiePlague3Mod", ZombiePlague3.MOD_ID, "0.2.11a DEV");
     private final ZPRegistryConveyor zpRegistryConveyor;
     private final List<ZPModule> assets;
     private ZPNetwork zpNetwork;
@@ -218,6 +219,10 @@ public final class ZombiePlague3 {
     private void onModInit() {
         ZPLogger.info(this + " INIT");
         final IEventBus modEventBus = ZombiePlague3.getModEventBus();
+        {
+            //RETROGEN
+            ZPLegacyBiomeSource.register(modEventBus);
+        }
         this.createNet();
 
         if (!Files.exists(new ZPPath(FMLPaths.GAMEDIR.get().toString(), ZombiePlague3.ZP_MAIN_DIR).toPath())) {

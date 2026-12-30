@@ -174,11 +174,23 @@ public abstract class ZPRegArmorItemsHelper {
             });
         }).end();
 
+        ZPArmorItems.gasmask = regSupplier.register("gasmask",
+                () -> new ZPArmorItem(ZPArmorMaterialsList.GASMASK, ArmorItem.Type.HELMET, new Item.Properties())
+        ).afterCreated((e, utils) -> {
+            utils.items().addTagToItem(e, ZPTags.I_ARMOR_TOXIC_GASMASK_PROTECTION);
+            utils.items().addTagToItem(e, ZPTags.I_ARMOR_VIGNETTE);
+            ZPUtility.sides().onlyClient(() -> {
+                utils.items().addItemInTab(e, ZPTabs.zp_armor_tab);
+                utils.items().addItemModel(e, ZPDataGenHelper.DEFAULT_ITEM, ZPGenTextureData.LAYER0_KEY, ZPDataGenHelper.ARMOR_ITEMS_DIRECTORY);
+            });
+        }).end();
+
         ZPArmorItems.acid_costume_helmet = regSupplier.register("acid_costume_helmet",
                 () -> new ZPArmorItem(ZPArmorMaterialsList.ACID_COSTUME, ArmorItem.Type.HELMET, new Item.Properties())
         ).afterCreated((e, utils) -> {
             utils.items().addTagToItem(e, ZPTags.I_ARMOR_AQUALUNG);
             utils.items().addTagToItem(e, ZPTags.I_ARMOR_ACID_PROTECTION);
+            utils.items().addTagToItem(e, ZPTags.I_ARMOR_TOXIC_PROTECTION);
             utils.items().addTagToItem(e, ZPTags.I_ARMOR_VIGNETTE);
             ZPUtility.sides().onlyClient(() -> {
                 utils.items().addItemInTab(e, ZPTabs.zp_armor_tab);
@@ -191,6 +203,7 @@ public abstract class ZPRegArmorItemsHelper {
         ).afterCreated((e, utils) -> {
             utils.items().addTagToItem(e, ZPTags.I_ARMOR_AQUALUNG);
             utils.items().addTagToItem(e, ZPTags.I_ARMOR_ACID_PROTECTION);
+            utils.items().addTagToItem(e, ZPTags.I_ARMOR_TOXIC_PROTECTION);
             ZPUtility.sides().onlyClient(() -> {
                 utils.items().addItemInTab(e, ZPTabs.zp_armor_tab);
                 utils.items().addItemModel(e, ZPDataGenHelper.DEFAULT_ITEM, ZPGenTextureData.LAYER0_KEY, ZPDataGenHelper.ARMOR_ITEMS_DIRECTORY);
@@ -202,6 +215,7 @@ public abstract class ZPRegArmorItemsHelper {
         ).afterCreated((e, utils) -> {
             utils.items().addTagToItem(e, ZPTags.I_ARMOR_AQUALUNG);
             utils.items().addTagToItem(e, ZPTags.I_ARMOR_ACID_PROTECTION);
+            utils.items().addTagToItem(e, ZPTags.I_ARMOR_TOXIC_PROTECTION);
             ZPUtility.sides().onlyClient(() -> {
                 utils.items().addItemInTab(e, ZPTabs.zp_armor_tab);
                 utils.items().addItemModel(e, ZPDataGenHelper.DEFAULT_ITEM, ZPGenTextureData.LAYER0_KEY, ZPDataGenHelper.ARMOR_ITEMS_DIRECTORY);
@@ -213,6 +227,7 @@ public abstract class ZPRegArmorItemsHelper {
         ).afterCreated((e, utils) -> {
             utils.items().addTagToItem(e, ZPTags.I_ARMOR_AQUALUNG);
             utils.items().addTagToItem(e, ZPTags.I_ARMOR_ACID_PROTECTION);
+            utils.items().addTagToItem(e, ZPTags.I_ARMOR_TOXIC_PROTECTION);
             ZPUtility.sides().onlyClient(() -> {
                 utils.items().addItemInTab(e, ZPTabs.zp_armor_tab);
                 utils.items().addItemModel(e, ZPDataGenHelper.DEFAULT_ITEM, ZPGenTextureData.LAYER0_KEY, ZPDataGenHelper.ARMOR_ITEMS_DIRECTORY);
@@ -223,6 +238,7 @@ public abstract class ZPRegArmorItemsHelper {
                 () -> new ZPArmorItem(ZPArmorMaterialsList.RADIATION_COSTUME, ArmorItem.Type.HELMET, new Item.Properties())
         ).afterCreated((e, utils) -> {
             utils.items().addTagToItem(e, ZPTags.I_ARMOR_RADIOPROTECTION);
+            utils.items().addTagToItem(e, ZPTags.I_ARMOR_TOXIC_PROTECTION);
             utils.items().addTagToItem(e, ZPTags.I_ARMOR_VIGNETTE);
             ZPUtility.sides().onlyClient(() -> {
                 utils.items().addItemInTab(e, ZPTabs.zp_armor_tab);
@@ -234,6 +250,7 @@ public abstract class ZPRegArmorItemsHelper {
                 () -> new ZPArmorItem(ZPArmorMaterialsList.RADIATION_COSTUME, ArmorItem.Type.CHESTPLATE, new Item.Properties())
         ).afterCreated((e, utils) -> {
             utils.items().addTagToItem(e, ZPTags.I_ARMOR_RADIOPROTECTION);
+            utils.items().addTagToItem(e, ZPTags.I_ARMOR_TOXIC_PROTECTION);
             ZPUtility.sides().onlyClient(() -> {
                 utils.items().addItemInTab(e, ZPTabs.zp_armor_tab);
                 utils.items().addItemModel(e, ZPDataGenHelper.DEFAULT_ITEM, ZPGenTextureData.LAYER0_KEY, ZPDataGenHelper.ARMOR_ITEMS_DIRECTORY);
@@ -244,6 +261,7 @@ public abstract class ZPRegArmorItemsHelper {
                 () -> new ZPArmorItem(ZPArmorMaterialsList.RADIATION_COSTUME, ArmorItem.Type.LEGGINGS, new Item.Properties())
         ).afterCreated((e, utils) -> {
             utils.items().addTagToItem(e, ZPTags.I_ARMOR_RADIOPROTECTION);
+            utils.items().addTagToItem(e, ZPTags.I_ARMOR_TOXIC_PROTECTION);
             ZPUtility.sides().onlyClient(() -> {
                 utils.items().addItemInTab(e, ZPTabs.zp_armor_tab);
                 utils.items().addItemModel(e, ZPDataGenHelper.DEFAULT_ITEM, ZPGenTextureData.LAYER0_KEY, ZPDataGenHelper.ARMOR_ITEMS_DIRECTORY);
@@ -254,6 +272,7 @@ public abstract class ZPRegArmorItemsHelper {
                 () -> new ZPArmorItem(ZPArmorMaterialsList.RADIATION_COSTUME, ArmorItem.Type.BOOTS, new Item.Properties())
         ).afterCreated((e, utils) -> {
             utils.items().addTagToItem(e, ZPTags.I_ARMOR_RADIOPROTECTION);
+            utils.items().addTagToItem(e, ZPTags.I_ARMOR_TOXIC_PROTECTION);
             ZPUtility.sides().onlyClient(() -> {
                 utils.items().addItemInTab(e, ZPTabs.zp_armor_tab);
                 utils.items().addItemModel(e, ZPDataGenHelper.DEFAULT_ITEM, ZPGenTextureData.LAYER0_KEY, ZPDataGenHelper.ARMOR_ITEMS_DIRECTORY);

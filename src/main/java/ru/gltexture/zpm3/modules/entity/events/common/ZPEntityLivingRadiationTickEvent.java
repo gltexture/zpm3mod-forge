@@ -22,6 +22,7 @@ package ru.gltexture.zpm3.modules.entity.events.common;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.event.entity.living.LivingEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -31,6 +32,7 @@ import ru.gltexture.zpm3.engine.core.ZPSide;
 import ru.gltexture.zpm3.engine.events.ZPForgeEventHandlerClass;
 import ru.gltexture.zpm3.engine.nbt.ZPTagID;
 import ru.gltexture.zpm3.engine.nbt.entity.ZPEntityNBT;
+import ru.gltexture.zpm3.modules.entity.instances.mobs.zombies.ZPAbstractZombie;
 import ru.gltexture.zpm3.modules.entity.mixins.ext.IZPLivingEntityExt;
 import ru.gltexture.zpm3.modules.entity.util.ZPEntityUtil;
 import ru.gltexture.zpm3.modules.entity.util.ZPLivingStat;
@@ -47,6 +49,15 @@ public class ZPEntityLivingRadiationTickEvent implements ZPForgeEventHandlerClas
         Level level = entity.level();
 
         if (!level.isClientSide()) {
+            if (entity instanceof ZPAbstractZombie) {
+                return;
+            }
+            if (entity instanceof Player player) {
+                if (player.isCreative()|| player.isSpectator()) {
+                    ZPLivingStat.RADIATION.set(entity, 0, false);
+                    return;
+                }
+            }
             if (entity.tickCount % 20 == 0) {
                 ZPEntityUtil.applyRadiationEffects(entity, ZPLivingStat.RADIATION.get(entity));
             }

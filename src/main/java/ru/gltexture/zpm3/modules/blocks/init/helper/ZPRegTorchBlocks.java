@@ -41,7 +41,7 @@ public abstract class ZPRegTorchBlocks {
     public static void init(ZPTorchBlocks torchBlocks, @NotNull ZPCommonRegistry.ZPRegSupplier<Block> regSupplier) {
         torchBlocks.initInstanceCollecting("torches");
         
-        ZPTorchBlocks.torch2 = regSupplier.register("torch2", () -> new ZPFadingTorchBlock(BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel((p_50755_) -> 12).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY), ParticleTypes.FLAME, 1.0f, () -> ZPTorchBlocks.torch3.get())
+        ZPTorchBlocks.torch2 = regSupplier.register("torch2", () -> new ZPFadingTorchBlock(BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel((p_50755_) -> 13).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY), ParticleTypes.FLAME, 1.0f, () -> ZPTorchBlocks.torch3.get())
         ).afterCreated((e, utils) -> {
             utils.loot().addSelfDropLootTable(e);
             utils.blocks().addTagToBlock(e, ZPTags.B_ACTIVE_TORCH_BLOCK);
@@ -52,7 +52,7 @@ public abstract class ZPRegTorchBlocks {
             });
         }).end();
 
-        ZPTorchBlocks.torch2_wall = regSupplier.register("torch2_wall", () -> new ZPFadingTorchBlockWall(BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel((p_50755_) -> 12).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY), ParticleTypes.FLAME, 1.0f, () -> ZPTorchBlocks.torch3_wall.get())
+        ZPTorchBlocks.torch2_wall = regSupplier.register("torch2_wall", () -> new ZPFadingTorchBlockWall(BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel((p_50755_) -> 13).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY), ParticleTypes.FLAME, 1.0f, () -> ZPTorchBlocks.torch3_wall.get())
         ).afterCreated((e, utils) -> {
             utils.loot().addSelfDropLootTable(e);
             utils.blocks().addTagToBlock(e, ZPTags.B_ACTIVE_TORCH_WALL_BLOCK);
@@ -63,7 +63,7 @@ public abstract class ZPRegTorchBlocks {
             });
         }).end();
 
-        ZPTorchBlocks.torch3 = regSupplier.register("torch3", () -> new ZPFadingTorchBlock(BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel((p_50755_) -> 9).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY), ParticleTypes.FLAME, 0.45f, () -> ZPTorchBlocks.torch4.get())
+        ZPTorchBlocks.torch3 = regSupplier.register("torch3", () -> new ZPFadingTorchBlock(BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel((p_50755_) -> 11).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY), ParticleTypes.FLAME, 0.45f, () -> ZPTorchBlocks.torch4.get())
         ).afterCreated((e, utils) -> {
             utils.loot().addSelfDropLootTable(e);
             utils.blocks().addTagToBlock(e, ZPTags.B_ACTIVE_TORCH_BLOCK);
@@ -74,7 +74,7 @@ public abstract class ZPRegTorchBlocks {
             });
         }).end();
 
-        ZPTorchBlocks.torch3_wall = regSupplier.register("torch3_wall", () -> new ZPFadingTorchBlockWall(BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel((p_50755_) -> 9).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY), ParticleTypes.FLAME, 0.45f, () -> ZPTorchBlocks.torch4_wall.get())
+        ZPTorchBlocks.torch3_wall = regSupplier.register("torch3_wall", () -> new ZPFadingTorchBlockWall(BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel((p_50755_) -> 11).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY), ParticleTypes.FLAME, 0.45f, () -> ZPTorchBlocks.torch4_wall.get())
         ).afterCreated((e, utils) -> {
             utils.loot().addSelfDropLootTable(e);
             utils.blocks().addTagToBlock(e, ZPTags.B_ACTIVE_TORCH_WALL_BLOCK);
@@ -85,7 +85,7 @@ public abstract class ZPRegTorchBlocks {
             });
         }).end();
 
-        ZPTorchBlocks.torch4 = regSupplier.register("torch4", () -> new ZPFadingTorchBlock(BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel((p_50755_) -> 7).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY), ParticleTypes.FLAME, 0.15f, () -> ZPTorchBlocks.torch5.get())
+        ZPTorchBlocks.torch4 = regSupplier.register("torch4", () -> new ZPFadingTorchBlock(BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel((p_50755_) -> 8).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY), ParticleTypes.FLAME, 0.15f, () -> ZPTorchBlocks.torch5.get())
         ).afterCreated((e, utils) -> {
             utils.blocks().addTagToBlock(e, ZPTags.B_ACTIVE_TORCH_BLOCK);
             ZPUtility.sides().onlyClient(() -> {
@@ -95,7 +95,7 @@ public abstract class ZPRegTorchBlocks {
             });
         }).end();
 
-        ZPTorchBlocks.torch4_wall = regSupplier.register("torch4_wall", () -> new ZPFadingTorchBlockWall(BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel((p_50755_) -> 7).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY), ParticleTypes.FLAME, 0.15f, () -> ZPTorchBlocks.torch5_wall.get())
+        ZPTorchBlocks.torch4_wall = regSupplier.register("torch4_wall", () -> new ZPFadingTorchBlockWall(BlockBehaviour.Properties.of().noCollission().instabreak().lightLevel((p_50755_) -> 8).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY), ParticleTypes.FLAME, 0.15f, () -> ZPTorchBlocks.torch5_wall.get())
         ).afterCreated((e, utils) -> {
             utils.blocks().addTagToBlock(e, ZPTags.B_ACTIVE_TORCH_WALL_BLOCK);
             ZPUtility.sides().onlyClient(() -> {

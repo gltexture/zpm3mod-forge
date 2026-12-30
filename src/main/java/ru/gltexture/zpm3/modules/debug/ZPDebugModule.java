@@ -89,7 +89,7 @@ public class ZPDebugModule extends ZPModule {
             context.registerForgeEventHandlerClass(ZPFreeCameraEvents.class);
             context.registerForgeEventHandlerClass(ZPRenderStuffEvent.class);
            // context.registerForgeEventHandlerClass(ZPTestChestEvent.class);
-            context.registerForgeEventHandlerClass(ZPDebugXRayEvent.class);
+           // context.registerForgeEventHandlerClass(ZPDebugXRayEvent.class);
         });
     }
 

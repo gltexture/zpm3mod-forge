@@ -40,11 +40,11 @@ public abstract class ZPEntityMixin implements IZPEntityExt {
         }
     }
 
-    @Inject(method = "remove", at = @At("HEAD"))
-    private void onRemove(Entity.RemovalReason reason, CallbackInfo ci) {
-      // Entity entity = (Entity) (Object) this;
-      // if (!entity.level().isClientSide() && reason.shouldDestroy()) {
-      //     ZombiePlague3.netServer().getNetDataSyncer().clearEntity(entity);
-      // }
-    }
+    //@Inject(method = "remove", at = @At("HEAD"))
+    //private void onRemove(Entity.RemovalReason reason, CallbackInfo ci) {
+    //    final Entity entity = (Entity) (Object) this;
+    //    if (!entity.level().isClientSide() && reason.shouldDestroy()) {
+    //        ZombiePlague3.netServer().getNetEntDataSyncer().clearEntity(entity);
+    //    }
+    //}
 }

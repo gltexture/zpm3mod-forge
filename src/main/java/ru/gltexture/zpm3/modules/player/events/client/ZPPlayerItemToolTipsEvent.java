@@ -23,6 +23,7 @@ package ru.gltexture.zpm3.modules.player.events.client;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -66,6 +67,14 @@ public class ZPPlayerItemToolTipsEvent implements ZPForgeEventHandlerClass {
             final String s = (bonus > 0.0F ? "+" : "") + bonus;
             final Component component = Component.translatable("tooltip.zpm3.weapon.hand_bonus", (s)).withStyle(bonus > 0.0F ? ChatFormatting.BLUE : ChatFormatting.RED);
             tooltip.add(3, component);
+        }
+    }
+
+    @SubscribeEvent
+    public static void toolTip2(ItemTooltipEvent event) {
+        ItemStack stack = event.getItemStack();
+        if (stack.getItem() instanceof BlockItem blockItem) {
+            event.getToolTip().add(Component.translatable("tooltip.zpm3.durability", blockItem.getBlock().defaultBlockState().destroySpeed).withStyle(ChatFormatting.GREEN));
         }
     }
 }

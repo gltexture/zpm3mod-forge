@@ -74,6 +74,11 @@ public class ZPEntityUtil {
 
     // < 0 = NO
     public static int getEntityAcidAffectionTickRate(@NotNull final Entity entity) {
+        if (entity instanceof Player player) {
+            if (player.isCreative() || player.isSpectator()) {
+                return -1;
+            }
+        }
         final int getEntityAcidIncMultiplier = ZPEntityUtil.getEntityAcidIncMultiplier(entity);
         final int acidAffectionSlowdownTicks = ((entity instanceof LivingEntity livingEntity) ? ZPArmorUtil.getAcidIncTickSlowdown(livingEntity, getEntityAcidIncMultiplier) : 0);
         if (acidAffectionSlowdownTicks < 0 || getEntityAcidIncMultiplier <= 0) {
@@ -84,11 +89,16 @@ public class ZPEntityUtil {
 
     // < 0 = NO
     public static int getEntityToxicAffectionTickRate(@NotNull final Entity entity) {
+        if (entity instanceof Player player) {
+            if (player.isCreative() || player.isSpectator()) {
+                return -1;
+            }
+        }
         if (entity instanceof LivingEntity livingEntity && ZPEffectUtils.isImmune(livingEntity)) {
             return -1;
         }
         final int getEntityToxicIncMultiplier = ZPEntityUtil.getEntityToxicIncMultiplier(entity);
-        final int toxicAffectionSlowdownTicks = ((entity instanceof LivingEntity livingEntity) ? ZPArmorUtil.getAcidIncTickSlowdown(livingEntity, getEntityToxicIncMultiplier) : 0);
+        final int toxicAffectionSlowdownTicks = ((entity instanceof LivingEntity livingEntity) ? ZPArmorUtil.getToxicIncTickSlowdown(livingEntity, getEntityToxicIncMultiplier) : 0);
         if (toxicAffectionSlowdownTicks < 0 || getEntityToxicIncMultiplier <= 0) {
             return -1;
         }
@@ -97,6 +107,11 @@ public class ZPEntityUtil {
 
     // < 0 = NO
     public static int getEntityRadAffectionTickRate(@NotNull final LivingEntity entity) {
+        if (entity instanceof Player player) {
+            if (player.isCreative() || player.isSpectator()) {
+                return -1;
+            }
+        }
         if (entity instanceof ZPAbstractZombie) {
             return -1;
         }
@@ -191,29 +206,40 @@ public class ZPEntityUtil {
     }
 
     public static void applyIntoxicationEffects(LivingEntity entity, int level) {
-        if (level > 260) {
-            entity.addEffect(new MobEffectInstance(MobEffects.HUNGER, 1200, 0, false, true));
+        if (level >= 160) {
             entity.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 1200, 0, false, true));
         }
 
-        if (level > 360) {
+        if (level >= 260) {
             entity.addEffect(new MobEffectInstance(MobEffects.HUNGER, 1200, 1, false, true));
+            entity.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 1200, 0, false, true));
+        }
+
+        if (level >= 360) {
+            entity.addEffect(new MobEffectInstance(MobEffects.HUNGER, 1200, 2, false, true));
+        }
+
+        if (level >= 420) {
+            entity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 1200, 2, false, true));
         }
     }
 
     public static void applySeasicknessEffectsOnPlayer(Player entity, int level) {
         if (level >= 240) {
+            entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 600, 0, true, true));
             entity.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 600, 0, true, true));
             entity.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 600, 0, true, true));
         }
 
         if (level >= 300) {
-            entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 600, 0, true, true));
+            entity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 600, 1, true, true));
             entity.addEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 0, true, true));
+            entity.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 600, 1, true, true));
         }
 
         if (level >= 340) {
             entity.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 600, 0, true, true));
+            entity.addEffect(new MobEffectInstance(MobEffects.HUNGER, 600, 1, true, true));
         }
     }
 

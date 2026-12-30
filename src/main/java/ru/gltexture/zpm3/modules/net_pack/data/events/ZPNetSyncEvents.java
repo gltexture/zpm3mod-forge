@@ -20,7 +20,6 @@
 
 package ru.gltexture.zpm3.modules.net_pack.data.events;
 
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraftforge.api.distmarker.Dist;
@@ -32,7 +31,6 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import org.jetbrains.annotations.NotNull;
-import ru.gltexture.zpm3.engine.network.handler.ZPNetworkHandlerClient;
 import ru.gltexture.zpm3.engine.core.ZPSide;
 import ru.gltexture.zpm3.engine.core.ZombiePlague3;
 import ru.gltexture.zpm3.engine.events.ZPForgeEventHandlerClass;
@@ -96,7 +94,27 @@ public class ZPNetSyncEvents implements ZPForgeEventHandlerClass {
         }
     }
 
+    @SubscribeEvent
+    public static void onPlayerRespawn(PlayerEvent.PlayerRespawnEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            ZombiePlague3.netServer().getNetEntDataSyncer().syncPlayerHimSelf(player);
+        }
+    }
 
+    @SubscribeEvent
+    public static void onPlayerChangedDimension(PlayerEvent.PlayerChangedDimensionEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            ZombiePlague3.netServer().getNetEntDataSyncer().syncPlayerHimSelf(player);
+        }
+    }
+
+    @SubscribeEvent
+    public static void onPlayerClone(PlayerEvent.Clone event) {
+        if (event.isWasDeath()) {
+            return;
+        }
+        ZombiePlague3.netServer().getNetEntDataSyncer().copyEntityData(event.getOriginal(), event.getEntity());
+    }
     /*
     @SubscribeEvent
 public static void onConstruct(EntityEvent.EntityConstructing event) {
